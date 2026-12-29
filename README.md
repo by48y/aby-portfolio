@@ -2,6 +2,9 @@
 
 Portofolio digital satu orang milik **Aby Amanullah** — mahasiswa Teknik Informatika Politeknik Caltex Riau (PCR), Pekanbaru (`2025–2029`), yang berfokus pada **Web Developer**, **UI Designer**, dan **Motion Builder**.
 
+- **Live Deploy:** https://by48y-p3r-portfolio.vercel.app/
+- **Repositori:** https://github.com/by48y/aby-portfolio
+
 Portofolio ini dirancang untuk menampilkan karya nyata, cara berpikir, ketekunan, rasa desain, dan proses berkarya melalui website, dashboard data, dan gerak antarmuka — bukan katalog paket jasa atau daftar harga.
 
 ## Sorotan Teknis

@@ -21,7 +21,11 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://aby-portfolio.vercel.app";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://by48y-p3r-portfolio.vercel.app");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
