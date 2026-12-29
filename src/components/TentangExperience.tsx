@@ -3,12 +3,8 @@
 import { ArrowUpRight, Award, ExternalLink, FolderArchive } from "lucide-react";
 import Link from "next/link";
 import { AboutScrollStory } from "@/components/AboutScrollStory";
-import {
-  RevealOnScroll,
-  StaggerGroup,
-  StaggerItem,
-  TactilePress,
-} from "@/components/MotionPrimitives";
+import { RevealOnScroll, TactilePress } from "@/components/MotionPrimitives";
+import { DepthCard3D } from "@/components/ScrollChoreography";
 import { TechIcon } from "@/components/TechIcons";
 import {
   CERTIFICATES,
@@ -21,79 +17,80 @@ import {
 
 interface TentangExperienceProps {
   hasRainScenery?: boolean;
+  hasServerScenery?: boolean;
+  hasCampusScenery?: boolean;
   hasBridgeScenery?: boolean;
 }
 
 export function TentangExperience({
   hasRainScenery = false,
+  hasServerScenery = false,
+  hasCampusScenery = false,
   hasBridgeScenery = false,
 }: TentangExperienceProps) {
   return (
     <div className="bg-[var(--bg-canvas)] pb-20 pt-24 sm:pt-28">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        {/* Multi-Movement Motion Scroll-Story (SMKN 2 -> Industri -> PCR -> Karya) */}
         <AboutScrollStory
           hasBridgeScenery={hasBridgeScenery}
+          hasCampusScenery={hasCampusScenery}
           hasRainScenery={hasRainScenery}
+          hasServerScenery={hasServerScenery}
         />
 
-        {/* Stack & Bahasa Pemrograman (Ringkas, Nol Filler) */}
-        <section aria-labelledby="keahlian-tentang-heading" className="mt-10" id="keahlian">
-          <RevealOnScroll y={14}>
-            <div className="surface-paper p-6 sm:p-8">
-              <h2
-                className="font-display text-2xl font-bold text-[var(--bg-olive)]"
-                id="keahlian-tentang-heading"
-              >
-                Stack &amp; Bahasa
-              </h2>
-              <div className="mt-5 grid gap-6 md:grid-cols-3">
-                <div>
-                  <p className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
-                    BAHASA
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {TECH_STACK_LANGUAGES.map((lang) => (
-                      <span key={lang} className="tag-chip font-code gap-1.5 !text-xs">
-                        <TechIcon name={lang} />
-                        <span>{lang}</span>
-                      </span>
-                    ))}
-                  </div>
+        {/* Stack & Bahasa Pemrograman */}
+        <section aria-labelledby="keahlian-tentang-heading" className="relative z-10 mt-10" id="keahlian">
+          <DepthCard3D className="surface-paper p-6 sm:p-8">
+            <h2
+              className="font-display text-2xl font-bold text-[var(--bg-olive)]"
+              id="keahlian-tentang-heading"
+            >
+              Stack &amp; Bahasa
+            </h2>
+            <div className="mt-5 grid gap-6 md:grid-cols-3">
+              <div>
+                <p className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">BAHASA</p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {TECH_STACK_LANGUAGES.map((lang) => (
+                    <span key={lang} className="tag-chip font-code gap-1.5 !text-xs">
+                      <TechIcon name={lang} />
+                      <span>{lang}</span>
+                    </span>
+                  ))}
                 </div>
-                <div>
-                  <p className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
-                    FRAMEWORK
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {TECH_STACK_FRAMEWORKS.map((fw) => (
-                      <span key={fw} className="tag-chip font-code gap-1.5 !text-xs">
-                        <TechIcon name={fw} />
-                        <span>{fw}</span>
-                      </span>
-                    ))}
-                  </div>
+              </div>
+              <div>
+                <p className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
+                  FRAMEWORK
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {TECH_STACK_FRAMEWORKS.map((fw) => (
+                    <span key={fw} className="tag-chip font-code gap-1.5 !text-xs">
+                      <TechIcon name={fw} />
+                      <span>{fw}</span>
+                    </span>
+                  ))}
                 </div>
-                <div>
-                  <p className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
-                    DATA, DESAIN &amp; MOTION
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {TECH_STACK_DESIGN_DATA.map((tool) => (
-                      <span key={tool} className="tag-chip font-code gap-1.5 !text-xs">
-                        <TechIcon name={tool} />
-                        <span>{tool}</span>
-                      </span>
-                    ))}
-                  </div>
+              </div>
+              <div>
+                <p className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
+                  DATA, DESAIN &amp; MOTION
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {TECH_STACK_DESIGN_DATA.map((tool) => (
+                    <span key={tool} className="tag-chip font-code gap-1.5 !text-xs">
+                      <TechIcon name={tool} />
+                      <span>{tool}</span>
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
-          </RevealOnScroll>
+          </DepthCard3D>
         </section>
 
-        {/* Arsip Kepanitiaan & Link Drive */}
-        <section aria-labelledby="committee-heading" className="mt-12" id="kepanitiaan">
+        {/* Arsip Kepanitiaan */}
+        <section aria-labelledby="committee-heading" className="relative z-10 mt-12" id="kepanitiaan">
           <RevealOnScroll y={12}>
             <h2
               className="font-display text-2xl font-bold text-[var(--bg-olive)] sm:text-3xl"
@@ -103,10 +100,10 @@ export function TentangExperience({
             </h2>
           </RevealOnScroll>
 
-          <StaggerGroup className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {COMMITTEE_ARCHIVE.map((item) => (
-              <StaggerItem key={item.id} pop>
-                <article className="surface-paper flex h-full flex-col justify-between p-5">
+              <DepthCard3D key={item.id} className="surface-paper h-full p-5">
+                <article className="flex h-full flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--bg-stone)] text-[var(--bg-olive)]">
@@ -140,13 +137,13 @@ export function TentangExperience({
                     </div>
                   )}
                 </article>
-              </StaggerItem>
+              </DepthCard3D>
             ))}
-          </StaggerGroup>
+          </div>
         </section>
 
-        {/* 10 Verified Certificates & Credly Links */}
-        <section aria-labelledby="certificates-heading" className="mt-12" id="sertifikat">
+        {/* 10 Sertifikat & Pencapaian */}
+        <section aria-labelledby="certificates-heading" className="relative z-10 mt-12" id="sertifikat">
           <RevealOnScroll y={12}>
             <h2
               className="font-display text-2xl font-bold text-[var(--bg-olive)] sm:text-3xl"
@@ -156,10 +153,10 @@ export function TentangExperience({
             </h2>
           </RevealOnScroll>
 
-          <StaggerGroup className="mt-5 grid gap-4 md:grid-cols-2">
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
             {CERTIFICATES.map((cert) => (
-              <StaggerItem key={cert.title} pop>
-                <article className="surface-paper flex h-full items-start gap-3.5 p-5">
+              <DepthCard3D key={cert.title} className="surface-paper h-full p-5">
+                <article className="flex h-full items-start gap-3.5">
                   <span
                     aria-hidden="true"
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-stone)] text-[var(--bg-olive)]"
@@ -193,15 +190,14 @@ export function TentangExperience({
                     )}
                   </div>
                 </article>
-              </StaggerItem>
+              </DepthCard3D>
             ))}
-          </StaggerGroup>
+          </div>
         </section>
 
-        {/* Concise Sadare Hold Note */}
-        <p className="mt-8 text-xs text-[var(--ink-muted)]">{HELD_WORK_NOTE}</p>
+        <p className="relative z-10 mt-8 text-xs text-[var(--ink-muted)]">{HELD_WORK_NOTE}</p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-7">
+        <div className="relative z-10 mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-7">
           <div className="flex flex-wrap gap-3">
             <TactilePress>
               <Link className="btn-secondary" href="/karya">

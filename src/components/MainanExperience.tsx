@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Activity,
   Calculator,
@@ -14,7 +15,28 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { RevealOnScroll, TactilePress } from "@/components/MotionPrimitives";
+import { TactilePress } from "@/components/MotionPrimitives";
+import {
+  DepthCard3D,
+  FloatingSakuraDepthField,
+  GlobalScrollBeam,
+  KineticPageHeader,
+  VelocityScrollRail,
+} from "@/components/ScrollChoreography";
+
+const MAINAN_RAIL_A = [
+  "CSIRT PACKET SHIELD",
+  "MATRIX DOT-PRODUCT",
+  "ASCII GLYPH MEMORY",
+  "60 FPS · ZERO LAG",
+];
+
+const MAINAN_RAIL_B = [
+  "UKM CSIRT PCR",
+  "PROYEKSI · ALJABAR MATRIKS",
+  "WEBGL2 · 3D ASCII SHADER",
+  "KEYBOARD & TOUCH READY",
+];
 
 type GameTabId = "csirt" | "matrix" | "memory";
 
@@ -896,71 +918,97 @@ const GAME_TABS: readonly {
 ];
 
 export function MainanExperience() {
+  const prefersReduced = useReducedMotion();
   const [activeTab, setActiveTab] = useState<GameTabId>("csirt");
 
   return (
-    <div className="bg-[var(--bg-canvas)] pb-20 pt-28 sm:pt-32">
-      <div className="mx-auto max-w-[1040px] px-5 sm:px-8">
-        <RevealOnScroll y={12}>
-          <header className="max-w-[54ch]">
-            <h1 className="font-display text-[clamp(2.2rem,5.5vw,4rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[var(--bg-olive)]">
-              Mainan &amp; Mini-Game.
-            </h1>
-            <p className="mt-2.5 text-base text-[var(--ink-secondary)]">
-              Keamanan siber, aljabar matriks, dan memori ASCII.
-            </p>
-          </header>
-        </RevealOnScroll>
+    <div className="relative bg-[var(--bg-canvas)] pb-20 pt-24 sm:pt-28">
+      <GlobalScrollBeam />
+      <FloatingSakuraDepthField />
+
+      <div className="relative z-10 mx-auto max-w-[1040px] px-5 sm:px-8">
+        <KineticPageHeader
+          eyebrow="PLAYGROUND INTERAKTIF · 3 MINI-GAME"
+          subtitle="Keamanan siber, aljabar matriks, dan memori glif ASCII."
+          tags={["CSIRT Shield", "Matrix Dot", "ASCII Memory"]}
+          wordBottom="MINI-GAME"
+          wordTop="MAINAN &"
+        />
 
         {/* Tab Switcher */}
         <nav
           aria-label="Pilih mini-game"
-          className="mt-8 grid gap-2.5 sm:grid-cols-3"
+          className="mt-8 grid gap-3 sm:grid-cols-3"
           role="tablist"
         >
           {GAME_TABS.map((tab) => {
             const Icon = tab.icon;
             const selected = activeTab === tab.id;
             return (
-              <button
+              <DepthCard3D
                 key={tab.id}
-                aria-selected={selected}
-                className={`flex min-w-0 items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors ${
-                  selected
-                    ? "border-[var(--bg-olive)] bg-[var(--bg-olive)] text-[var(--bg-paper)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-paper)] text-[var(--ink-primary)] hover:border-[var(--bg-olive)]"
-                }`}
-                onClick={() => setActiveTab(tab.id)}
-                role="tab"
-                type="button"
+                className="rounded-2xl"
+                dark={selected}
               >
-                <span className="flex min-w-0 items-center gap-2.5">
-                  <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-                  <span className="truncate text-sm font-bold">{tab.label}</span>
-                </span>
-                <span
-                  className={`font-code shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                    selected
-                      ? "bg-white/15 text-[var(--bg-paper)]"
-                      : "bg-[var(--bg-stone)] text-[var(--bg-olive-mid)]"
-                  }`}
-                >
-                  {tab.tag}
-                </span>
-              </button>
+                <TactilePress className="w-full">
+                  <button
+                    aria-selected={selected}
+                    className={`flex min-w-0 w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors ${
+                      selected
+                        ? "border-[var(--bg-olive)] bg-[var(--bg-olive)] text-[var(--bg-paper)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-paper)] text-[var(--ink-primary)] hover:border-[var(--bg-olive)]"
+                    }`}
+                    onClick={() => setActiveTab(tab.id)}
+                    role="tab"
+                    type="button"
+                  >
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <Icon aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+                      <span className="truncate text-sm font-bold">{tab.label}</span>
+                    </span>
+                    <span
+                      className={`font-code shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        selected
+                          ? "bg-white/15 text-[var(--bg-paper)]"
+                          : "bg-[var(--bg-stone)] text-[var(--bg-olive-mid)]"
+                      }`}
+                    >
+                      {tab.tag}
+                    </span>
+                  </button>
+                </TactilePress>
+              </DepthCard3D>
             );
           })}
         </nav>
 
-        {/* Active Game Stage */}
+        {/* Active Game Stage with spring crossfade */}
         <div className="mt-6">
-          {activeTab === "csirt" ? <CsirtPacketShieldGame isActive /> : null}
-          {activeTab === "matrix" ? <MatrixDotProductDashGame /> : null}
-          {activeTab === "memory" ? <AsciiGlyphMemoryGame isActive /> : null}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={prefersReduced ? undefined : { opacity: 0, y: -10, scale: 0.99 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 12, scale: 0.99 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <DepthCard3D className="rounded-[24px]">
+                {activeTab === "csirt" ? <CsirtPacketShieldGame isActive /> : null}
+                {activeTab === "matrix" ? <MatrixDotProductDashGame /> : null}
+                {activeTab === "memory" ? <AsciiGlyphMemoryGame isActive /> : null}
+              </DepthCard3D>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
+        <VelocityScrollRail
+          className="mt-12 rounded-2xl border"
+          rowA={MAINAN_RAIL_A}
+          rowB={MAINAN_RAIL_B}
+        />
+
         {/* Bottom navigation */}
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-8">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-8">
           <TactilePress>
             <Link className="btn-secondary" href="/karya">
               Lihat Proyek Nyata

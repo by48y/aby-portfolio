@@ -1,10 +1,18 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "framer-motion";
 import { ArrowRight, ArrowUpRight, Info, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   HELD_WORK_NOTE,
   PROJECTS,
@@ -13,9 +21,26 @@ import {
 } from "@/data/profile";
 import { DataWarehouseDiagram } from "./DataWarehouseDiagram";
 import { MarqueeRibbon } from "./MarqueeRibbon";
-import { RevealOnScroll, StaggerGroup, StaggerItem, TactilePress } from "./MotionPrimitives";
+import { RevealOnScroll, TactilePress } from "./MotionPrimitives";
+import { DepthCard3D, VelocityScrollRail } from "./ScrollChoreography";
 import { StudioBinderShowcase } from "./StudioBinderShowcase";
 import { TechIcon } from "./TechIcons";
+
+const HOME_RAIL_A = [
+  "BITESAVR · NEXT.JS",
+  "PROYEKSI · MATRIKS",
+  "DATA WAREHOUSE · SQL",
+  "13 PROYEK NYATA",
+  "9 KARYA GRAFIS",
+];
+
+const HOME_RAIL_B = [
+  "TYPESCRIPT · REACT",
+  "LARAVEL · PHP · PYTHON",
+  "THREE.JS · WEBGL2",
+  "UI/UX · FIGMA",
+  "PEKANBARU · PCR",
+];
 
 const FILTERS: { key: ProjectFilterKey; label: string }[] = [
   { key: "semua", label: "Semua" },
@@ -129,8 +154,19 @@ function ProjectLaptopMockup({ project, large = false }: { project: ProjectItem;
 
 export function HomeShowcaseExperience() {
   const prefersReduced = useReducedMotion();
+  const projectHeaderRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<ProjectFilterKey>("semua");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+
+  const { scrollYProgress: headerP, scrollY } = useScroll({
+    target: projectHeaderRef,
+    offset: ["start end", "end start"],
+  });
+  const scrollVel = useVelocity(scrollY);
+  const smoothVel = useSpring(scrollVel, { stiffness: 260, damping: 36 });
+  const headingSkew = useTransform(smoothVel, [-1800, 0, 1800], [-5, 0, 5]);
+  const headingX = useTransform(headerP, [0, 1], [-24, 48]);
+  const subX = useTransform(headerP, [0, 1], [24, -24]);
 
   const filteredProjects = useMemo(
     () => (filter === "semua" ? PROJECTS : PROJECTS.filter((p) => p.filterKey === filter)),
@@ -169,22 +205,29 @@ export function HomeShowcaseExperience() {
       {/* ACT 3: ULTRA-CLEAN HIGH-WHITESPACE EDITORIAL PROJECT GALLERY (#project) */}
       <section
         aria-labelledby="project-heading"
-        className="bg-[var(--bg-paper)] py-20 sm:py-28"
+        className="overflow-x-clip bg-[var(--bg-paper)] py-20 sm:py-28"
         id="project"
       >
         <div className="mx-auto max-w-[1260px] px-5 sm:px-8">
-          {/* Asymmetric Editorial Top Header (Exact Arilla Calm Proportion) */}
-          <RevealOnScroll className="flex flex-col justify-between gap-6 md:flex-row md:items-end" y={14}>
-            <h2
+          {/* Asymmetric Kinetic Editorial Top Header */}
+          <div
+            ref={projectHeaderRef}
+            className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
+          >
+            <motion.h2
               className="font-display text-[clamp(3rem,7.2vw,6.2rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] text-[var(--bg-olive)]"
               id="project-heading"
+              style={prefersReduced ? undefined : { x: headingX, skewX: headingSkew }}
             >
               PROJECT
-            </h2>
-            <p className="max-w-[34ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+            </motion.h2>
+            <motion.p
+              className="max-w-[34ch] text-base leading-relaxed text-[var(--ink-secondary)]"
+              style={prefersReduced ? undefined : { x: subX }}
+            >
               Klik kartu untuk melihat detail, peran, dan stack proyek.
-            </p>
-          </RevealOnScroll>
+            </motion.p>
+          </div>
 
           {/* Segmented Pill Filter Bar */}
           <RevealOnScroll delay={0.05} y={10}>
@@ -223,14 +266,14 @@ export function HomeShowcaseExperience() {
             </div>
           </RevealOnScroll>
 
-          {/* Clean 2-Column Symmetric Card Grid */}
-          <StaggerGroup
-            key={filter}
-            className="mt-10 grid gap-x-8 gap-y-11 md:grid-cols-2"
-            staggerDelay={0.07}
-          >
-            {filteredProjects.map((project) => (
-              <StaggerItem key={project.id} pop>
+          {/* Clean 2-Column 3D Depth & Cursor-Spotlight Card Grid */}
+          <div key={filter} className="mt-10 grid gap-x-8 gap-y-11 md:grid-cols-2">
+            {filteredProjects.map((project, idx) => (
+              <DepthCard3D
+                key={project.id}
+                className="rounded-[28px] p-1"
+                wrapperClassName={idx % 2 === 1 ? "md:mt-6" : ""}
+              >
                 <article className="group">
                   <TactilePress>
                     <button
@@ -271,26 +314,29 @@ export function HomeShowcaseExperience() {
                     </button>
                   </TactilePress>
                 </article>
-              </StaggerItem>
+              </DepthCard3D>
             ))}
-          </StaggerGroup>
+          </div>
+        </div>
 
+        {/* Opposing Dual-Row Velocity-Reactive Scroll Rail */}
+        <VelocityScrollRail className="mt-16" rowA={HOME_RAIL_A} rowB={HOME_RAIL_B} />
+
+        <div className="mx-auto max-w-[1260px] px-5 sm:px-8">
           {/* CTA to full 13-project archive & Design Gallery */}
-          <RevealOnScroll
-            className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 py-4 sm:px-6"
-            delay={0.05}
-            y={12}
-          >
-            <p className="text-sm font-medium text-[var(--ink-secondary)]">
-              Arsip lengkap: 13 proyek &amp; 9 karya grafis.
-            </p>
-            <TactilePress>
-              <Link className="btn-primary !min-h-[44px] !px-5 !text-sm" href="/karya">
-                <span>Buka Arsip Lengkap</span>
-                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-              </Link>
-            </TactilePress>
-          </RevealOnScroll>
+          <DepthCard3D className="mt-12 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 py-4 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="text-sm font-medium text-[var(--ink-secondary)]">
+                Arsip lengkap: 13 proyek &amp; 9 karya grafis.
+              </p>
+              <TactilePress>
+                <Link className="btn-primary !min-h-[44px] !px-5 !text-sm" href="/karya">
+                  <span>Buka Arsip Lengkap</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                </Link>
+              </TactilePress>
+            </div>
+          </DepthCard3D>
 
           {/* Subtle Transparent Curation Footnote for Sadare */}
           <RevealOnScroll delay={0.08} y={10}>

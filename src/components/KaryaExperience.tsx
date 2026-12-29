@@ -15,8 +15,30 @@ import {
   type ProjectFilterKey,
 } from "@/data/profile";
 import { DataWarehouseDiagram } from "./DataWarehouseDiagram";
-import { RevealOnScroll, StaggerGroup, StaggerItem, TactilePress } from "./MotionPrimitives";
+import { RevealOnScroll, TactilePress } from "./MotionPrimitives";
+import {
+  DepthCard3D,
+  FloatingSakuraDepthField,
+  GlobalScrollBeam,
+  KineticPageHeader,
+  ParallaxCurtainFrame,
+  VelocityScrollRail,
+} from "./ScrollChoreography";
 import { TechIcon } from "./TechIcons";
+
+const KARYA_RAIL_A = [
+  "ARSIP 2024 · 8 PROYEK",
+  "ARDUINO · JAVA · FIGMA",
+  "WEB · DESKTOP · HARDWARE",
+  "9 KARYA GALERI DESAIN",
+];
+
+const KARYA_RAIL_B = [
+  "NEXT.JS · TYPESCRIPT · TAILWIND",
+  "LARAVEL · SQL · DATA WAREHOUSE",
+  "THREE.JS · WEBGL2 · MOTION",
+  "PRISM · FABRIC · HEPPYCLOUD",
+];
 
 const FILTERS: { key: ProjectFilterKey; label: string }[] = [
   { key: "semua", label: "Semua" },
@@ -108,57 +130,57 @@ export function KaryaExperience() {
   }, [selectedDesign]);
 
   return (
-    <div className="bg-[var(--bg-canvas)] pb-20 pt-28 sm:pt-32">
-      <div className="mx-auto max-w-[1040px] px-5 sm:px-8">
-        <RevealOnScroll y={14}>
-          <header>
-            <h1 className="font-display text-[clamp(2.4rem,6vw,4.4rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[var(--bg-olive)]">
-              Karya Pilihan
-            </h1>
-            <p className="mt-2.5 text-base text-[var(--ink-secondary)]">
-              13 proyek nyata &amp; 9 karya grafis.
-            </p>
+    <div className="relative bg-[var(--bg-canvas)] pb-20 pt-24 sm:pt-28">
+      <GlobalScrollBeam />
+      <FloatingSakuraDepthField />
 
-            <div className="mt-6 flex flex-wrap gap-2">
-              {FILTERS.map((f) => {
-                const count =
-                  f.key === "semua"
-                    ? PROJECTS.length
-                    : PROJECTS.filter((p) => p.filterKey === f.key).length;
-                const selected = filter === f.key;
-                return (
-                  <button
-                    key={f.key}
-                    aria-pressed={selected}
-                    className={`relative inline-flex min-h-[42px] items-center gap-1.5 rounded-full border px-4 text-xs font-semibold transition-colors sm:text-sm ${
-                      selected
-                        ? "border-[var(--bg-olive)] text-[var(--bg-paper)]"
-                        : "border-[var(--border-subtle)] bg-[var(--bg-paper)] text-[var(--ink-primary)] hover:border-[var(--bg-olive)]"
-                    }`}
-                    type="button"
-                    onClick={() => setFilter(f.key)}
-                  >
-                    {selected && (
-                      <motion.span
-                        aria-hidden="true"
-                        className="absolute inset-0 rounded-full bg-[var(--bg-olive)]"
-                        layoutId={prefersReduced ? undefined : "karya-page-filter"}
-                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      />
-                    )}
-                    <span className="relative z-10">{f.label}</span>
-                    <span className="font-code relative z-10 text-xs opacity-75">{count}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </header>
-        </RevealOnScroll>
+      <div className="relative z-10 mx-auto max-w-[1040px] px-5 sm:px-8">
+        <KineticPageHeader
+          eyebrow="ARSIP LENGKAP · 13 PROYEK & 9 GRAFIS"
+          subtitle="Proyek pilihan, arsip eksplorasi 2024, dan galeri grafis."
+          tags={["5 Pilihan Utama", "8 Arsip 2024", "9 Galeri Desain"]}
+          wordBottom="PILIHAN"
+          wordTop="KARYA"
+        >
+          <div className="mt-6 flex flex-wrap gap-2">
+            {FILTERS.map((f) => {
+              const count =
+                f.key === "semua"
+                  ? PROJECTS.length
+                  : PROJECTS.filter((p) => p.filterKey === f.key).length;
+              const selected = filter === f.key;
+              return (
+                <button
+                  key={f.key}
+                  aria-pressed={selected}
+                  className={`relative inline-flex min-h-[42px] items-center gap-1.5 rounded-full border px-4 text-xs font-semibold transition-colors sm:text-sm ${
+                    selected
+                      ? "border-[var(--bg-olive)] text-[var(--bg-paper)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-paper)] text-[var(--ink-primary)] hover:border-[var(--bg-olive)]"
+                  }`}
+                  type="button"
+                  onClick={() => setFilter(f.key)}
+                >
+                  {selected && (
+                    <motion.span
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-[var(--bg-olive)]"
+                      layoutId={prefersReduced ? undefined : "karya-page-filter"}
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative z-10">{f.label}</span>
+                  <span className="font-code relative z-10 text-xs opacity-75">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </KineticPageHeader>
 
         <div className="mt-10 space-y-10">
-          {filteredProjects.map((project, idx) => (
-            <RevealOnScroll key={project.id} delay={Math.min(idx * 0.04, 0.16)} y={14}>
-              <article className="surface-paper overflow-hidden p-6 sm:p-8" id={project.id}>
+          {filteredProjects.map((project) => (
+            <DepthCard3D key={project.id} className="surface-paper p-6 sm:p-8">
+              <article id={project.id}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
                     {project.year}
@@ -187,7 +209,7 @@ export function KaryaExperience() {
                 <div className="mt-6">
                   {project.visualType === "image" && project.imageSrc ? (
                     <figure>
-                      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-stone)] p-2 sm:p-2.5">
+                      <ParallaxCurtainFrame className="border border-[var(--border-strong)] bg-[var(--bg-stone)] p-2 sm:p-2.5">
                         <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-olive-deep)]">
                           <Image
                             alt={project.imageAlt ?? project.title}
@@ -198,7 +220,7 @@ export function KaryaExperience() {
                             src={project.imageSrc}
                           />
                         </div>
-                      </div>
+                      </ParallaxCurtainFrame>
                       <figcaption className="mt-2.5 text-xs text-[var(--ink-muted)]">
                         {project.imageCaption}
                       </figcaption>
@@ -267,7 +289,7 @@ export function KaryaExperience() {
                   )}
                 </div>
               </article>
-            </RevealOnScroll>
+            </DepthCard3D>
           ))}
 
           {/* Transparent Hold Note for Sadare */}
@@ -287,6 +309,13 @@ export function KaryaExperience() {
             </div>
           </RevealOnScroll>
 
+          {/* Velocity-reactive divider band */}
+          <VelocityScrollRail
+            className="rounded-2xl border"
+            rowA={KARYA_RAIL_A}
+            rowB={KARYA_RAIL_B}
+          />
+
           {/* ARSIP PROYEK AWAL (2024) — 8 Restored Projects */}
           <section aria-labelledby="archive-heading" className="border-t border-[var(--border-subtle)] pt-12">
             <RevealOnScroll y={14}>
@@ -303,8 +332,7 @@ export function KaryaExperience() {
                   </h2>
                 </div>
                 <p className="max-w-[42ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  Eksplorasi awal di bidang mikrokontroler Arduino, aplikasi desktop Java, konsep UI
-                  editorial, dan antarmuka web.
+                  Arduino, desktop Java, UI editorial, dan antarmuka web.
                 </p>
               </div>
 
@@ -343,14 +371,10 @@ export function KaryaExperience() {
               </div>
             </RevealOnScroll>
 
-            <StaggerGroup
-              key={archiveFilter}
-              className="mt-6 grid gap-4 sm:grid-cols-2"
-              staggerDelay={0.05}
-            >
+            <div key={archiveFilter} className="mt-6 grid gap-4 sm:grid-cols-2">
               {filteredArchiveProjects.map((item) => (
-                <StaggerItem key={item.id} pop>
-                  <article className="surface-paper flex h-full flex-col justify-between p-5 sm:p-6">
+                <DepthCard3D key={item.id} className="surface-paper h-full p-5 sm:p-6">
+                  <article className="flex h-full flex-col justify-between">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="tag-chip font-code !text-[11px]">{item.category}</span>
@@ -378,9 +402,9 @@ export function KaryaExperience() {
                       ))}
                     </div>
                   </article>
-                </StaggerItem>
+                </DepthCard3D>
               ))}
-            </StaggerGroup>
+            </div>
           </section>
 
           {/* GALERI DESAIN — 9 Restored WebP Graphic Works */}
@@ -399,21 +423,17 @@ export function KaryaExperience() {
                   </h2>
                 </div>
                 <p className="max-w-[42ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  Kumpulan poster vertikal, banner horizontal, dan elemen grafis dari arsip awal.
-                  Klik gambar mana saja untuk pratinjau penuh.
+                  Klik gambar untuk pratinjau penuh.
                 </p>
               </div>
             </RevealOnScroll>
 
-            <StaggerGroup
-              className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-              staggerDelay={0.04}
-            >
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {DESIGN_GALLERY.map((design) => (
-                <StaggerItem
+                <DepthCard3D
                   key={design.id}
-                  className={design.isBanner ? "sm:col-span-2 lg:col-span-3" : ""}
-                  pop
+                  className="h-full rounded-[20px]"
+                  wrapperClassName={design.isBanner ? "sm:col-span-2 lg:col-span-3" : ""}
                 >
                   <TactilePress className="h-full">
                     <button
@@ -458,9 +478,9 @@ export function KaryaExperience() {
                       </div>
                     </button>
                   </TactilePress>
-                </StaggerItem>
+                </DepthCard3D>
               ))}
-            </StaggerGroup>
+            </div>
           </section>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-8">

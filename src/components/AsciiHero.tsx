@@ -1,14 +1,28 @@
 "use client";
 
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, Pause, Play, RotateCcw, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IDENTITY } from "@/data/profile";
 import { SakuraAsciiBackdrop } from "./SakuraAsciiBackdrop";
+import { GlobalScrollBeam } from "./ScrollChoreography";
 import { Sculpted3DText } from "./Sculpted3DText";
 
 export function AsciiHero() {
+  const prefersReduced = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
   const [sceneryMode, setSceneryMode] = useState<"hybrid" | "pure-ascii">("hybrid");
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const smoothScroll = useSpring(scrollYProgress, { stiffness: 150, damping: 26 });
+  const titleY = useTransform(smoothScroll, [0, 1], [0, -76]);
+  const titleScale = useTransform(smoothScroll, [0, 1], [1, 0.9]);
+  const barY = useTransform(smoothScroll, [0, 1], [0, 36]);
+  const barOpacity = useTransform(smoothScroll, [0, 0.8], [1, 0.2]);
 
   // Keyboard shortcut: press K to jump smoothly to #project
   useEffect(() => {
@@ -26,10 +40,13 @@ export function AsciiHero() {
 
   return (
     <section
+      ref={heroRef}
       aria-labelledby="hero-heading"
       className="relative flex h-[100svh] min-h-[620px] max-h-[1040px] w-full flex-col justify-between overflow-hidden bg-[var(--bg-canvas)]"
       id="beranda"
     >
+      <GlobalScrollBeam />
+
       <h1 className="sr-only" id="hero-heading">
         Portofolio {IDENTITY.name} — {IDENTITY.role}
       </h1>
@@ -41,7 +58,10 @@ export function AsciiHero() {
       <div aria-hidden="true" className="h-20 shrink-0" />
 
       {/* Centerpiece: Sculpted 3D "Portofolio" Three.js Typography hovering over sunlit Tokyo Sakura */}
-      <div className="relative z-10 flex flex-1 items-center justify-center px-3 sm:px-8">
+      <motion.div
+        className="relative z-10 flex flex-1 items-center justify-center px-3 sm:px-8"
+        style={prefersReduced ? undefined : { y: titleY, scale: titleScale }}
+      >
         <div className="h-[260px] w-full max-w-[1260px] sm:h-[380px] lg:h-[460px]">
           <Sculpted3DText
             ariaLabel="Tipografi 3D Portofolio milik Aby Amanullah di atas pemandangan Tokyo Sakura ASCII"
@@ -50,10 +70,13 @@ export function AsciiHero() {
             variant="hero"
           />
         </div>
-      </div>
+      </motion.div>
 
       {/* Ultra-clean unobtrusive bottom bar (zero clutter, zero noisy hero boxes) */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-3 px-5 pb-6 sm:px-8 sm:pb-8">
+      <motion.div
+        className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-3 px-5 pb-6 sm:px-8 sm:pb-8"
+        style={prefersReduced ? undefined : { y: barY, opacity: barOpacity }}
+      >
         <p className="rounded-full border border-[var(--border-subtle)] bg-[rgba(247,244,239,0.82)] px-4 py-2 text-xs font-semibold text-[var(--bg-olive)] backdrop-blur-md">
           {IDENTITY.name} · {IDENTITY.city}
         </p>
@@ -103,7 +126,7 @@ export function AsciiHero() {
             <span>Putar Intro</span>
           </button>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

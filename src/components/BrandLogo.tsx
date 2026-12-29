@@ -8,6 +8,8 @@ const DEFAULT_ASSETS: OptionalPublicAssets = {
   hasLogoPng: false,
   hasRainScenery: false,
   hasBridgeScenery: false,
+  hasServerScenery: false,
+  hasCampusScenery: false,
 };
 
 const AssetAvailabilityContext = createContext<OptionalPublicAssets>(DEFAULT_ASSETS);

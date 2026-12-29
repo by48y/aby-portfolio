@@ -1,6 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight, Briefcase, Check, Copy, Mail, MapPin, RotateCw } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,12 +37,27 @@ const FOLDER_TABS = [
 
 export function StudioBinderShowcase() {
   const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeTab, setActiveTab] = useState(0);
   const [badgeFlipped, setBadgeFlipped] = useState(false);
   const [swingDeg, setSwingDeg] = useState(0);
   const [copied, setCopied] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const dragOriginX = useRef<number | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothDesk = useSpring(scrollYProgress, { stiffness: 145, damping: 26 });
+  const bgScale = useTransform(smoothDesk, [0, 1], [1.09, 1]);
+  const bgY = useTransform(smoothDesk, [0, 1], [-22, 22]);
+  const folderY = useTransform(smoothDesk, [0, 1], [40, -24]);
+  const folderRot = useTransform(smoothDesk, [0, 0.5, 1], [-2.2, -0.9, 0.6]);
+  const badgeY = useTransform(smoothDesk, [0, 1], [-18, 30]);
+  const badgeRot = useTransform(smoothDesk, [0, 0.5, 1], [2.2, 0, -1.8]);
+  const asciiY = useTransform(smoothDesk, [0, 1], [48, -28]);
+  const asciiRot = useTransform(smoothDesk, [0, 0.5, 1], [1.8, 0, -1.1]);
 
   const copyEmail = async () => {
     try {
@@ -49,19 +71,25 @@ export function StudioBinderShowcase() {
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Tentang Aby Amanullah di meja studio"
       className="relative overflow-hidden py-16 sm:py-24 lg:py-28"
       id="tentang"
     >
-      {/* Bespoke Nano Banana Kyoto Minimalist Studio Desk Flat-Lay */}
-      <Image
-        alt=""
+      {/* Bespoke Nano Banana Kyoto Minimalist Studio Desk Flat-Lay with subtle scroll parallax */}
+      <motion.div
         aria-hidden="true"
-        className="object-cover object-center"
-        fill
-        sizes="100vw"
-        src="/scenery/studio-desk-fhd.webp"
-      />
+        className="pointer-events-none absolute inset-0"
+        style={prefersReduced ? undefined : { scale: bgScale, y: bgY }}
+      >
+        <Image
+          alt=""
+          className="object-cover object-center"
+          fill
+          sizes="100vw"
+          src="/scenery/studio-desk-fhd.webp"
+        />
+      </motion.div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -74,7 +102,10 @@ export function StudioBinderShowcase() {
       <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-7">
           {/* LEFT (5 cols): Tactile 4-Tab Manila/Architectural Studio Folder with Paperclip */}
-          <div className="min-w-0 lg:col-span-5 lg:-rotate-[0.9deg]">
+          <motion.div
+            className="min-w-0 lg:col-span-5"
+            style={prefersReduced ? undefined : { y: folderY, rotate: folderRot }}
+          >
             <RevealOnScroll y={12}>
               <div
                 aria-label="Tab folder profil Aby Amanullah"
@@ -379,10 +410,13 @@ export function StudioBinderShowcase() {
                 </div>
               </div>
             </RevealOnScroll>
-          </div>
+          </motion.div>
 
           {/* CENTER (3 cols): Swinging & Click-to-Flip Dark-Olive Lanyard Studio ID Pass */}
-          <div className="flex flex-col items-center lg:col-span-3">
+          <motion.div
+            className="flex flex-col items-center lg:col-span-3"
+            style={prefersReduced ? undefined : { y: badgeY, rotate: badgeRot }}
+          >
             <RevealOnScroll className="flex flex-col items-center" delay={0.08} y={14}>
               {/* Interactive Swing Pivot */}
               <div
@@ -531,14 +565,17 @@ export function StudioBinderShowcase() {
                 ))}
               </div>
             </RevealOnScroll>
-          </div>
+          </motion.div>
 
           {/* RIGHT (4 cols): Aby's Approved Live Interactive 3D ASCII Cartoon Portrait on the Desk */}
-          <div className="min-w-0 lg:col-span-4">
+          <motion.div
+            className="min-w-0 lg:col-span-4"
+            style={prefersReduced ? undefined : { y: asciiY, rotate: asciiRot }}
+          >
             <RevealOnScroll delay={0.12} y={14}>
               <AsciiPortraitDeskUnit />
             </RevealOnScroll>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
