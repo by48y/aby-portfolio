@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight, Eye, Pause, Play } from "lucide-react";
+import { ArrowDown, ArrowRight, Eye, Pause, Play, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { IDENTITY } from "@/data/profile";
+import { SakuraAsciiBackdrop } from "./SakuraAsciiBackdrop";
 
 // Exact approved ASCII glyph ramp from Stage 1 (shape, silhouette, and mapping preserved verbatim):
 // 0..16  : Dense dark (hair/brows/eyes) -> mid -> Open light (skin/shirt)
@@ -60,7 +61,7 @@ void main() {
 }
 `;
 
-// Soft sculptural paper relief shade inside the bust tuned for Warm Linen (#F6F3EC)
+// Soft sculptural paper relief shade tuned for Whitewash (#EBE7E2) + Olive Green (#313607)
 const GLAZE_FRAG = `#version 300 es
 precision highp float;
 in vec2 vUv;
@@ -82,7 +83,7 @@ void main() {
   float ndotl = max(0.0, dot(n, lightDir));
   float shade = (1.0 - ndotl) * edgeMask;
 
-  vec3 shadowTint = vec3(0.118, 0.110, 0.102);
+  vec3 shadowTint = vec3(0.192, 0.212, 0.027);
   float outAlpha = shade * 0.08 * (1.0 - smoothstep(0.20, 0.92, uScroll));
   fragColor = vec4(shadowTint, outAlpha);
 }
@@ -158,35 +159,36 @@ void main() {
 
   float calmBreath = 0.98 + 0.02 * sin(uTime * 1.05 + aSeed.w * 6.2831);
 
-  // Warm Architectural Sand ink calibration:
-  // Espresso Slate (#1E1C1A) dense hair/brows/pupils + Deep Teal (#0F6E7A) crisp contours
-  // + Rust Coral (#C74B32) energy highlight on cursor scatter
+  // Ref 1 Botanical Ink Calibration on Whitewash (#EBE7E2):
+  // Dense hair/brows/pupils -> Deep Olive Green (#313607)
+  // Facial contours -> Deep Berry (#9E1D6E) / Olive Green edge definition
+  // Cursor dispersion spark -> Vivid Bougainvillea Pink (#D9369C)
   vec3 color;
   float inkStrength = 1.0;
 
   if (lum < 0.30) {
     float t = lum / 0.30;
-    color = mix(vec3(0.095, 0.088, 0.082), vec3(0.18, 0.165, 0.152), t);
-    color = mix(color, vec3(0.059, 0.431, 0.478), clamp(spec * 0.62 + rim * 0.24, 0.0, 0.52));
+    color = mix(vec3(0.155, 0.175, 0.025), vec3(0.235, 0.260, 0.055), t);
+    color = mix(color, vec3(0.620, 0.114, 0.431), clamp(spec * 0.50 + rim * 0.24, 0.0, 0.44));
     inkStrength = 0.97;
   } else if (edge > 0.45 && lum < 0.76) {
-    color = mix(vec3(0.059, 0.38, 0.43), vec3(0.059, 0.45, 0.50), ndotl);
-    inkStrength = 0.93;
+    color = mix(vec3(0.22, 0.245, 0.045), vec3(0.62, 0.114, 0.431), clamp(ndotl * 0.65, 0.0, 0.65));
+    inkStrength = 0.94;
   } else if (lum > 0.89) {
-    color = vec3(0.60, 0.57, 0.52);
-    inkStrength = 0.40;
+    color = vec3(0.62, 0.60, 0.55);
+    inkStrength = 0.42;
   } else {
     float t = clamp((lum - 0.30) / 0.70, 0.0, 1.0);
     float lightLift = (0.14 * ndotl + 0.12 * spec + 0.06 * aCellPos.z);
     float shirtCalm = aCellPos.y < -0.46 ? 0.06 : 0.0;
-    color = mix(vec3(0.28, 0.255, 0.23), vec3(0.56, 0.525, 0.475), clamp(t + lightLift + shirtCalm, 0.0, 1.0)) * calmBreath;
-    inkStrength = mix(0.88, 0.64, t);
+    color = mix(vec3(0.29, 0.31, 0.12), vec3(0.55, 0.54, 0.44), clamp(t + lightLift + shirtCalm, 0.0, 1.0)) * calmBreath;
+    inkStrength = mix(0.90, 0.66, t);
   }
 
-  // Cursor dispersion spark: Deep Teal blending into Rust Coral at peak energy
-  vec3 sparkCol = mix(vec3(0.059, 0.431, 0.478), vec3(0.780, 0.294, 0.196), clamp(energy * 1.15, 0.0, 1.0));
-  color = mix(color, sparkCol, clamp(energy * 0.94, 0.0, 0.94));
-  inkStrength = mix(inkStrength, 1.0, clamp(energy * 0.88, 0.0, 0.88));
+  // Cursor dispersion spark: vivid Bougainvillea / Sakura Pink (#D9369C)
+  vec3 sparkCol = mix(vec3(0.620, 0.114, 0.431), vec3(0.851, 0.212, 0.612), clamp(energy * 1.15, 0.0, 1.0));
+  color = mix(color, sparkCol, clamp(energy * 0.96, 0.0, 0.96));
+  inkStrength = mix(inkStrength, 1.0, clamp(energy * 0.90, 0.0, 0.90));
 
   float glyphOut = baseGlyph;
   if (energy > 0.22) {
@@ -325,6 +327,7 @@ export function AsciiHero() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [viewMode, setViewMode] = useState<"ascii" | "clean">("ascii");
+  const [sceneryMode, setSceneryMode] = useState<"hybrid" | "pure-ascii">("hybrid");
 
   const pausedRef = useRef(false);
   const reducedMotionRef = useRef(false);
@@ -720,7 +723,7 @@ export function AsciiHero() {
     window.addEventListener("resize", resize, { passive: true });
 
     const drawFrame = (timeSec: number, staticMode: boolean) => {
-      gl.clearColor(0.9647, 0.9529, 0.9255, 0.0);
+      gl.clearColor(0.9216, 0.9059, 0.8863, 0.0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -937,27 +940,30 @@ export function AsciiHero() {
     <section
       ref={heroSectionRef}
       aria-labelledby="hero-name"
-      className="relative overflow-x-clip bg-[var(--color-linen)] pb-14 pt-24 sm:pb-20 sm:pt-28 lg:pt-24"
+      className="relative min-h-[min(100svh,940px)] overflow-x-clip bg-[var(--bg-canvas)] pb-14 pt-24 sm:pb-24 sm:pt-32"
+      id="hero-stage"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
-          {/* Asymmetric Editorial Copy Column */}
-          <div className="order-2 min-w-0 lg:order-1 lg:col-span-6">
-            <div className="hero-rise-1 inline-flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-sand)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-espresso)]">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-[var(--color-coral)]"
-                />
-                <span>Studio Digital Satu Orang</span>
-              </span>
-              <span className="font-code text-xs text-[var(--color-teal)]">
-                {IDENTITY.institution} · {IDENTITY.studyPeriod}
-              </span>
-            </div>
+      {/* Live Tokyo Sakura Riverside ASCII + Nano Banana Scenic Backdrop */}
+      <SakuraAsciiBackdrop mode={sceneryMode} paused={userPaused} />
+
+      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* Left Sunlit Editorial Column (unslop-ui: zero eyebrows, zero redundant badges, 1 filled CTA) */}
+          <div className="relative order-2 min-w-0 lg:order-1 lg:col-span-6">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px]"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 38% 50%, rgba(235, 231, 226, 0.9) 0%, rgba(235, 231, 226, 0.72) 55%, rgba(235, 231, 226, 0) 84%)",
+              }}
+            />
+            <p className="text-sm font-semibold text-[var(--accent-berry)]">
+              {IDENTITY.institution} · {IDENTITY.major} ({IDENTITY.studyPeriod})
+            </p>
 
             <h1
-              className="hero-rise-2 font-display mt-5 text-[clamp(2.45rem,5.4vw,4.9rem)] font-extrabold leading-[0.94] tracking-[-0.04em] text-[var(--color-espresso)]"
+              className="font-display mt-2.5 text-[clamp(2.45rem,5.7vw,5.15rem)] font-bold leading-[0.94] tracking-[-0.04em] text-[var(--bg-olive)]"
               id="hero-name"
             >
               ABY
@@ -965,36 +971,41 @@ export function AsciiHero() {
               AMANULLAH
             </h1>
 
-            <p className="hero-rise-3 mt-5 text-lg font-semibold text-[var(--color-teal)] sm:text-xl">
+            <p className="mt-4 text-lg font-semibold text-[var(--ink-primary)] sm:mt-5 sm:text-xl">
               {IDENTITY.role}
             </p>
 
-            <p className="hero-rise-3 mt-3 max-w-[52ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+            <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-[var(--ink-primary)]">
               {IDENTITY.tagline}
             </p>
 
-            <div className="hero-rise-4 mt-8 flex flex-wrap items-center gap-3">
+            {/* Ref 1 clean action rhythm: 1 filled Olive button + 1 understated underlined editorial link */}
+            <div className="mt-7 flex flex-wrap items-center gap-6 sm:mt-8">
               <a className="btn-primary" href="#monolit-3d">
-                <span>Lihat Monolit 3D Scroll</span>
+                <span>Lihat Monolit 3D</span>
                 <ArrowDown aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
               </a>
-              <Link className="btn-teal" href="/karya">
-                <span>Buka Halaman Karya</span>
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+              <Link className="link-editorial" href="/karya">
+                <span>Jelajahi 5 karya pilihan</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
               </Link>
             </div>
 
-            <p className="hero-rise-4 font-code mt-7 text-xs text-[var(--ink-muted)]">
-              Tekan tombol <kbd className="rounded border border-[var(--border-strong)] bg-[var(--color-sand)] px-1.5 py-0.5 font-semibold text-[var(--color-espresso)]">K</kbd> untuk melompat ke halaman Karya.
+            <p className="mt-6 text-xs font-medium text-[var(--ink-secondary)]">
+              Tekan tombol{" "}
+              <kbd className="font-code rounded border border-[var(--border-strong)] bg-[var(--bg-paper)] px-1.5 py-0.5 font-semibold text-[var(--ink-primary)]">
+                K
+              </kbd>{" "}
+              untuk langsung ke halaman Karya.
             </p>
           </div>
 
-          {/* Exact Approved 3D ASCII Cartoon Portrait Stage (frameless on Warm Linen) */}
+          {/* Right Exact Approved 3D ASCII Cartoon Portrait floating directly over Tokyo Sakura ASCII */}
           <div className="order-1 min-w-0 lg:order-2 lg:col-span-6">
             <div className="relative mx-auto flex flex-col items-center">
               <div
                 ref={stageContainerRef}
-                className="relative mx-auto aspect-[4/5] w-full max-w-[560px] overflow-hidden"
+                className="relative mx-auto aspect-[4/5] w-full max-w-[290px] overflow-hidden sm:max-w-[430px] lg:max-w-[540px]"
               >
                 {showWebgl && (
                   <canvas
@@ -1019,7 +1030,7 @@ export function AsciiHero() {
                     className="object-contain"
                     fill
                     priority
-                    sizes="(max-width: 768px) 90vw, 560px"
+                    sizes="(max-width: 768px) 90vw, 540px"
                     src={
                       viewMode === "clean"
                         ? "/hero/aby-portrait-clean.png"
@@ -1029,17 +1040,17 @@ export function AsciiHero() {
                 )}
               </div>
 
-              {/* Controls right beside the canvas (WCAG 2.2.2 Pause, Stop, Hide; no aria-pressed when label swaps) */}
-              <div className="mt-3 flex w-full max-w-[560px] flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border-subtle)] pt-3.5">
-                <p className="font-code text-xs text-[var(--ink-muted)]">
+              {/* Clean floating pill controls directly under the bust */}
+              <div className="mt-2 flex w-full max-w-[540px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[rgba(247,244,239,0.88)] px-3.5 py-2.5 backdrop-blur-md">
+                <p className="hidden text-xs text-[var(--ink-secondary)] sm:block">
                   {reducedMotion
-                    ? "Reduced motion aktif · tampilan statis"
-                    : "Arahkan kursor ke wajah untuk parallax 3D & sebaran karakter"}
+                    ? "Mode gerak minimal aktif"
+                    : "Arahkan kursor ke wajah untuk parallax 3D & kilau sakura"}
                 </p>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex w-full flex-wrap items-center justify-center gap-1.5 sm:w-auto sm:justify-end sm:gap-2">
                   <button
                     className="btn-ghost"
-                    disabled={reducedMotion || viewMode === "clean"}
+                    disabled={reducedMotion && viewMode === "clean"}
                     type="button"
                     onClick={() => setUserPaused((p) => !p)}
                   >
@@ -1048,7 +1059,18 @@ export function AsciiHero() {
                     ) : (
                       <Pause aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
                     )}
-                    <span>{userPaused ? "Lanjutkan" : "Jeda Gerak"}</span>
+                    <span>{userPaused ? "Lanjutkan" : "Jeda"}</span>
+                  </button>
+                  <button
+                    className="btn-ghost"
+                    data-active={sceneryMode === "pure-ascii"}
+                    type="button"
+                    onClick={() =>
+                      setSceneryMode((s) => (s === "hybrid" ? "pure-ascii" : "hybrid"))
+                    }
+                  >
+                    <Sparkles aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                    <span>{sceneryMode === "pure-ascii" ? "Latar Sakura" : "ASCII Murni"}</span>
                   </button>
                   <button
                     className="btn-ghost"
@@ -1057,7 +1079,7 @@ export function AsciiHero() {
                     onClick={() => setViewMode((m) => (m === "ascii" ? "clean" : "ascii"))}
                   >
                     <Eye aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                    <span>{viewMode === "clean" ? "Mode 3D ASCII" : "Potret Asli"}</span>
+                    <span>{viewMode === "clean" ? "Mode ASCII" : "Potret Asli"}</span>
                   </button>
                 </div>
               </div>

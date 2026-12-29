@@ -27,18 +27,18 @@ export function SculptureWorkbench({
   helperText,
 }: SculptureWorkbenchProps) {
   return (
-    <div className="border-t border-[var(--border-on-dark)] bg-[rgba(30,28,26,0.9)] px-5 py-4">
+    <div className="border-t border-[var(--border-on-dark)] bg-[rgba(30,34,4,0.92)] px-5 py-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         {explode ? (
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <label
-                className="inline-flex items-center gap-1.5 font-code text-[var(--color-sand)]"
+                className="inline-flex items-center gap-1.5 font-code text-[var(--bg-canvas)]"
                 htmlFor={explode.sliderId}
               >
                 <Sliders
                   aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-[var(--color-coral)]"
+                  className="h-4 w-4 shrink-0 text-[var(--accent-pink)]"
                   strokeWidth={1.75}
                 />
                 <span>
@@ -67,7 +67,7 @@ export function SculptureWorkbench({
             />
           </div>
         ) : (
-          <p className="font-code text-xs text-[var(--ink-on-dark-muted)]">
+          <p className="text-xs text-[var(--ink-on-dark-muted)]">
             {helperText ?? "Seret objek 3D untuk memutar sudut pandang"}
           </p>
         )}

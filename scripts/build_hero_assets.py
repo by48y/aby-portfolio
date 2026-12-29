@@ -324,8 +324,8 @@ def build_depth_and_normals(rgb: np.ndarray, alpha: np.ndarray) -> tuple[np.ndar
 
 
 def render_static_ascii(cal_lum: np.ndarray, depth: np.ndarray, edge_mag: np.ndarray, alpha: np.ndarray, normals_rgb: np.ndarray) -> Image.Image:
-    """Render high-res static ASCII portrait (960x1200) matching the Warm Architectural Sand WebGL2 shader.
-    Keeps the EXACT approved ASCII shape, density ramp, and proportions on calm #F6F3EC paper.
+    """Render high-res static ASCII portrait (960x1200) matching the Whitewash + Olive + Bougainvillea Pink shader.
+    Keeps the EXACT approved ASCII shape, density ramp, and proportions on #EBE7E2 paper.
     """
     out_w, out_h = 960, 1200
     cols = 96
@@ -339,16 +339,16 @@ def render_static_ascii(cal_lum: np.ndarray, depth: np.ndarray, edge_mag: np.nda
     light_dir /= np.linalg.norm(light_dir)
     ndotl_map = np.clip(np.sum(normals * light_dir[None, None, :], axis=2), 0.0, 1.0)
 
-    # Warm Architectural Sand ground (#F6F3EC = 246, 243, 236) with ultra-subtle sculptural 3D shadow shading
+    # Whitewash ground (#EBE7E2 = 235, 231, 226) with subtle Olive sculptural shadow inside bust
     shadow_zone = (1.0 - np.clip(ndotl_map, 0.0, 1.0)) * np.clip((alpha - 0.30) / 0.70, 0.0, 1.0)
     shadow_blur = np.asarray(
         Image.fromarray(np.clip(shadow_zone * 255, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(12)),
         dtype=np.float32,
     ) / 255.0
     bg_arr = np.zeros((h, w, 3), dtype=np.float32)
-    bg_arr[:, :, 0] = 246.0 - shadow_blur * 14.0
-    bg_arr[:, :, 1] = 243.0 - shadow_blur * 14.0
-    bg_arr[:, :, 2] = 236.0 - shadow_blur * 16.0
+    bg_arr[:, :, 0] = 235.0 - shadow_blur * 14.0
+    bg_arr[:, :, 1] = 231.0 - shadow_blur * 13.0
+    bg_arr[:, :, 2] = 226.0 - shadow_blur * 16.0
     canvas = Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), mode="RGB").resize(
         (out_w, out_h), Image.Resampling.BICUBIC
     )
@@ -396,52 +396,54 @@ def render_static_ascii(cal_lum: np.ndarray, depth: np.ndarray, edge_mag: np.nda
                 idx = int(np.clip(lum, 0.0, 0.999) * (len(ramp_dense_to_open) - 1))
                 ch = ramp_dense_to_open[idx]
 
-            # Warm Architectural Sand ink ramp (#F6F3EC ground):
-            # - Hair/brows/pupils: Espresso Slate (#1E1C1A) with Deep Teal (#0F6E7A) highlight on crests
-            # - Facial contours: Deep Teal (#0F6E7A)
-            # - Skin & shirt: warm calibrated charcoal-stone fading smoothly into Warm Linen
+            # Botanical Triad ink ramp (#EBE7E2 ground):
+            # - Hair/brows/pupils: Olive Green (#313607) with subtle Deep Berry glint
+            # - Facial contours: Deep Berry (#9E1D6E)
+            # - Skin & shirt: warm moss-olive fading cleanly toward Whitewash
             if lum < 0.30:
                 t = lum / 0.30
                 glint = max(0.0, ndotl - 0.65) * 1.3
-                ir = 24.0 + t * 22.0 + glint * 4.0
-                ig = 22.0 + t * 20.0 + glint * 64.0 + rim * 22.0
-                ib = 20.0 + t * 18.0 + glint * 72.0 + rim * 26.0
+                ir = 42.0 + t * 20.0 + glint * 62.0
+                ig = 46.0 + t * 20.0 + glint * 10.0
+                ib = 6.0 + t * 14.0 + glint * 50.0
             elif e > 0.45 and lum < 0.75:
-                ir, ig, ib = 15.0, 110.0, 122.0
+                ir, ig, ib = 158.0, 29.0, 110.0
             elif lum > 0.89:
-                ir, ig, ib = 166.0, 160.0, 148.0
+                ir, ig, ib = 166.0, 162.0, 150.0
             else:
                 t = np.clip((lum - 0.30) / 0.70, 0.0, 1.0)
                 shade = 1.0 - (0.20 * ndotl + 0.08 * d)
                 shirt_shift = 10.0 if (sy / h) > 0.74 else 0.0
-                ir = (72.0 + t * 80.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
-                ig = (66.0 + t * 76.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
-                ib = (60.0 + t * 70.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
+                ir = (76.0 + t * 76.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
+                ig = (80.0 + t * 72.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
+                ib = (42.0 + t * 88.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
 
-            # Blend with Warm Linen (#F6F3EC) by alpha near bust fade edge
-            cr = int(np.clip(246.0 * (1.0 - a) + ir * a, 0, 255))
-            cg = int(np.clip(243.0 * (1.0 - a) + ig * a, 0, 255))
-            cb = int(np.clip(236.0 * (1.0 - a) + ib * a, 0, 255))
+            # Blend with Whitewash (#EBE7E2) by alpha near bust fade edge
+            cr = int(np.clip(235.0 * (1.0 - a) + ir * a, 0, 255))
+            cg = int(np.clip(231.0 * (1.0 - a) + ig * a, 0, 255))
+            cb = int(np.clip(226.0 * (1.0 - a) + ib * a, 0, 255))
             draw.text((x0, y0 - 1), ch, fill=(cr, cg, cb), font=font)
 
     return canvas
 
 
 def build_og_image(ascii_img: Image.Image) -> None:
-    """Generate bespoke 1200x630 Warm Architectural Sand 5-color OG card."""
-    og = Image.new("RGB", (1200, 630), (246, 243, 236))
+    """Generate bespoke 1200x630 Whitewash + Olive + Bougainvillea Pink OG card."""
+    og = Image.new("RGB", (1200, 630), (235, 231, 226))
+    sakura_path = ROOT / "public" / "scenery" / "tokyo-sakura-fhd.webp"
+    if sakura_path.exists():
+        bg_sakura = Image.open(sakura_path).convert("RGB").resize((1200, 630), Image.Resampling.LANCZOS)
+        og = Image.blend(og, bg_sakura, 0.24)
     draw = ImageDraw.Draw(og)
 
-    # Warm Sand Stone right panel framing the approved 3D ASCII bust
-    draw.rounded_rectangle([(690, 48), (1152, 582)], radius=24, fill=(232, 226, 213), outline=(30, 28, 26), width=1)
-    bust_h = 496
+    draw.rounded_rectangle([(700, 48), (1152, 582)], radius=24, fill=(235, 231, 226), outline=(49, 54, 7), width=2)
+    bust_h = 492
     bust_w = int(ascii_img.width * (bust_h / ascii_img.height))
     bust_resized = ascii_img.resize((bust_w, bust_h), Image.Resampling.LANCZOS)
-    og.paste(bust_resized, (690 + (462 - bust_w) // 2, 582 - bust_h - 14))
+    og.paste(bust_resized, (700 + (452 - bust_w) // 2, 582 - bust_h - 14))
 
-    # Subtle architectural accent bar at top-left
-    draw.rectangle([(64, 72), (168, 78)], fill=(15, 110, 122))
-    draw.rectangle([(178, 72), (212, 78)], fill=(199, 75, 50))
+    draw.rectangle([(64, 72), (164, 78)], fill=(49, 54, 7))
+    draw.rectangle([(174, 72), (232, 78)], fill=(217, 54, 156))
 
     def load_font(candidates: list[str], size: int):
         for p in candidates:
@@ -458,13 +460,13 @@ def build_og_image(ascii_img: Image.Image) -> None:
     f_body = load_font(sans_reg, 21)
     f_meta = load_font(mono, 17)
 
-    draw.text((64, 136), "ABY", fill=(30, 28, 26), font=f_title)
-    draw.text((64, 212), "AMANULLAH", fill=(30, 28, 26), font=f_title)
-    draw.text((64, 322), "Web Developer, UI Designer, Motion Builder", fill=(15, 110, 122), font=f_role)
-    draw.text((64, 370), "Portofolio Multi-Halaman 3D · Politeknik Caltex Riau", fill=(72, 68, 63), font=f_body)
-    draw.text((64, 404), "3D ASCII · Three.js Scroll Monolith · Studi Kasus Nyata", fill=(72, 68, 63), font=f_body)
-    draw.rectangle([(64, 492), (186, 496)], fill=(199, 75, 50))
-    draw.text((64, 522), "PEKANBARU  /  GITHUB.COM/BY48Y  /  ABY-PORTFOLIO", fill=(72, 68, 63), font=f_meta)
+    draw.text((64, 136), "ABY", fill=(49, 54, 7), font=f_title)
+    draw.text((64, 212), "AMANULLAH", fill=(49, 54, 7), font=f_title)
+    draw.text((64, 322), "Web Developer, UI Designer, Motion Builder", fill=(158, 29, 110), font=f_role)
+    draw.text((64, 370), "Politeknik Caltex Riau · Teknik Informatika", fill=(49, 54, 7), font=f_body)
+    draw.text((64, 404), "3D ASCII · Tokyo Sakura ASCII · Three.js & GSAP", fill=(74, 78, 36), font=f_body)
+    draw.rectangle([(64, 492), (186, 496)], fill=(217, 54, 156))
+    draw.text((64, 522), "PEKANBARU  /  GITHUB.COM/BY48Y  /  ABY-PORTFOLIO", fill=(49, 54, 7), font=f_meta)
 
     og.save(ROOT / "public" / "og-image.jpg", format="JPEG", quality=92, optimize=True)
     print("OK og-image.jpg: (1200, 630) JPEG")

@@ -16,8 +16,8 @@ export interface ScrollSculptureStageProps {
   wireframe?: boolean;
   /** Optional manual pause toggle (WCAG 2.2.2 Pause, Stop, Hide) */
   paused?: boolean;
-  /** Optional explicit accent for beacon mode ("teal" | "coral") */
-  beaconAccent?: "teal" | "coral";
+  /** Optional explicit accent for beacon mode ("olive" | "pink") */
+  beaconAccent?: "olive" | "pink";
   /** Accessible label describing the 3D sculpture */
   ariaLabel: string;
   className?: string;
@@ -25,7 +25,7 @@ export interface ScrollSculptureStageProps {
 
 /**
  * Procedural Studio Environment Map baked once via PMREMGenerator (zero external HDR download).
- * Returns BOTH renderTarget and texture so the GPU framebuffer is fully disposed on unmount.
+ * Casts sunlit Whitewash ceiling bounce, Olive depth, and Bougainvillea Pink rim reflection.
  */
 function createStudioEnvironment(renderer: THREE.WebGLRenderer): {
   envRT: THREE.WebGLRenderTarget;
@@ -33,35 +33,35 @@ function createStudioEnvironment(renderer: THREE.WebGLRenderer): {
 } {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x282421);
+  envScene.background = new THREE.Color(0x242806);
 
   const ceiling = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 14),
-    new THREE.MeshBasicMaterial({ color: 0xfff8ec, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xf7f4ef, side: THREE.DoubleSide })
   );
   ceiling.position.set(0, 6.5, 0);
   ceiling.rotation.x = Math.PI / 2;
   envScene.add(ceiling);
 
-  const tealPanel = new THREE.Mesh(
+  const pinkPanel = new THREE.Mesh(
     new THREE.PlaneGeometry(9, 7),
-    new THREE.MeshBasicMaterial({ color: 0x1b96a6, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xf05db8, side: THREE.DoubleSide })
   );
-  tealPanel.position.set(-6.5, 1.8, 3.2);
-  tealPanel.lookAt(0, 0, 0);
-  envScene.add(tealPanel);
+  pinkPanel.position.set(-6.5, 1.8, 3.2);
+  pinkPanel.lookAt(0, 0, 0);
+  envScene.add(pinkPanel);
 
-  const coralPanel = new THREE.Mesh(
+  const sagePanel = new THREE.Mesh(
     new THREE.PlaneGeometry(7, 6),
-    new THREE.MeshBasicMaterial({ color: 0xe66549, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0x8ea236, side: THREE.DoubleSide })
   );
-  coralPanel.position.set(6.5, 1.2, -2.5);
-  coralPanel.lookAt(0, 0, 0);
-  envScene.add(coralPanel);
+  sagePanel.position.set(6.5, 1.2, -2.5);
+  sagePanel.lookAt(0, 0, 0);
+  envScene.add(sagePanel);
 
   const warmBounce = new THREE.Mesh(
     new THREE.PlaneGeometry(12, 12),
-    new THREE.MeshBasicMaterial({ color: PALETTE_HEX.sandStone, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: PALETTE_HEX.whitewash, side: THREE.DoubleSide })
   );
   warmBounce.position.set(0, -5.5, 2.0);
   warmBounce.rotation.x = -Math.PI / 2;
@@ -118,7 +118,7 @@ interface SculptureFrameState {
   p: number;
   idle: number;
   explodeOverride: number | null;
-  beaconAccent: "teal" | "coral";
+  beaconAccent: "olive" | "pink";
   ptrX: number;
   ptrY: number;
   dragY: number;
@@ -239,28 +239,40 @@ function buildSculpture(
 
     rootGroup.add(gBite, gMatrix, gDwh);
 
-    // Pure continuous morph locked 1:1 with KaryaExperience activeProject = Math.round(p * 2):
-    // p = 0.0 -> BiteSavr (scale 1.0), p = 0.5 -> Proyeksi (scale 1.0), p = 1.0 -> DWH (scale 1.0)
-    return ({ p, idle, ptrX, ptrY, dragY, dragX }) => {
-      const selector = Math.max(0, Math.min(2, p * 2.0));
-      const w0 = Math.max(0, 1 - Math.abs(selector - 0) * 1.45);
-      const w1 = Math.max(0, 1 - Math.abs(selector - 1) * 1.45);
-      const w2 = Math.max(0, 1 - Math.abs(selector - 2) * 1.45);
+    // Smoothly map 5 Karya projects (p in 0..1 -> idx 0..4) to full-scale 3D sculptures
+    // 0: BiteSavr (Torus), 1: Proyeksi (5x6 Matrix), 2: DWH (Star Schema), 3: Minecraft (Cluster Matrix), 4: Roblox (Analytics Slabs)
+    let cur0 = 1;
+    let cur1 = 0;
+    let cur2 = 0;
 
-      gBite.visible = w0 > 0.02;
-      gBite.scale.setScalar(Math.max(0.01, w0));
+    return ({ p, idle, ptrX, ptrY, dragY, dragX }) => {
+      const activeIdx = Math.max(0, Math.min(4, Math.round(p * 4)));
+      const targetShape = activeIdx === 0 ? 0 : activeIdx === 1 || activeIdx === 3 ? 1 : 2;
+      const t0 = targetShape === 0 ? 1 : 0;
+      const t1 = targetShape === 1 ? 1 : 0;
+      const t2 = targetShape === 2 ? 1 : 0;
+
+      cur0 += (t0 - cur0) * 0.16;
+      cur1 += (t1 - cur1) * 0.16;
+      cur2 += (t2 - cur2) * 0.16;
+
+      gBite.visible = cur0 > 0.02;
+      gBite.scale.setScalar(Math.max(0.01, cur0));
       knot.rotation.y = idle * 0.45 + p * Math.PI * 2;
       knot.rotation.x = idle * 0.28;
       ring.rotation.x = Math.PI * 0.38 + p * 2.1;
 
-      gMatrix.visible = w1 > 0.02;
-      gMatrix.scale.setScalar(Math.max(0.01, w1));
+      gMatrix.visible = cur1 > 0.02;
+      gMatrix.scale.setScalar(Math.max(0.01, cur1));
+      const freq = activeIdx === 3 ? 1.35 : 0.7;
       for (const v of voxels) {
-        v.mesh.position.z = Math.sin(idle * 2.1 + v.row * 0.7 + v.col * 0.55 + p * 8.0) * 0.38;
+        v.mesh.position.z =
+          Math.sin(idle * 2.1 + v.row * freq + v.col * 0.55 + p * 8.0) *
+          (activeIdx === 3 ? 0.55 : 0.38);
       }
 
-      gDwh.visible = w2 > 0.02;
-      gDwh.scale.setScalar(Math.max(0.01, w2));
+      gDwh.visible = cur2 > 0.02;
+      gDwh.scale.setScalar(Math.max(0.01, cur2));
       slabs.forEach((s, i) => {
         s.rotation.y = idle * 0.2 + i * 0.24 + p * 1.8;
       });
@@ -372,7 +384,7 @@ function buildSculpture(
   rootGroup.add(core, cage, orbit1, orbit2);
 
   return ({ p, idle, beaconAccent, ptrX, ptrY, dragY, dragX }) => {
-    core.material = beaconAccent === "coral" ? mats.coral : mats.tealGlass;
+    core.material = beaconAccent === "pink" ? mats.coral : mats.tealGlass;
     core.rotation.y = idle * 0.5 + p * Math.PI * 1.5;
     core.rotation.x = idle * 0.25;
     cage.rotation.y = -idle * 0.22 - p * Math.PI;
@@ -392,7 +404,7 @@ export function ScrollSculptureStage({
   explodeOverride = null,
   wireframe = false,
   paused = false,
-  beaconAccent = "teal",
+  beaconAccent = "olive",
   ariaLabel,
   className = "",
 }: ScrollSculptureStageProps) {
@@ -403,7 +415,7 @@ export function ScrollSculptureStage({
   const explodeRef = useRef<number | null>(explodeOverride);
   const wireframeRef = useRef<boolean>(wireframe);
   const pausedRef = useRef<boolean>(paused);
-  const beaconAccentRef = useRef<"teal" | "coral">(beaconAccent);
+  const beaconAccentRef = useRef<"olive" | "pink">(beaconAccent);
   const dirtyRef = useRef<boolean>(true);
 
   useEffect(() => {
@@ -466,64 +478,64 @@ export function ScrollSculptureStage({
     camera.position.set(0, 0.45, 7.6);
     camera.lookAt(0, 0, 0);
 
-    const hemi = new THREE.HemisphereLight(PALETTE_HEX.warmLinen, PALETTE_HEX.espressoSlate, 0.7);
-    const keyLight = new THREE.DirectionalLight(PALETTE_HEX.warmLinen, 2.5);
+    const hemi = new THREE.HemisphereLight(PALETTE_HEX.paper, PALETTE_HEX.oliveDeep, 0.78);
+    const keyLight = new THREE.DirectionalLight(PALETTE_HEX.paper, 2.5);
     keyLight.position.set(4.5, 6.2, 5.5);
-    const tealRim = new THREE.DirectionalLight(0x2bb3c4, 2.1);
-    tealRim.position.set(-5.5, 2.2, -3.5);
-    const coralRim = new THREE.DirectionalLight(0xf06b4e, 1.7);
-    coralRim.position.set(4.2, -3.5, -4.0);
-    scene.add(hemi, keyLight, tealRim, coralRim);
+    const pinkRim = new THREE.DirectionalLight(0xf36bc1, 2.1);
+    pinkRim.position.set(-5.5, 2.2, -3.5);
+    const oliveRim = new THREE.DirectionalLight(0x9bb340, 1.6);
+    oliveRim.position.set(4.2, -3.5, -4.0);
+    scene.add(hemi, keyLight, pinkRim, oliveRim);
 
     const mats: SculptureMaterials = {
       espresso: new THREE.MeshPhysicalMaterial({
-        color: 0x2c2926,
+        color: 0x3b420b,
         roughness: 0.28,
-        metalness: 0.35,
-        clearcoat: 0.75,
-        clearcoatRoughness: 0.18,
+        metalness: 0.34,
+        clearcoat: 0.78,
+        clearcoatRoughness: 0.16,
       }),
       sand: new THREE.MeshPhysicalMaterial({
-        color: PALETTE_HEX.sandStone,
-        roughness: 0.36,
-        metalness: 0.12,
-        clearcoat: 0.4,
-        clearcoatRoughness: 0.26,
+        color: PALETTE_HEX.whitewash,
+        roughness: 0.34,
+        metalness: 0.1,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.24,
       }),
       linen: new THREE.MeshPhysicalMaterial({
-        color: PALETTE_HEX.warmLinen,
+        color: PALETTE_HEX.blush,
         roughness: 0.22,
         metalness: 0.08,
-        clearcoat: 0.9,
+        clearcoat: 0.88,
         clearcoatRoughness: 0.12,
       }),
       tealGlass: new THREE.MeshPhysicalMaterial({
-        color: PALETTE_HEX.deepTeal,
-        roughness: 0.14,
-        metalness: 0.15,
+        color: 0x627319,
+        roughness: 0.16,
+        metalness: 0.18,
         clearcoat: 1.0,
         clearcoatRoughness: 0.08,
-        iridescence: 0.7,
+        iridescence: 0.65,
         iridescenceIOR: 1.35,
         iridescenceThicknessMinimum: 120,
         iridescenceThicknessMaximum: 420,
       }),
       coral: new THREE.MeshPhysicalMaterial({
-        color: PALETTE_HEX.rustCoral,
-        roughness: 0.24,
-        metalness: 0.22,
-        clearcoat: 0.85,
-        clearcoatRoughness: 0.15,
+        color: PALETTE_HEX.pink,
+        roughness: 0.2,
+        metalness: 0.18,
+        clearcoat: 0.92,
+        clearcoatRoughness: 0.12,
       }),
       lineTeal: new THREE.LineBasicMaterial({
-        color: 0x28a4b5,
+        color: PALETTE_HEX.blush,
         transparent: true,
-        opacity: 0.58,
+        opacity: 0.62,
       }),
       lineSand: new THREE.LineBasicMaterial({
-        color: PALETTE_HEX.sandStone,
+        color: PALETTE_HEX.whitewash,
         transparent: true,
-        opacity: 0.48,
+        opacity: 0.45,
       }),
     };
     const pbrMaterials = [mats.espresso, mats.sand, mats.linen, mats.tealGlass, mats.coral];
@@ -728,11 +740,11 @@ export function ScrollSculptureStage({
             role="img"
             viewBox="0 0 200 200"
           >
-            <rect height="34" rx="8" stroke={PALETTE.deepTeal} strokeWidth="2.5" width="124" x="38" y="34" />
-            <rect height="34" rx="8" stroke={PALETTE.sandStone} strokeWidth="2.5" width="124" x="38" y="83" />
-            <rect height="34" rx="8" stroke={PALETTE.rustCoral} strokeWidth="2.5" width="124" x="38" y="132" />
+            <rect height="34" rx="8" stroke={PALETTE.blush} strokeWidth="2.5" width="124" x="38" y="34" />
+            <rect height="34" rx="8" stroke={PALETTE.whitewash} strokeWidth="2.5" width="124" x="38" y="83" />
+            <rect height="34" rx="8" stroke={PALETTE.pink} strokeWidth="2.5" width="124" x="38" y="132" />
             <line
-              stroke={PALETTE.rustCoral}
+              stroke={PALETTE.pink}
               strokeDasharray="4 4"
               strokeWidth="2"
               x1="100"
@@ -741,7 +753,7 @@ export function ScrollSculptureStage({
               y2="184"
             />
           </svg>
-          <p className="font-code mt-4 text-xs text-[var(--color-sand)]">
+          <p className="font-code mt-4 text-xs text-[var(--bg-canvas)]">
             Fallback arsitektur 2D aktif saat akselerasi WebGL tidak tersedia.
           </p>
         </div>

@@ -1,114 +1,99 @@
-import { ArrowUpRight } from "lucide-react";
+"use client";
+
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import { IDENTITY, NAV_ROUTES } from "@/data/profile";
+import { SakuraAsciiBackdrop } from "./SakuraAsciiBackdrop";
 
 export function SiteFooter() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(IDENTITY.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
-    <footer className="border-t border-[var(--border-subtle)] bg-[var(--color-espresso)] text-[var(--color-linen)]">
-      <div className="mx-auto max-w-[1320px] px-5 py-14 sm:px-8 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-linen)]"
-              >
-                <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-coral)]" />
-              </span>
-              <span className="font-display text-xl font-extrabold tracking-tight">
-                {IDENTITY.name}
-              </span>
-            </div>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
-              Studio digital satu orang di {IDENTITY.city}. Mahasiswa {IDENTITY.major}{" "}
-              {IDENTITY.institution} ({IDENTITY.studyPeriod}). Portofolio ini menampilkan nilai,
-              karya nyata, dan cara berpikir — bukan penawaran paket jasa.
+    <footer className="relative overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+      {/* Scenic Tokyo Sakura ASCII Closing Band (Ref 3 lush closing + Aby's ASCII world) */}
+      <SakuraAsciiBackdrop mode="hybrid" />
+
+      <div className="relative z-10 mx-auto max-w-[1320px] px-5 py-16 sm:px-8 lg:py-20">
+        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="max-w-xl">
+            <h2 className="font-display text-[clamp(2.4rem,6vw,4.6rem)] font-bold leading-[0.95] tracking-[-0.035em] text-[var(--bg-olive)]">
+              Terima kasih sudah berkunjung.
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Studio digital satu orang milik {IDENTITY.name} di {IDENTITY.city}. Mahasiswa{" "}
+              {IDENTITY.major} {IDENTITY.institution} ({IDENTITY.studyPeriod}).
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-7">
-            <div>
-              <h2 className="font-code text-xs uppercase tracking-[0.14em] text-[var(--color-sand)]">
-                Peta Halaman
-              </h2>
-              <ul className="mt-4 space-y-2.5">
-                {NAV_ROUTES.map((route) => (
-                  <li key={route.href}>
-                    <Link
-                      className="inline-flex min-h-[36px] items-center gap-2.5 text-sm text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--color-linen)]"
-                      href={route.href}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[var(--color-coral)]"
-                      />
-                      <span className="font-code text-xs text-[var(--color-sand)]">
-                        {route.index}
-                      </span>
-                      <span>{route.label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="font-code text-xs uppercase tracking-[0.14em] text-[var(--color-sand)]">
-                Tautan Resmi
-              </h2>
-              <ul className="mt-4 space-y-2.5">
-                <li>
-                  <a
-                    className="inline-flex min-h-[36px] items-center gap-1.5 text-sm text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--color-linen)]"
-                    href={IDENTITY.links.github}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    <span>GitHub · by48y</span>
-                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="inline-flex min-h-[36px] items-center gap-1.5 text-sm text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--color-linen)]"
-                    href={IDENTITY.links.linkedin}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    <span>LinkedIn · Aby Amanullah</span>
-                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="inline-flex min-h-[36px] items-center gap-1.5 text-sm text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--color-linen)]"
-                    href={IDENTITY.links.instagram}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    <span>Instagram · @by48y</span>
-                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="inline-flex min-h-[36px] items-center gap-1.5 text-sm text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--color-linen)]"
-                    href={IDENTITY.links.email}
-                  >
-                    <span>{IDENTITY.email}</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
+          {/* Ref 3 Bottom Dark Translucent Pill Bar holding Email + Copy + Socials */}
+          <div className="flex flex-wrap items-center gap-2 rounded-3xl border border-[rgba(247,244,239,0.2)] bg-[rgba(30,34,4,0.9)] p-2.5 text-[var(--bg-paper)] shadow-lg backdrop-blur-md">
+            <button
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[rgba(247,244,239,0.12)] px-4 text-xs font-semibold text-[var(--bg-paper)] transition-colors hover:bg-[var(--accent-berry)]"
+              type="button"
+              onClick={copyEmail}
+            >
+              {copied ? (
+                <Check aria-hidden="true" className="h-4 w-4 text-[var(--accent-blush)]" strokeWidth={1.75} />
+              ) : (
+                <Copy aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+              )}
+              <span className="break-all">{copied ? "Email tersalin" : IDENTITY.email}</span>
+            </button>
+            <a
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-3.5 text-xs font-semibold text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--bg-paper)]"
+              href={IDENTITY.links.github}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+            </a>
+            <a
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-3.5 text-xs font-semibold text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--bg-paper)]"
+              href={IDENTITY.links.linkedin}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+            </a>
+            <a
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-3.5 text-xs font-semibold text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--bg-paper)]"
+              href={IDENTITY.links.instagram}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <span>Instagram</span>
+              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+            </a>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[var(--border-on-dark)] pt-6 text-xs text-[var(--ink-on-dark-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--ink-secondary)] sm:flex-row sm:items-center sm:justify-between">
+          <nav aria-label="Navigasi footer" className="flex flex-wrap gap-x-5 gap-y-2">
+            {NAV_ROUTES.map((route) => (
+              <Link
+                key={route.href}
+                className="font-medium transition-colors hover:text-[var(--accent-berry)]"
+                href={route.href}
+              >
+                {route.label}
+              </Link>
+            ))}
+          </nav>
           <p>
-            © {new Date().getFullYear()} {IDENTITY.name} · {IDENTITY.city}, Indonesia.
-          </p>
-          <p className="font-code text-[var(--color-sand)]">
-            {IDENTITY.institution} · {IDENTITY.major}
+            © {new Date().getFullYear()} {IDENTITY.name} · {IDENTITY.city}
           </p>
         </div>
       </div>

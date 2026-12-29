@@ -11,21 +11,19 @@ export function DataWarehouseDiagram() {
   const current = DATA_WAREHOUSE_LAYERS[activeLayer];
 
   return (
-    <div className="surface-espresso overflow-hidden p-5 sm:p-7">
+    <div className="surface-olive overflow-hidden p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-on-dark)] pb-4">
         <div>
-          <p className="inline-flex items-center gap-2 font-code text-xs uppercase tracking-[0.14em] text-[var(--color-sand)]">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[var(--color-coral)]" />
-            <span>Diagram Arsitektur Interaktif · Star Schema &amp; ETL</span>
+          <p className="font-display text-sm font-semibold text-[var(--bg-paper)]">
+            Diagram Arsitektur Star Schema &amp; ETL
           </p>
           <p className="mt-1 text-xs text-[var(--ink-on-dark-muted)]">
             Pilih lapisan untuk membaca alur data nyata tanpa angka KPI buatan.
           </p>
         </div>
-        <span className="tag-chip-dark font-code">4 Lapisan Terverifikasi</span>
+        <span className="tag-chip-dark">4 Lapisan</span>
       </div>
 
-      {/* BoardUI-inspired structural pipeline steps (WCAG AA contrast >= 5.37:1) */}
       <div
         aria-label="Tahapan arsitektur Data Warehouse"
         className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4"
@@ -43,8 +41,8 @@ export function DataWarehouseDiagram() {
               aria-selected={selected}
               className={`flex min-h-[74px] flex-col justify-between rounded-xl border p-3.5 text-left transition-colors ${
                 selected
-                  ? "border-[var(--color-coral)] bg-[var(--color-sand)] text-[var(--color-espresso)]"
-                  : "border-[var(--border-on-dark)] bg-[rgba(246,243,236,0.06)] text-[var(--color-linen)] hover:border-[var(--color-teal)]"
+                  ? "border-[var(--accent-pink)] bg-[var(--bg-paper)] text-[var(--bg-olive)]"
+                  : "border-[var(--border-on-dark)] bg-[rgba(247,244,239,0.06)] text-[var(--bg-paper)] hover:border-[var(--accent-blush)]"
               }`}
               id={`dwh-tab-${layer.id}`}
               role="tab"
@@ -55,7 +53,7 @@ export function DataWarehouseDiagram() {
                 handleRovingTabKeyDown(e, idx, DATA_WAREHOUSE_LAYERS.length, tabRefs, setActiveLayer)
               }
             >
-              <span className="font-code text-xs font-semibold opacity-80">Tahap {layer.step}</span>
+              <span className="font-code text-xs opacity-75">Tahap {layer.step}</span>
               <span className="font-display mt-1 text-sm font-bold leading-snug">
                 {layer.label}
               </span>
@@ -64,28 +62,27 @@ export function DataWarehouseDiagram() {
         })}
       </div>
 
-      {/* Selected Layer Detail Panel + Geometric Star Schema Blueprint */}
       <div
         aria-labelledby={`dwh-tab-${current.id}`}
-        className="mt-5 grid gap-5 rounded-2xl border border-[var(--border-on-dark)] bg-[rgba(246,243,236,0.05)] p-5 md:grid-cols-12"
+        className="mt-5 grid gap-5 rounded-2xl border border-[var(--border-on-dark)] bg-[rgba(247,244,239,0.05)] p-5 md:grid-cols-12"
         id={`dwh-panel-${current.id}`}
         role="tabpanel"
       >
         <div className="min-w-0 md:col-span-7">
-          <span className="font-code text-xs text-[var(--color-sand)]">
+          <span className="font-code text-xs text-[var(--accent-blush)]">
             Lapisan {current.step} / 04
           </span>
-          <h4 className="font-display mt-1 text-xl font-bold text-[var(--color-linen)]">
+          <h4 className="font-display mt-1 text-xl font-bold text-[var(--bg-paper)]">
             {current.label}
           </h4>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
             {current.summary}
           </p>
-          <div className="mt-4 rounded-xl border border-[var(--border-on-dark)] bg-[rgba(15,110,122,0.22)] px-4 py-3">
-            <span className="font-code text-xs uppercase tracking-[0.12em] text-[var(--color-sand)]">
+          <div className="mt-4 rounded-xl border border-[var(--border-on-dark)] bg-[rgba(217,54,156,0.16)] px-4 py-3">
+            <span className="text-xs font-semibold text-[var(--accent-blush)]">
               Keluaran Lapisan
             </span>
-            <p className="mt-1 text-sm font-medium text-[var(--color-linen)]">{current.output}</p>
+            <p className="mt-1 text-sm font-medium text-[var(--bg-paper)]">{current.output}</p>
           </div>
         </div>
 
@@ -97,23 +94,23 @@ export function DataWarehouseDiagram() {
             role="img"
             viewBox="0 0 260 180"
           >
-            <line stroke={PALETTE.sandStone} strokeOpacity="0.45" strokeWidth="1.5" x1="130" x2="46" y1="90" y2="34" />
-            <line stroke={PALETTE.sandStone} strokeOpacity="0.45" strokeWidth="1.5" x1="130" x2="214" y1="90" y2="34" />
-            <line stroke={PALETTE.sandStone} strokeOpacity="0.45" strokeWidth="1.5" x1="130" x2="46" y1="90" y2="146" />
-            <line stroke={PALETTE.sandStone} strokeOpacity="0.45" strokeWidth="1.5" x1="130" x2="214" y1="90" y2="146" />
+            <line stroke={PALETTE.whitewash} strokeOpacity="0.45" strokeWidth="1.5" x1="130" x2="46" y1="90" y2="34" />
+            <line stroke={PALETTE.whitewash} strokeOpacity="0.45" strokeWidth="1.5" x1="130" x2="214" y1="90" y2="34" />
+            <line stroke={PALETTE.whitewash} strokeOpacity="0.45" strokeWidth="1.5" x1="130" x2="46" y1="90" y2="146" />
+            <line stroke={PALETTE.whitewash} strokeOpacity="0.45" strokeWidth="1.5" x1="130" x2="214" y1="90" y2="146" />
 
             <rect
-              fill={activeLayer === 0 ? PALETTE.sandStone : PALETTE.deepTeal}
+              fill={activeLayer === 0 ? PALETTE.blush : PALETTE.olive}
               height="34"
               rx="8"
-              stroke={activeLayer === 0 ? PALETTE.rustCoral : "none"}
-              strokeWidth="2"
+              stroke={activeLayer === 0 ? PALETTE.pink : PALETTE.whitewash}
+              strokeWidth="1.6"
               width="76"
               x="8"
               y="17"
             />
             <text
-              fill={activeLayer === 0 ? PALETTE.espressoSlate : PALETTE.warmLinen}
+              fill={activeLayer === 0 ? PALETTE.olive : PALETTE.paper}
               fontFamily="var(--font-mono), monospace"
               fontSize="10"
               fontWeight="600"
@@ -125,17 +122,17 @@ export function DataWarehouseDiagram() {
             </text>
 
             <rect
-              fill={activeLayer === 1 ? PALETTE.sandStone : PALETTE.deepTeal}
+              fill={activeLayer === 1 ? PALETTE.blush : PALETTE.olive}
               height="34"
               rx="8"
-              stroke={activeLayer === 1 ? PALETTE.rustCoral : "none"}
-              strokeWidth="2"
+              stroke={activeLayer === 1 ? PALETTE.pink : PALETTE.whitewash}
+              strokeWidth="1.6"
               width="76"
               x="176"
               y="17"
             />
             <text
-              fill={activeLayer === 1 ? PALETTE.espressoSlate : PALETTE.warmLinen}
+              fill={activeLayer === 1 ? PALETTE.olive : PALETTE.paper}
               fontFamily="var(--font-mono), monospace"
               fontSize="10"
               fontWeight="600"
@@ -147,17 +144,17 @@ export function DataWarehouseDiagram() {
             </text>
 
             <rect
-              fill={activeLayer === 2 ? PALETTE.sandStone : PALETTE.warmLinen}
+              fill={activeLayer === 2 ? PALETTE.blush : PALETTE.paper}
               height="44"
               rx="10"
-              stroke={PALETTE.rustCoral}
-              strokeWidth={activeLayer === 2 ? "2.5" : "1.5"}
+              stroke={PALETTE.pink}
+              strokeWidth={activeLayer === 2 ? "2.4" : "1.5"}
               width="92"
               x="84"
               y="68"
             />
             <text
-              fill={PALETTE.espressoSlate}
+              fill={PALETTE.olive}
               fontFamily="var(--font-mono), monospace"
               fontSize="11"
               fontWeight="700"
@@ -169,17 +166,17 @@ export function DataWarehouseDiagram() {
             </text>
 
             <rect
-              fill={activeLayer === 3 ? PALETTE.sandStone : PALETTE.deepTeal}
+              fill={activeLayer === 3 ? PALETTE.blush : PALETTE.olive}
               height="34"
               rx="8"
-              stroke={activeLayer === 3 ? PALETTE.rustCoral : "none"}
-              strokeWidth="2"
+              stroke={activeLayer === 3 ? PALETTE.pink : PALETTE.whitewash}
+              strokeWidth="1.6"
               width="76"
               x="8"
               y="129"
             />
             <text
-              fill={activeLayer === 3 ? PALETTE.espressoSlate : PALETTE.warmLinen}
+              fill={activeLayer === 3 ? PALETTE.olive : PALETTE.paper}
               fontFamily="var(--font-mono), monospace"
               fontSize="10"
               fontWeight="600"
@@ -191,17 +188,17 @@ export function DataWarehouseDiagram() {
             </text>
 
             <rect
-              fill={activeLayer === 3 ? PALETTE.sandStone : PALETTE.deepTeal}
+              fill={activeLayer === 3 ? PALETTE.blush : PALETTE.olive}
               height="34"
               rx="8"
-              stroke={activeLayer === 3 ? PALETTE.rustCoral : "none"}
-              strokeWidth="2"
+              stroke={activeLayer === 3 ? PALETTE.pink : PALETTE.whitewash}
+              strokeWidth="1.6"
               width="76"
               x="176"
               y="129"
             />
             <text
-              fill={activeLayer === 3 ? PALETTE.espressoSlate : PALETTE.warmLinen}
+              fill={activeLayer === 3 ? PALETTE.olive : PALETTE.paper}
               fontFamily="var(--font-mono), monospace"
               fontSize="10"
               fontWeight="600"

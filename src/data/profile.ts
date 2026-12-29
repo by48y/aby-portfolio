@@ -3,6 +3,8 @@ export interface ProjectLink {
   href: string;
 }
 
+export type ProjectFilterKey = "semua" | "website" | "data" | "sistem";
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -10,6 +12,7 @@ export interface ProjectItem {
   shortTitle: string;
   subtitle: string;
   year: string;
+  filterKey: Exclude<ProjectFilterKey, "semua">;
   categories: string[];
   highlightBadge?: string;
   summary: string;
@@ -17,7 +20,8 @@ export interface ProjectItem {
   problem: string;
   approach: string;
   stack: string[];
-  visualType: "image" | "architecture";
+  visualType: "image" | "architecture" | "blueprint";
+  blueprintKind?: "minecraft" | "roblox";
   imageSrc?: string;
   imageAlt?: string;
   imageCaption: string;
@@ -36,7 +40,6 @@ export interface DisciplineItem {
 }
 
 export interface ValuePrinciple {
-  number: string;
   title: string;
   detail: string;
 }
@@ -66,7 +69,6 @@ export interface CertificateEntry {
 export interface NavRouteItem {
   href: string;
   label: string;
-  index: string;
   summary: string;
   artifactTitle: string;
 }
@@ -87,7 +89,7 @@ export interface ContactTopic {
   label: string;
   subject: string;
   description: string;
-  accent: "teal" | "coral";
+  accent: "olive" | "pink";
 }
 
 export const IDENTITY = {
@@ -99,6 +101,10 @@ export const IDENTITY = {
   city: "Pekanbaru",
   tagline:
     "Mahasiswa Teknik Informatika Politeknik Caltex Riau, Pekanbaru. Merancang website, dashboard data, dan gerak 3D interaktif dari struktur masalah sampai ketajaman visual.",
+  story: [
+    "Berawal dari jurusan Rekayasa Perangkat Lunak (RPL) di SMKN 2 Pekanbaru, ketertarikan saya pada pertemuan antara kode dan rasa visual mulai terbentuk.",
+    "Kini di Politeknik Caltex Riau (2025–2029), saya mendalami pengembangan web modern, pemodelan data, aljabar matriks, hingga grafika 3D WebGL sambil aktif di UKM CTS, CSIRT, serta kepanitiaan ISO dan PKM.",
+  ],
   email: "aby25ti@mahasiswa.pcr.ac.id",
   links: {
     github: "https://github.com/by48y",
@@ -108,87 +114,116 @@ export const IDENTITY = {
   },
 } as const;
 
+export const TECH_STACK_LANGUAGES = [
+  "TypeScript",
+  "JavaScript",
+  "Python",
+  "PHP",
+  "Java",
+  "C++",
+  "SQL",
+  "HTML & CSS",
+] as const;
+
+export const TECH_STACK_TOOLS = [
+  "Next.js",
+  "React",
+  "Three.js",
+  "GSAP",
+  "WebGL2 / GLSL",
+  "Laravel",
+  "Remotion",
+  "Figma",
+  "Spline",
+] as const;
+
 export const NAV_ROUTES: readonly NavRouteItem[] = [
   {
     href: "/",
     label: "Beranda",
-    index: "01",
-    summary: "Wajah 3D ASCII interaktif, Monolit 4-Lapis GSAP Scroll, dan ringkasan kurasi.",
-    artifactTitle: "3D ASCII + Monolit 4-Lapis",
+    summary: "Pemandangan Tokyo Sakura ASCII, wajah 3D ASCII Aby, Monolit 3D, dan Binder Studio.",
+    artifactTitle: "Tokyo Sakura ASCII & Monolit 3D",
   },
   {
     href: "/karya",
     label: "Karya",
-    index: "02",
-    summary: "Studi kasus BiteSavr, Proyeksi Matriks, Dashboard Data Warehouse, dan catatan Sadare.",
-    artifactTitle: "3D Project Morph & Voxel",
+    summary: "5 karya terverifikasi termasuk BiteSavr FHD, Proyeksi FHD, Data Warehouse & proyek awal.",
+    artifactTitle: "3D Project Morph",
   },
   {
     href: "/cara-kerja",
     label: "Cara Kerja",
-    index: "03",
-    summary: "4 bidang yang ditekuni, 5 prinsip nilai, dan 4 tahap proses tanpa paket jasa.",
+    summary: "4 bidang yang ditekuni, prinsip kerja, dan perakitan 3D Blueprint Assembly.",
     artifactTitle: "3D Blueprint Assembly",
   },
   {
     href: "/tentang",
     label: "Tentang",
-    index: "04",
-    summary: "Aktivitas PCR, CTS, CSIRT dipisah tegas dari riwayat SMKN 2, PTPN IV & sertifikat.",
+    summary: "Afiliasi aktif PCR/CTS/CSIRT dipisah dari riwayat PTPN IV Regional 3, SMKN 2 & sertifikat.",
     artifactTitle: "3D Studio Gyroscope",
   },
   {
     href: "/kontak",
     label: "Kontak",
-    index: "05",
-    summary: "Jalur kolaborasi proyek kampus, peluang magang, riset, dan komunitas teknologi.",
+    summary: "Kolaborasi proyek kampus, riset, komunitas, dan peluang magang tanpa paket jasa.",
     artifactTitle: "3D Signal Beacon",
   },
+] as const;
+
+export const MARQUEE_ITEMS = [
+  "Web Engineering",
+  "UI/UX Design",
+  "3D WebGL & Motion",
+  "Dashboard Data Warehouse",
+  "Politeknik Caltex Riau",
+  "Pekanbaru",
+  "BiteSavr",
+  "Proyeksi Matriks",
 ] as const;
 
 export const MONOLITH_BEATS: readonly MonolithBeat[] = [
   {
     id: "web",
     index: "01",
-    layerName: "Lapisan Atas · Espresso Slate",
+    layerName: "Pelat Atas · Olive Slate",
     materialTag: "Web Engineering",
     title: "Struktur kode rapi dari halaman pertama sampai lintas rute.",
     description:
-      "Membangun aplikasi web semantik dan cepat memakai Next.js, React, TypeScript, dan Laravel agar tetap nyaman di desktop lebar maupun ponsel 390px.",
-    proof: "Diterapkan pada arsitektur multi-halaman portofolio ini dan aplikasi web 3-peran BiteSavr.",
+      "Membangun aplikasi web semantik dan cepat memakai Next.js, React, TypeScript, dan Laravel agar ringan di desktop lebar maupun ponsel 390px.",
+    proof: "Diterapkan pada arsitektur 5 halaman ini dan aplikasi 3-peran BiteSavr.",
     targetProgress: 0.12,
   },
   {
     id: "data",
     index: "02",
-    layerName: "Inti Optik · Deep Teal",
+    layerName: "Inti Optik · Bougainvillea Glass",
     materialTag: "Data & Algoritma",
     title: "Data mentah diurai jadi model jujur yang langsung terbaca.",
     description:
-      "Memisahkan tahap ekstraksi, staging, Star Schema, hingga perhitungan matriks manual Cosine Similarity tanpa kotak hitam maupun angka rekaan.",
-    proof: "Teruji pada Proyeksi Lab Matriks 5×6 dan perancangan arsitektur Dashboard Data Warehouse.",
+      "Memisahkan ekstraksi, staging, Star Schema, hingga perhitungan matriks manual Cosine Similarity tanpa kotak hitam maupun angka rekaan.",
+    proof: "Teruji pada Proyeksi Lab Matriks 5×6, Data Warehouse, dan visualisasi data Roblox.",
     targetProgress: 0.44,
   },
   {
     id: "uiux",
     index: "03",
-    layerName: "Cincin Arsitektur · Sand Stone",
+    layerName: "Cincin Keramik · Whitewash",
     materialTag: "UI/UX System",
-    title: "Skala tipografi, kontras 5 warna, dan alur uji sebelum hiasan.",
+    title: "Proporsi ruang, kontras terang-nyaman, dan alur uji sebelum hiasan.",
     description:
-      "Setiap layar dirancang lebih dulu lewat sistem variabel Figma, lalu divalidasi keterpakaiannya dengan kerangka SUS, UEQ, dan audit navigasi keyboard.",
-    proof: "Terapkan sistem variabel terstruktur, rasio kontras AA, dan alur uji pengguna lintas layar.",
+      "Merancang komposisi dari kebutuhan nyata pengguna, memvalidasi keterpakaian lewat SUS dan UEQ, serta menjaga navigasi keyboard yang tertib.",
+    proof: "Memadukan ketenangan editorial dengan detail interaktif taktil.",
     targetProgress: 0.72,
   },
   {
     id: "motion",
     index: "04",
-    layerName: "Poros Kinetik · Rust Coral",
+    layerName: "Poros Kinetik · Sakura Pink",
     materialTag: "3D & Video Motion",
-    title: "Gerak yang menjelaskan struktur, bukan efek bising tanpa tujuan.",
+    title: "Gerak 60fps yang menjawab interaksi, bukan efek bising.",
     description:
-      "Memadukan shader WebGL2 instanced, Three.js r188, GSAP ScrollTrigger, Lenis, dan Remotion 60fps dengan tetap menghormati prefers-reduced-motion.",
-    proof: "Menghidupkan wajah 3D ASCII, monolit scroll ini, dan video presentasi 3D BiteSavr IMK.",
+      "Memadukan shader WebGL2 instanced, Three.js r188, GSAP ScrollTrigger, Lenis, dan Remotion 60fps sambil menghormati prefers-reduced-motion.",
+    proof: "Menghidupkan wajah 3D ASCII, pemandangan Sakura ASCII, monolit scroll, dan video BiteSavr IMK.",
     targetProgress: 0.96,
   },
 ] as const;
@@ -201,6 +236,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: "BiteSavr",
     subtitle: "Ekosistem Penyelamatan Makanan Surplus & Video Presentasi IMK",
     year: "2026",
+    filterKey: "website",
     categories: ["Website", "UI/UX", "Video Motion"],
     highlightBadge: "SUS & UEQ",
     summary:
@@ -209,15 +245,15 @@ export const PROJECTS: ProjectItem[] = [
     problem:
       "Makanan layak konsumsi di restoran dan hotel sering terbuang menjelang jam tutup, sementara pembeli dan penerima donasi kesulitan menemukan stok hemat secara cepat dan terpercaya.",
     approach:
-      "Membangun alur tiga peran (Pelanggan, Mitra, Admin) dengan validasi stok otomatis, penjadwalan kedaluwarsa per menit, peta lokasi mitra Leaflet, sistem desain terpadu, serta video animasi 3D Remotion + Three.js untuk menjelaskan alur produk.",
+      "Membangun alur tiga peran (Pelanggan, Mitra, Admin) dengan validasi stok otomatis, penjadwalan kedaluwarsa per menit, peta lokasi mitra Leaflet, sistem desain terpadu, serta video animasi 3D Remotion + Three.js.",
     stack: ["Laravel 13", "PHP 8.3", "MySQL", "Leaflet / OSM", "Figma", "Remotion 4", "Three.js"],
     visualType: "image",
     imageSrc: "/projects/bitesavr-home.webp",
     imageAlt:
-      "Tangkapan layar beranda asli aplikasi web BiteSavr dengan katalog makanan surplus Pekanbaru",
-    imageCaption: "Tangkapan layar asli antarmuka beranda BiteSavr (by48y/BiteSavr).",
-    artifactLabel: "Artefak 3D · Cincin Siklus Zero-Waste",
-    artifactDetail: "Torus ganda Deep Teal & busur Rust Coral yang mengorbit inti penyelamatan pangan.",
+      "Tangkapan layar Full HD 1920x1080 beranda asli aplikasi web BiteSavr dengan katalog makanan surplus Pekanbaru",
+    imageCaption: "Tangkapan layar asli Full HD (1920×1080) beranda BiteSavr — by48y/BiteSavr.",
+    artifactLabel: "Cincin Siklus Zero-Waste",
+    artifactDetail: "Torus ganda Olive-Glass & busur Bougainvillea Pink yang mengorbit inti penyelamatan pangan.",
     links: [
       { label: "Repositori Web", href: "https://github.com/by48y/BiteSavr" },
       { label: "Repositori Video Motion", href: "https://github.com/by48y/bitesavr-video-imk" },
@@ -231,6 +267,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: "Proyeksi",
     subtitle: "Implementasi Aljabar Matriks & Lab Matriks Transparan",
     year: "2026",
+    filterKey: "website",
     categories: ["Website", "Algoritma", "UI/UX"],
     summary:
       "Sistem rekomendasi film berbasis Cosine Similarity Co-Rated dan prediksi rating berbobot yang menayangkan seluruh proses perhitungan matriks langkah demi langkah tanpa pustaka solver eksternal.",
@@ -243,10 +280,10 @@ export const PROJECTS: ProjectItem[] = [
     visualType: "image",
     imageSrc: "/projects/proyeksi-lab.webp",
     imageAlt:
-      "Tangkapan layar asli halaman Lab Matriks Proyeksi menampilkan matriks rating 5x6 dan perhitungan Cosine Similarity",
+      "Tangkapan layar Full HD 1920x1080 halaman Lab Matriks Proyeksi menampilkan matriks rating 5x6 dan perhitungan Cosine Similarity",
     imageCaption:
-      "Tangkapan layar asli halaman Lab Matriks Proyeksi (by48y/sistem-rekomendasi-film-matriks).",
-    artifactLabel: "Artefak 3D · Matriks Voxel 5×6",
+      "Tangkapan layar asli Full HD (1920×1080) Lab Matriks Proyeksi — by48y/sistem-rekomendasi-film-matriks.",
+    artifactLabel: "Matriks Voxel 5×6",
     artifactDetail: "30 blok kubus 3D yang berombak mengikuti pola baris-kolom rating pengguna.",
     links: [
       { label: "Demo Langsung", href: "https://by48y.github.io/sistem-rekomendasi-film-matriks/" },
@@ -261,6 +298,7 @@ export const PROJECTS: ProjectItem[] = [
     shortTitle: "Data Warehouse",
     subtitle: "Pemodelan Skema Bintang & Visualisasi Metrik Analitik",
     year: "2026",
+    filterKey: "data",
     categories: ["Dashboard Data", "Visualisasi", "Struktur ETL"],
     summary:
       "Perancangan alur data dari tabel transaksional mentah menuju model Star Schema dan tampilan dashboard analitik yang ringkas agar pola utama langsung terbaca tanpa kebisingan grafik.",
@@ -272,9 +310,59 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Star Schema", "ETL Pipeline", "SQL Modeling", "Dashboard UI", "Data Visualization"],
     visualType: "architecture",
     imageCaption:
-      "Diagram arsitektur lapisan data interaktif — tangkapan layar dataset akademik dibagikan langsung saat presentasi atau wawancara agar tidak menampilkan angka buatan.",
-    artifactLabel: "Artefak 3D · Lempeng Star Schema",
-    artifactDetail: "4 lempeng kaca arsitektural terhubung ke kolom fakta Rust Coral & dimensi satelit.",
+      "Diagram arsitektur lapisan data interaktif — tangkapan layar dataset akademik dibagikan saat sesi review agar tidak menampilkan angka buatan.",
+    artifactLabel: "Lempeng Star Schema",
+    artifactDetail: "4 lempeng keramik arsitektural terhubung ke kolom fakta Bougainvillea Pink & dimensi satelit.",
+    links: [],
+  },
+  {
+    id: "minecraft-server-architecture",
+    index: "04",
+    title: "Minecraft Server Architecture",
+    shortTitle: "Minecraft Server",
+    subtitle: "Arsitektur Server Multiplayer Modular (Arsip Portofolio Pertama)",
+    year: "2024",
+    filterKey: "sistem",
+    categories: ["Server Architecture", "Infrastruktur", "Modularitas"],
+    summary:
+      "Merancang dan mengonfigurasi arsitektur server Minecraft modular agar pengalaman bermain multiplayer lintas mod tetap stabil, terstruktur, dan mudah dirawat.",
+    role: "Server Architect — perencanaan loader, pemisahan modul modpack, manajemen konfigurasi, serta penempatan host cloud.",
+    problem:
+      "Server multiplayer berbasis mod sering tidak stabil karena bentrok dependensi antara klien dan server serta beban sumber daya yang tidak terukur.",
+    approach:
+      "Memisahkan konfigurasi lingkungan Fabric dan Forge melalui manajemen profil Prism serta penerapan infrastruktur terkelola pada HeppyCloud agar sinkronisasi mod tetap konsisten.",
+    stack: ["Fabric", "Forge", "Prism", "HeppyCloud"],
+    visualType: "blueprint",
+    blueprintKind: "minecraft",
+    imageCaption:
+      "Diagram topologi modular — proyek dari arsip portofolio pertama (tanpa tangkapan layar historis).",
+    artifactLabel: "Node Server Modular",
+    artifactDetail: "Struktur blok server berlapis mewakili pemisahan loader, profil klien, dan node cloud.",
+    links: [],
+  },
+  {
+    id: "roblox-player-data-visualization",
+    index: "05",
+    title: "Roblox Player Data Visualization",
+    shortTitle: "Roblox Data Viz",
+    subtitle: "Visualisasi Pola Aktivitas Pemain (Arsip Portofolio Pertama)",
+    year: "2024",
+    filterKey: "data",
+    categories: ["Data Visualization", "Analitik", "Laporan Visual"],
+    summary:
+      "Membangun laporan visual yang mengubah log aktivitas pemain Roblox menjadi wawasan terstruktur sehingga pola perilaku dan retensi sesi mudah dipahami.",
+    role: "Data Visualization Developer — pengolahan log aktivitas, pemilihan tipe grafik yang jujur, dan penyusunan laporan ringkas.",
+    problem:
+      "Catatan aktivitas pemain dalam bentuk baris mentah sulit dibaca cepat untuk memahami jam ramai, pola sesi, maupun tren partisipasi.",
+    approach:
+      "Mengelompokkan metrik aktivitas pemain ke dalam visualisasi komparatif yang bersih dan proporsional tanpa elemen hiasan yang menyamarkan data asli.",
+    stack: ["Data Visualization", "Charts", "Data Cleaning"],
+    visualType: "blueprint",
+    blueprintKind: "roblox",
+    imageCaption:
+      "Skema alur pengolahan data aktivitas pemain — proyek dari arsip portofolio pertama (tanpa angka fiktif).",
+    artifactLabel: "Matriks Voxel Aktivitas",
+    artifactDetail: "Kisi 3D bertingkat yang memetakan ritme aktivitas pemain tanpa hiasan berlebih.",
     links: [],
   },
 ];
@@ -358,31 +446,26 @@ export const DISCIPLINES: DisciplineItem[] = [
 
 export const VALUE_PRINCIPLES: ValuePrinciple[] = [
   {
-    number: "01",
     title: "Berpikir dari struktur sebelum tampilan",
     detail:
       "Setiap proyek dimulai dari kejelasan masalah, alur data, dan hierarki informasi agar desain tidak sekadar bagus di tangkapan layar tetapi benar-benar bekerja.",
   },
   {
-    number: "02",
     title: "Tekun merapikan sampai tuntas",
     detail:
       "Tidak berhenti pada versi pertama yang asal jalan; memperbaiki tepi kasus, responsivitas layar kecil, dan detail kecil yang sering dilewatkan.",
   },
   {
-    number: "03",
     title: "Rasa visual yang disiplin",
     detail:
       "Menjaga proporsi huruf, jarak antar-elemen, ritme gerak, dan ketajaman kontras supaya nyaman dilihat dalam waktu lama.",
   },
   {
-    number: "04",
     title: "Cepat beradaptasi di stack baru",
     detail:
       "Terbiasa berpindah kebutuhan dari Laravel dan MySQL, Next.js dan shader WebGL2, sampai video terprogram Remotion saat proyek menuntutnya.",
   },
   {
-    number: "05",
     title: "Terbuka membantu teman dan tim",
     detail:
       "Terbiasa mendampingi rekan satu kelompok maupun lintas divisi saat merapikan antarmuka, memecah kendala kode, atau menyiapkan publikasi acara kampus.",
@@ -393,7 +476,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "01",
     title: "Pahami Masalah & Struktur",
-    stageLabel: "Tahap 3D · Kerangka Wireframe",
+    stageLabel: "Kerangka Wireframe",
     summary:
       "Memetakan tujuan pengguna, batasan data, dan alur utama sebelum membuka editor kode atau kanvas desain.",
     checks: [
@@ -405,21 +488,21 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "02",
     title: "Rancang Skala & Sistem Visual",
-    stageLabel: "Tahap 3D · Penyelarasan Lapisan",
+    stageLabel: "Penyelarasan Lapisan",
     summary:
-      "Menetapkan palet 5 warna, pasangan tipografi, grid responsif, dan sistem variabel Figma sejak awal.",
+      "Menetapkan palet kontras, pasangan tipografi, grid responsif, dan prototipe lintas perangkat sejak awal.",
     checks: [
       "Menguji rasio kontras teks dan batas komponen agar aman dibaca",
-      "Menyusun prototipe alur mobile 390px dan desktop 1440px secara bersamaan",
+      "Menyusun tata letak mobile 390px dan desktop 1440px secara bersamaan",
       "Menghindari pola template generik yang tidak sesuai karakter proyek",
     ],
   },
   {
     number: "03",
     title: "Bangun Kode & Gerak Presisi",
-    stageLabel: "Tahap 3D · Material & Inti Optik",
+    stageLabel: "Material & Inti Optik",
     summary:
-      "Mengimplementasikan komponen terstruktur, interaksi langsung, serta animasi 3D dan scroll yang terasa ringan.",
+      "Mengimplementasikan komponen terstruktur, interaksi langsung, serta animasi 3D dan scroll 60fps yang ringan.",
     checks: [
       "Memastikan komponen mudah dirawat dan ketat secara tipe TypeScript",
       "Menyediakan jalur fallback bila fitur grafis seperti WebGL tidak tersedia",
@@ -429,7 +512,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: "04",
     title: "Audit Visual & Rapikan Detail",
-    stageLabel: "Tahap 3D · Monolit Terkunci Tuntas",
+    stageLabel: "Monolit Terkunci Tuntas",
     summary:
       "Menguji hasil nyata di viewport desktop dan mobile, memeriksa console, tautan, overflow, hingga ketajaman aset sebelum rilis.",
     checks: [
@@ -469,10 +552,10 @@ export const ACTIVE_AFFILIATIONS: AffiliationEntry[] = [
 
 export const EDUCATION_AND_EXPERIENCE: AffiliationEntry[] = [
   {
-    entity: "PT Perkebunan Nusantara IV (PTPN IV)",
+    entity: "PT Perkebunan Nusantara IV (PTPN IV) Regional 3",
     role: "Praktik Kerja Lapangan (PKL)",
-    period: "2024",
-    note: "Pengalaman praktik kerja lapangan mendukung kebutuhan operasional IT, jaringan, dan pengerjaan teknis harian.",
+    period: "Agu–Des 2024",
+    note: "Mendukung pekerjaan operasional IT, pengolahan data, dukungan proyek digital, dan kebutuhan teknis harian.",
   },
   {
     entity: "SMKN 2 Pekanbaru",
@@ -487,13 +570,13 @@ export const CERTIFICATES: CertificateEntry[] = [
     title: "Beasiswa Data Science IDCamp 2024",
     organizer: "IDCamp",
     year: "2024",
-    status: "Tercatat di arsip portofolio; berkas verifikasi tersedia saat diminta",
+    status: "Pengembangan fondasi analisis data & machine learning; berkas verifikasi tersedia saat diminta",
   },
   {
     title: "Samsung Innovation Campus Batch 8 — Tim SLEKERS",
     organizer: "Samsung Innovation Campus",
     year: "2024",
-    status: "Partisipasi program & proyek tim; berkas verifikasi tersedia saat diminta",
+    status: "Kolaborasi proyek tim berfokus pada sistem logika terstruktur & eksekusi; berkas tersedia saat diminta",
   },
 ];
 
@@ -504,7 +587,7 @@ export const CONTACT_TOPICS: readonly ContactTopic[] = [
     subject: "[Magang / Rekrutmen] Diskusi Portofolio Aby Amanullah",
     description:
       "Untuk tim engineering, desain produk, atau rekruter yang ingin meninjau kode, studi kasus, atau menjadwalkan wawancara magang.",
-    accent: "teal",
+    accent: "olive",
   },
   {
     id: "akademik",
@@ -512,7 +595,7 @@ export const CONTACT_TOPICS: readonly ContactTopic[] = [
     subject: "[Akademik / PCR] Diskusi Karya & Riset",
     description:
       "Untuk dosen, pembimbing, atau rekan mahasiswa yang ingin membahas proyek web, dashboard data, atau eksperimen visual.",
-    accent: "coral",
+    accent: "pink",
   },
   {
     id: "kolaborasi",
@@ -520,6 +603,6 @@ export const CONTACT_TOPICS: readonly ContactTopic[] = [
     subject: "[Kolaborasi Komunitas] Halo Aby Amanullah",
     description:
       "Untuk kegiatan komunitas teknologi, UKM, publikasi acara, atau kolaborasi riset antarmuka non-komersial.",
-    accent: "teal",
+    accent: "olive",
   },
 ] as const;
