@@ -48,6 +48,7 @@ export interface CertificateEntry {
   organizer: string;
   year: string;
   status: string;
+  credentialUrl?: string;
 }
 
 export interface NavRouteItem {
@@ -469,9 +470,9 @@ export const ACTIVE_AFFILIATIONS: readonly AffiliationEntry[] = [
 export const EDUCATION_AND_EXPERIENCE: readonly AffiliationEntry[] = [
   {
     entity: "PT Perkebunan Nusantara IV Regional 3",
-    role: "Praktik Kerja Lapangan (PKL) — IT Support & Data",
-    period: "Agu–Des 2024",
-    note: "Menangani infrastruktur jaringan, troubleshooting perangkat keras dan lunak, dukungan kerja digital serta data, dan menjaga kelancaran operasional IT harian.",
+    role: "Praktik Kerja Lapangan (PKL) — Infrastruktur TI & Bisnis Support",
+    period: "Jul–Des 2024 · 6 bln",
+    note: "Menangani operasional infrastruktur TI, jaringan, troubleshooting perangkat keras/lunak, serta dukungan bisnis support selama enam bulan — selesai dengan predikat Amat Baik.",
   },
   {
     entity: "Telkom Sudirman & Telkom Akses",
@@ -481,8 +482,8 @@ export const EDUCATION_AND_EXPERIENCE: readonly AffiliationEntry[] = [
   },
   {
     entity: "SMKN 2 Pekanbaru",
-    role: "Riwayat Pendidikan — Rekayasa Perangkat Lunak (RPL)",
-    period: "Lulus",
+    role: "Riwayat Pendidikan — Pengembangan Perangkat Lunak dan Gim (RPL)",
+    period: "Lulus 2025",
     note: "Fondasi pemrograman web, basis data, dan pengembangan perangkat lunak (riwayat pendidikan, bukan afiliasi aktif).",
   },
 ] as const;
@@ -490,12 +491,20 @@ export const EDUCATION_AND_EXPERIENCE: readonly AffiliationEntry[] = [
 export const COMMITTEE_ARCHIVE: readonly CommitteeRoleEntry[] = [
   {
     id: "iso-pcr-2026",
-    role: "Tim Dokum",
-    entity: "ISO PCR 2026",
+    role: "Fotografer & Tim Dokum",
+    entity: "ISO PCR 2026 (Informative Study & Orientation)",
+    period: "Agt 2026",
+    description:
+      "Dokumentasi resmi kegiatan orientasi bagi 1.044 mahasiswa baru Politeknik Caltex Riau (11–20 Agustus 2026, tema Silver Milestone: Be IDEAL, Great Character, Big Impact) beserta manajemen arsip Google Drive.",
+    archiveUrl: "https://drive.google.com/drive/folders/1Zmm8MMr9PLgScg2U57c15khWJmDvwigN",
+  },
+  {
+    id: "pkm-bem-pcr",
+    role: "Fotografer & Dokumentasi",
+    entity: "Sosialisasi PKM — BEM Politeknik Caltex Riau",
     period: "2026",
     description:
-      "Bertanggung jawab penuh atas pengabadian aset visual, pengeditan media, dan manajemen arsip digital Google Drive untuk dokumentasi resmi acara.",
-    archiveUrl: "https://drive.google.com/drive/folders/1Zmm8MMr9PLgScg2U57c15khWJmDvwigN",
+      "Mendokumentasikan acara Sosialisasi Program Kreativitas Mahasiswa (PKM) menuju PIMNAS yang diselenggarakan Kementerian PSDM BEM Politeknik Caltex Riau.",
   },
   {
     id: "sts-2026",
@@ -519,16 +528,66 @@ export const COMMITTEE_ARCHIVE: readonly CommitteeRoleEntry[] = [
 
 export const CERTIFICATES: readonly CertificateEntry[] = [
   {
+    title: "Juara 2 Web Design Computer Science Festival 2024",
+    organizer: "Universitas Riau",
+    year: "Nov 2024",
+    status: "Penghargaan Juara 2 kompetisi Web Design tingkat Computer Science Festival 2024.",
+  },
+  {
+    title: "Sertifikat Kompetensi Software Development (Pemrograman)",
+    organizer: "BNSP (Badan Nasional Sertifikasi Profesi)",
+    year: "Mei 2025 – Mei 2028",
+    status: "Sertifikasi kompetensi nasional bidang Software Development (Pemrograman).",
+  },
+  {
+    title: "CCNA: Switching, Routing, and Wireless Essentials",
+    organizer: "Cisco Networking Academy",
+    year: "Des 2026",
+    status: "Lencana kredensial digital terverifikasi melalui Credly.",
+    credentialUrl: "https://www.credly.com/badges/a35ccbf4-9f09-4d63-b2ff-0e2efdbf7cf5",
+  },
+  {
+    title: "CCNA: Introduction to Networks",
+    organizer: "Cisco Networking Academy",
+    year: "Des 2026",
+    status: "Lencana kredensial digital terverifikasi melalui Credly.",
+    credentialUrl: "https://www.credly.com/badges/70752da1-32c7-41e1-b997-fec98a0de134",
+  },
+  {
+    title: "Samsung Tech Institute Batch 6, Handheld Product",
+    organizer: "Samsung Electronics",
+    year: "Apr 2025",
+    status: "Sertifikat penyelesaian program Samsung Tech Institute Batch 6 (Handheld Product).",
+  },
+  {
+    title: "Samsung Innovation Campus Batch 6",
+    organizer: "Samsung Electronics",
+    year: "Jan 2025",
+    status: "Sertifikat program pengembangan teknologi Samsung Innovation Campus Batch 6.",
+  },
+  {
+    title: "Peserta Competitive Programming RECURSION 2.0",
+    organizer: "Universitas Hasanuddin",
+    year: "Nov 2026",
+    status: "Sertifikat keikutsertaan kompetisi pemrograman kompetitif RECURSION 2.0.",
+  },
+  {
+    title: "Peserta Seminar Nasional The Best Version of Yourself",
+    organizer: "Indonesia Seminar",
+    year: "Nov 2025",
+    status: "Sertifikat kepesertaan seminar nasional pengembangan diri.",
+  },
+  {
     title: "Beasiswa Data Science IDCamp 2024",
     organizer: "Indosat Ooredoo Hutchison · Dicoding",
     year: "2024",
-    status: "Tercatat pada arsip pendidikan (nomor kredensial tidak dikarang).",
+    status: "Tercatat pada arsip portofolio dan pendidikan.",
   },
   {
     title: "Samsung Innovation Campus Batch 8 — Tim SLEKERS",
     organizer: "Samsung Innovation Campus",
     year: "2024",
-    status: "Keikutsertaan tercatat bersama Tim SLEKERS (nomor kredensial tidak dikarang).",
+    status: "Keikutsertaan tercatat bersama Tim SLEKERS.",
   },
 ] as const;
 

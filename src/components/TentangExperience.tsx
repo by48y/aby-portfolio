@@ -285,6 +285,21 @@ export function TentangExperience({
                     <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {cert.status}
                     </p>
+                    {cert.credentialUrl && (
+                      <div className="mt-3">
+                        <TactilePress className="inline-block">
+                          <a
+                            className="btn-secondary !min-h-[36px] !px-3.5 !text-xs"
+                            href={cert.credentialUrl}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            <span>Verifikasi Credly</span>
+                            <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          </a>
+                        </TactilePress>
+                      </div>
+                    )}
                   </div>
                 </article>
               </StaggerItem>

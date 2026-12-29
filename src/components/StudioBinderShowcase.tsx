@@ -319,31 +319,50 @@ export function StudioBinderShowcase() {
                     )}
 
                     {activeTab === 3 && (
-                      <div className="space-y-3.5">
-                        <h3 className="font-display text-xl font-bold text-[var(--bg-olive)]">
-                          Sertifikat &amp; Pencapaian Tercatat
-                        </h3>
-                        {CERTIFICATES.map((cert) => (
-                          <div
-                            key={cert.title}
-                            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="font-display text-lg font-bold text-[var(--bg-olive)]">
+                            Sertifikat &amp; Pencapaian ({CERTIFICATES.length})
+                          </h3>
+                          <Link
+                            className="font-code text-[11px] font-semibold text-[var(--accent-berry)] hover:underline"
+                            href="/tentang#sertifikat"
                           >
-                            <div className="flex flex-wrap items-baseline justify-between gap-2">
-                              <h4 className="text-sm font-bold text-[var(--bg-olive)]">
-                                {cert.title}
-                              </h4>
-                              <span className="font-code text-xs text-[var(--bg-olive-mid)]">
-                                {cert.year}
-                              </span>
+                            Lihat semua →
+                          </Link>
+                        </div>
+                        <div className="max-h-[330px] space-y-2.5 overflow-y-auto pr-1">
+                          {CERTIFICATES.map((cert) => (
+                            <div
+                              key={cert.title}
+                              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5"
+                            >
+                              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                                <h4 className="text-xs font-bold text-[var(--bg-olive)] sm:text-sm">
+                                  {cert.title}
+                                </h4>
+                                <span className="font-code text-[11px] text-[var(--bg-olive-mid)]">
+                                  {cert.year}
+                                </span>
+                              </div>
+                              <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                                <p className="text-xs font-medium text-[var(--ink-primary)]">
+                                  {cert.organizer}
+                                </p>
+                                {cert.credentialUrl && (
+                                  <a
+                                    className="font-code text-[11px] font-semibold text-[var(--accent-berry)] hover:underline"
+                                    href={cert.credentialUrl}
+                                    rel="noopener noreferrer"
+                                    target="_blank"
+                                  >
+                                    Credly ↗
+                                  </a>
+                                )}
+                              </div>
                             </div>
-                            <p className="mt-1 text-xs font-medium text-[var(--ink-primary)]">
-                              {cert.organizer}
-                            </p>
-                            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                              {cert.status}
-                            </p>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
                       </div>
                     )}
                   </motion.div>
