@@ -1,39 +1,62 @@
 import type { Metadata, Viewport } from "next";
-import { Teko } from "next/font/google";
-import { CustomCursor } from "@/components/CustomCursor";
-import { PageTransition } from "@/components/PageTransition";
-import { Scanlines } from "@/components/Scanlines";
-import { SystemBoot } from "@/components/SystemBoot";
+import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import "./globals.css";
 
-const teko = Teko({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-teko",
+  variable: "--font-display",
+  display: "swap",
 });
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const SITE_URL = "https://aby-portfolio.vercel.app";
+
 export const metadata: Metadata = {
-  title: "Aby Amanullah // Digital Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title: "Aby Amanullah — Web Developer, UI Designer, Motion Builder",
   description:
-    "Programmer, Data Analyst & Designer bridging the gap between logic and visual aesthetics.",
+    "Portofolio Aby Amanullah, mahasiswa Teknik Informatika Politeknik Caltex Riau, Pekanbaru. Menampilkan karya website, dashboard data, UI/UX, dan video motion.",
+  authors: [{ name: "Aby Amanullah", url: "https://github.com/by48y" }],
   openGraph: {
-    title: "Aby Amanullah // Digital Portfolio",
+    title: "Aby Amanullah — Web Developer, UI Designer, Motion Builder",
     description:
-      "Programmer, Data Analyst & Designer bridging the gap between logic and visual aesthetics.",
+      "Studio digital satu orang di Pekanbaru: karya nyata website, dashboard data, UI/UX, dan video motion.",
+    url: SITE_URL,
+    siteName: "Aby Amanullah",
+    locale: "id_ID",
     type: "website",
-    images: ["/og-image.jpg"],
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Portofolio Aby Amanullah dengan ilustrasi 3D ASCII",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aby Amanullah // Digital Portfolio",
+    title: "Aby Amanullah — Web Developer, UI Designer, Motion Builder",
     description:
-      "Programmer, Data Analyst & Designer bridging the gap between logic and visual aesthetics.",
+      "Portofolio Aby Amanullah, mahasiswa Teknik Informatika Politeknik Caltex Riau, Pekanbaru.",
     images: ["/og-image.jpg"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#00E5FF",
+  themeColor: "#EDF1F5",
 };
 
 export default function RootLayout({
@@ -42,16 +65,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${teko.variable} ${teko.className} cursor-none text-slate-900`}>
-        <div aria-hidden="true" className="bg-animated-lines pointer-events-none fixed inset-0 -z-50" />
-        <SystemBoot />
-        <Scanlines />
-        <CustomCursor />
-        <div className="pointer-events-none fixed bottom-4 right-4 z-40 font-mono text-[10px] tracking-widest text-slate-500">
-          LOCATION: PEKANBARU // STATUS: ONLINE
-        </div>
-        <PageTransition>{children}</PageTransition>
+    <html
+      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      lang="id"
+    >
+      <body>
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );

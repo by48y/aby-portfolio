@@ -1,6 +1,6 @@
 {
-  "name": "persona-portfolio",
-  "version": "3.4.0",
+  "name": "aby-portfolio",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "framer-motion": "^12.23.24",
+    "lenis": "^1.3.32",
     "lucide-react": "^1.48.0",
     "next": "^15.5.6",
     "react": "^19.1.0",
