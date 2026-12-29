@@ -126,7 +126,7 @@ export function AboutScrollStory({
   const ch1ImgY = useTransform(ch1Smooth, [0, 1], [-44, 44]);
   const ch1NumY = useTransform(ch1Smooth, [0, 1], [86, -86]);
   const ch1CaptionY = useTransform(ch1Smooth, [0, 1], [54, -44]);
-  const ch1TextX = useTransform(ch1Smooth, [0.05, 0.44], [64, 0]);
+  const ch1TextY = useTransform(ch1Smooth, [0.02, 0.4], [48, 0]);
   const ch1Ruler = useTransform(ch1Smooth, [0.08, 0.62], [0, 1]);
 
   // Chapter 02 — Industri (Nano Banana Server Cinema + 3D Converging Cards + Fiber SVG)
@@ -137,11 +137,11 @@ export function AboutScrollStory({
   const ch2Smooth = useSpring(ch2P, { stiffness: 145, damping: 26 });
   const ch2BgScale = useTransform(ch2Smooth, [0, 1], [1.18, 1.0]);
   const ch2BgY = useTransform(ch2Smooth, [0, 1], [-36, 36]);
-  const leftCardX = useTransform(ch2Smooth, [0.06, 0.44], [-72, 0]);
-  const rightCardX = useTransform(ch2Smooth, [0.06, 0.44], [72, 0]);
-  const leftRotY = useTransform(ch2Smooth, [0.06, 0.44], [14, 0]);
-  const rightRotY = useTransform(ch2Smooth, [0.06, 0.44], [-14, 0]);
-  const cardRotX = useTransform(ch2Smooth, [0.06, 0.44], [12, 0]);
+  const leftCardX = useTransform(ch2Smooth, [0.04, 0.34], [-36, 0]);
+  const rightCardX = useTransform(ch2Smooth, [0.04, 0.34], [36, 0]);
+  const leftRotY = useTransform(ch2Smooth, [0.04, 0.34], [10, 0]);
+  const rightRotY = useTransform(ch2Smooth, [0.04, 0.34], [-10, 0]);
+  const cardRotX = useTransform(ch2Smooth, [0.04, 0.34], [9, 0]);
   const connectorLength = useTransform(ch2Smooth, [0.14, 0.56], [0, 1]);
 
   // Chapter 03 — Sticky Horizontal Cinema Track + Parallaxing Nano Banana Campus Backdrop
@@ -289,7 +289,7 @@ export function AboutScrollStory({
 
           <motion.div
             className="relative flex min-w-0 gap-4 lg:col-span-5"
-            style={prefersReduced ? undefined : { x: ch1TextX }}
+            style={prefersReduced ? undefined : { y: ch1TextY }}
           >
             {/* Self-drawing SVG margin ruler */}
             <svg
