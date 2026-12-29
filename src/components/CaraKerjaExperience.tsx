@@ -132,7 +132,7 @@ export function CaraKerjaExperience() {
             role="tabpanel"
           >
             <div className="min-w-0 lg:col-span-7">
-              <p className="text-sm font-semibold text-[var(--accent-berry)]">{currentDisc.name}</p>
+              <p className="text-sm font-semibold text-[var(--bg-olive-mid)]">{currentDisc.name}</p>
               <h3 className="font-display mt-2 text-2xl font-bold leading-tight text-[var(--bg-olive)] sm:text-3xl">
                 {currentDisc.headline}
               </h3>
@@ -184,7 +184,7 @@ export function CaraKerjaExperience() {
                   <span className="font-code text-xs text-[var(--bg-paper)]">
                     Perakitan 3D · {String(assemblyPct).padStart(2, "0")}%
                   </span>
-                  <span className="text-xs font-medium text-[var(--accent-blush)]">
+                  <span className="text-xs font-medium text-[var(--ink-on-dark-muted)]">
                     {PROCESS_STEPS[activeStep].stageLabel}
                   </span>
                 </div>
@@ -228,12 +228,12 @@ export function CaraKerjaExperience() {
                     key={step.number}
                     className={`rounded-2xl border p-6 transition-colors ${
                       isActive
-                        ? "border-[var(--accent-pink)] bg-[rgba(247,244,239,0.09)]"
+                        ? "border-[rgba(247,244,239,0.52)] bg-[rgba(247,244,239,0.09)]"
                         : "border-[var(--border-on-dark)] bg-[rgba(247,244,239,0.03)]"
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-code text-xs font-semibold text-[var(--accent-blush)]">
+                      <span className="font-code text-xs font-semibold text-[var(--bg-paper)]">
                         Tahap {step.number}
                       </span>
                       <span className="tag-chip-dark">{step.stageLabel}</span>

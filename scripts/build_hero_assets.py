@@ -396,27 +396,27 @@ def render_static_ascii(cal_lum: np.ndarray, depth: np.ndarray, edge_mag: np.nda
                 idx = int(np.clip(lum, 0.0, 0.999) * (len(ramp_dense_to_open) - 1))
                 ch = ramp_dense_to_open[idx]
 
-            # Botanical Triad ink ramp (#EBE7E2 ground):
-            # - Hair/brows/pupils: Olive Green (#313607) with subtle Deep Berry glint
-            # - Facial contours: Deep Berry (#9E1D6E)
-            # - Skin & shirt: warm moss-olive fading cleanly toward Whitewash
+            # Masculine Tokyo Ink & Olive ramp (#EBE7E2 ground):
+            # - Hair/brows/pupils: Deep Moss Olive (#252A08)
+            # - Facial contours: Architectural Olive-Slate (#383F10)
+            # - Skin & shirt: muted moss-olive fading cleanly toward Whitewash
             if lum < 0.30:
                 t = lum / 0.30
-                glint = max(0.0, ndotl - 0.65) * 1.3
-                ir = 42.0 + t * 20.0 + glint * 62.0
-                ig = 46.0 + t * 20.0 + glint * 10.0
-                ib = 6.0 + t * 14.0 + glint * 50.0
+                glint = max(0.0, ndotl - 0.65) * 1.1
+                ir = 34.0 + t * 20.0 + glint * 24.0
+                ig = 38.0 + t * 22.0 + glint * 28.0
+                ib = 6.0 + t * 14.0 + glint * 12.0
             elif e > 0.45 and lum < 0.75:
-                ir, ig, ib = 158.0, 29.0, 110.0
+                ir, ig, ib = 56.0, 64.0, 18.0
             elif lum > 0.89:
-                ir, ig, ib = 166.0, 162.0, 150.0
+                ir, ig, ib = 158.0, 155.0, 145.0
             else:
                 t = np.clip((lum - 0.30) / 0.70, 0.0, 1.0)
                 shade = 1.0 - (0.20 * ndotl + 0.08 * d)
                 shirt_shift = 10.0 if (sy / h) > 0.74 else 0.0
-                ir = (76.0 + t * 76.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
-                ig = (80.0 + t * 72.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
-                ib = (42.0 + t * 88.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
+                ir = (66.0 + t * 78.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
+                ig = (72.0 + t * 74.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
+                ib = (38.0 + t * 88.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
 
             # Blend with Whitewash (#EBE7E2) by alpha near bust fade edge
             cr = int(np.clip(235.0 * (1.0 - a) + ir * a, 0, 255))
@@ -436,14 +436,14 @@ def build_og_image(ascii_img: Image.Image) -> None:
         og = Image.blend(og, bg_sakura, 0.24)
     draw = ImageDraw.Draw(og)
 
-    draw.rounded_rectangle([(700, 48), (1152, 582)], radius=24, fill=(235, 231, 226), outline=(49, 54, 7), width=2)
+    draw.rounded_rectangle([(700, 48), (1152, 582)], radius=24, fill=(235, 231, 226), outline=(37, 42, 8), width=2)
     bust_h = 492
     bust_w = int(ascii_img.width * (bust_h / ascii_img.height))
     bust_resized = ascii_img.resize((bust_w, bust_h), Image.Resampling.LANCZOS)
     og.paste(bust_resized, (700 + (452 - bust_w) // 2, 582 - bust_h - 14))
 
-    draw.rectangle([(64, 72), (164, 78)], fill=(49, 54, 7))
-    draw.rectangle([(174, 72), (232, 78)], fill=(217, 54, 156))
+    draw.rectangle([(64, 72), (178, 78)], fill=(37, 42, 8))
+    draw.rectangle([(188, 72), (218, 78)], fill=(179, 62, 100))
 
     def load_font(candidates: list[str], size: int):
         for p in candidates:
@@ -460,13 +460,13 @@ def build_og_image(ascii_img: Image.Image) -> None:
     f_body = load_font(sans_reg, 21)
     f_meta = load_font(mono, 17)
 
-    draw.text((64, 136), "ABY", fill=(49, 54, 7), font=f_title)
-    draw.text((64, 212), "AMANULLAH", fill=(49, 54, 7), font=f_title)
-    draw.text((64, 322), "Web Developer, UI Designer, Motion Builder", fill=(158, 29, 110), font=f_role)
-    draw.text((64, 370), "Politeknik Caltex Riau · Teknik Informatika", fill=(49, 54, 7), font=f_body)
+    draw.text((64, 136), "ABY", fill=(37, 42, 8), font=f_title)
+    draw.text((64, 212), "AMANULLAH", fill=(37, 42, 8), font=f_title)
+    draw.text((64, 322), "Web Developer, UI Designer, Motion Builder", fill=(76, 87, 32), font=f_role)
+    draw.text((64, 370), "Politeknik Caltex Riau · Teknik Informatika", fill=(37, 42, 8), font=f_body)
     draw.text((64, 404), "3D ASCII · Tokyo Sakura ASCII · Three.js & GSAP", fill=(74, 78, 36), font=f_body)
-    draw.rectangle([(64, 492), (186, 496)], fill=(217, 54, 156))
-    draw.text((64, 522), "PEKANBARU  /  GITHUB.COM/BY48Y  /  ABY-PORTFOLIO", fill=(49, 54, 7), font=f_meta)
+    draw.rectangle([(64, 492), (176, 496)], fill=(37, 42, 8))
+    draw.text((64, 522), "PEKANBARU  /  GITHUB.COM/BY48Y  /  ABY-PORTFOLIO", fill=(37, 42, 8), font=f_meta)
 
     og.save(ROOT / "public" / "og-image.jpg", format="JPEG", quality=92, optimize=True)
     print("OK og-image.jpg: (1200, 630) JPEG")

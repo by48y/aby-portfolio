@@ -141,8 +141,8 @@ export const NAV_ROUTES: readonly NavRouteItem[] = [
   {
     href: "/",
     label: "Beranda",
-    summary: "Pemandangan Tokyo Sakura ASCII, wajah 3D ASCII Aby, Monolit 3D, dan Binder Studio.",
-    artifactTitle: "Tokyo Sakura ASCII & Monolit 3D",
+    summary: "Tokyo Sakura ASCII, potret 3D ASCII, pratinjau karya nyata, 3D proyek & Folder Studio.",
+    artifactTitle: "Tokyo Sakura ASCII & 3D Proyek",
   },
   {
     href: "/karya",
@@ -253,7 +253,7 @@ export const PROJECTS: ProjectItem[] = [
       "Tangkapan layar Full HD 1920x1080 beranda asli aplikasi web BiteSavr dengan katalog makanan surplus Pekanbaru",
     imageCaption: "Tangkapan layar asli Full HD (1920×1080) beranda BiteSavr — by48y/BiteSavr.",
     artifactLabel: "Cincin Siklus Zero-Waste",
-    artifactDetail: "Torus ganda Olive-Glass & busur Bougainvillea Pink yang mengorbit inti penyelamatan pangan.",
+    artifactDetail: "Torus ganda Olive-Glass & busur Sakura Crimson yang mengorbit inti penyelamatan pangan.",
     links: [
       { label: "Repositori Web", href: "https://github.com/by48y/BiteSavr" },
       { label: "Repositori Video Motion", href: "https://github.com/by48y/bitesavr-video-imk" },
@@ -312,7 +312,7 @@ export const PROJECTS: ProjectItem[] = [
     imageCaption:
       "Diagram arsitektur lapisan data interaktif — tangkapan layar dataset akademik dibagikan saat sesi review agar tidak menampilkan angka buatan.",
     artifactLabel: "Lempeng Star Schema",
-    artifactDetail: "4 lempeng keramik arsitektural terhubung ke kolom fakta Bougainvillea Pink & dimensi satelit.",
+    artifactDetail: "4 lempeng keramik arsitektural terhubung ke kolom fakta Sakura Crimson & dimensi satelit.",
     links: [],
   },
   {

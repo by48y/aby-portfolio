@@ -41,8 +41,8 @@ export function DataWarehouseDiagram() {
               aria-selected={selected}
               className={`flex min-h-[74px] flex-col justify-between rounded-xl border p-3.5 text-left transition-colors ${
                 selected
-                  ? "border-[var(--accent-pink)] bg-[var(--bg-paper)] text-[var(--bg-olive)]"
-                  : "border-[var(--border-on-dark)] bg-[rgba(247,244,239,0.06)] text-[var(--bg-paper)] hover:border-[var(--accent-blush)]"
+                  ? "border-[var(--bg-paper)] bg-[var(--bg-paper)] text-[var(--bg-olive)]"
+                  : "border-[var(--border-on-dark)] bg-[rgba(247,244,239,0.06)] text-[var(--bg-paper)] hover:border-[rgba(247,244,239,0.4)]"
               }`}
               id={`dwh-tab-${layer.id}`}
               role="tab"
@@ -69,7 +69,7 @@ export function DataWarehouseDiagram() {
         role="tabpanel"
       >
         <div className="min-w-0 md:col-span-7">
-          <span className="font-code text-xs text-[var(--accent-blush)]">
+          <span className="font-code text-xs text-[var(--ink-on-dark-muted)]">
             Lapisan {current.step} / 04
           </span>
           <h4 className="font-display mt-1 text-xl font-bold text-[var(--bg-paper)]">
@@ -78,8 +78,8 @@ export function DataWarehouseDiagram() {
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
             {current.summary}
           </p>
-          <div className="mt-4 rounded-xl border border-[var(--border-on-dark)] bg-[rgba(217,54,156,0.16)] px-4 py-3">
-            <span className="text-xs font-semibold text-[var(--accent-blush)]">
+          <div className="mt-4 rounded-xl border border-[var(--border-on-dark)] bg-[rgba(76,87,32,0.34)] px-4 py-3">
+            <span className="text-xs font-semibold text-[var(--bg-stone)]">
               Keluaran Lapisan
             </span>
             <p className="mt-1 text-sm font-medium text-[var(--bg-paper)]">{current.output}</p>
@@ -100,10 +100,10 @@ export function DataWarehouseDiagram() {
             <line stroke={PALETTE.whitewash} strokeOpacity="0.45" strokeWidth="1.5" x1="130" x2="214" y1="90" y2="146" />
 
             <rect
-              fill={activeLayer === 0 ? PALETTE.blush : PALETTE.olive}
+              fill={activeLayer === 0 ? PALETTE.stone : PALETTE.olive}
               height="34"
               rx="8"
-              stroke={activeLayer === 0 ? PALETTE.pink : PALETTE.whitewash}
+              stroke={activeLayer === 0 ? PALETTE.sakura : PALETTE.whitewash}
               strokeWidth="1.6"
               width="76"
               x="8"
@@ -122,10 +122,10 @@ export function DataWarehouseDiagram() {
             </text>
 
             <rect
-              fill={activeLayer === 1 ? PALETTE.blush : PALETTE.olive}
+              fill={activeLayer === 1 ? PALETTE.stone : PALETTE.olive}
               height="34"
               rx="8"
-              stroke={activeLayer === 1 ? PALETTE.pink : PALETTE.whitewash}
+              stroke={activeLayer === 1 ? PALETTE.sakura : PALETTE.whitewash}
               strokeWidth="1.6"
               width="76"
               x="176"
@@ -144,11 +144,11 @@ export function DataWarehouseDiagram() {
             </text>
 
             <rect
-              fill={activeLayer === 2 ? PALETTE.blush : PALETTE.paper}
+              fill={activeLayer === 2 ? PALETTE.paper : PALETTE.stone}
               height="44"
               rx="10"
-              stroke={PALETTE.pink}
-              strokeWidth={activeLayer === 2 ? "2.4" : "1.5"}
+              stroke={PALETTE.sakura}
+              strokeWidth={activeLayer === 2 ? "2.2" : "1.4"}
               width="92"
               x="84"
               y="68"
@@ -166,10 +166,10 @@ export function DataWarehouseDiagram() {
             </text>
 
             <rect
-              fill={activeLayer === 3 ? PALETTE.blush : PALETTE.olive}
+              fill={activeLayer === 3 ? PALETTE.stone : PALETTE.olive}
               height="34"
               rx="8"
-              stroke={activeLayer === 3 ? PALETTE.pink : PALETTE.whitewash}
+              stroke={activeLayer === 3 ? PALETTE.sakura : PALETTE.whitewash}
               strokeWidth="1.6"
               width="76"
               x="8"
@@ -188,10 +188,10 @@ export function DataWarehouseDiagram() {
             </text>
 
             <rect
-              fill={activeLayer === 3 ? PALETTE.blush : PALETTE.olive}
+              fill={activeLayer === 3 ? PALETTE.stone : PALETTE.olive}
               height="34"
               rx="8"
-              stroke={activeLayer === 3 ? PALETTE.pink : PALETTE.whitewash}
+              stroke={activeLayer === 3 ? PALETTE.sakura : PALETTE.whitewash}
               strokeWidth="1.6"
               width="76"
               x="176"

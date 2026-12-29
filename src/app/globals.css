@@ -1,29 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  /* Ref 1 Botanical Triad + AA contrast companions */
-  --bg-canvas: #ebe7e2;       /* Whitewash cream plaster */
-  --bg-paper: #f7f4ef;        /* Elevated studio binder & polaroid paper */
-  --bg-olive: #313607;        /* Deep moss-olive primary ink & dark theater */
-  --bg-olive-deep: #1e2204;   /* Deepest botanical shadow for 3D stages */
-  --accent-pink: #d9369c;     /* Bougainvillea / Sakura Pink vivid pop */
-  --accent-berry: #9e1d6e;    /* AA-verified deep berry text (5.9:1 on #EBE7E2) */
-  --accent-blush: #f5d9ea;    /* Soft sakura blush tint */
+  /* v7 Tokyo Ink & Botanical Olive Palette (Masculine architectural balance) */
+  --bg-canvas: #ebe7e2;       /* Whitewash warm plaster */
+  --bg-paper: #f7f4ef;        /* Elevated crisp paper sheet */
+  --bg-stone: #dfd9ce;        /* Grounded architectural matte stone */
+  --bg-olive: #252a08;        /* Deep moss-olive primary ink & primary buttons */
+  --bg-olive-mid: #4c5720;    /* Brushed moss olive secondary accent */
+  --bg-olive-deep: #161905;   /* Dark olive charcoal 3D & code theater */
+  --accent-pink: #b33e64;     /* Restrained Sakura Crimson seal accent (~5-8% budget) */
+  --accent-berry: #8a2949;    /* AA-verified deep sakura crimson text (7.4:1 on #EBE7E2) */
+  --accent-blush: #e6dce0;    /* Muted stone-tinted neutral accent surface */
 
-  --ink-primary: #313607;
-  --ink-secondary: rgba(49, 54, 7, 0.78);
-  --ink-muted: rgba(49, 54, 7, 0.7);
+  --ink-primary: #252a08;
+  --ink-secondary: rgba(37, 42, 8, 0.78);
+  --ink-muted: rgba(37, 42, 8, 0.66);
   --ink-on-dark: #f7f4ef;
-  --ink-on-dark-muted: rgba(247, 244, 239, 0.8);
+  --ink-on-dark-muted: rgba(247, 244, 239, 0.78);
 
-  --border-subtle: rgba(49, 54, 7, 0.14);
-  --border-strong: rgba(49, 54, 7, 0.28);
-  --border-on-dark: rgba(247, 244, 239, 0.18);
+  --border-subtle: rgba(37, 42, 8, 0.14);
+  --border-strong: rgba(37, 42, 8, 0.28);
+  --border-on-dark: rgba(247, 244, 239, 0.16);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-card: 20px;
-  --radius-stage: 26px;
+  --radius-stage: 24px;
   --radius-pill: 999px;
 }
 
@@ -35,8 +37,8 @@ html {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   color-scheme: light;
-  scrollbar-color: rgba(49, 54, 7, 0.32) var(--bg-canvas);
-  -webkit-tap-highlight-color: rgba(217, 54, 156, 0.18);
+  scrollbar-color: rgba(37, 42, 8, 0.34) var(--bg-canvas);
+  -webkit-tap-highlight-color: rgba(37, 42, 8, 0.14);
 }
 
 @media (pointer: fine) {
@@ -62,15 +64,15 @@ body {
   background: var(--bg-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(49, 54, 7, 0.28);
+  background: rgba(37, 42, 8, 0.3);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-pink);
+  background: var(--bg-olive);
 }
 
 ::selection {
-  background: var(--accent-pink);
+  background: var(--bg-olive);
   color: var(--bg-paper);
 }
 
@@ -97,7 +99,7 @@ p {
 }
 
 :where(a, button, summary, input, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent-berry);
+  outline: 2px solid var(--bg-olive);
   outline-offset: 3px;
 }
 
@@ -120,7 +122,7 @@ p {
   transform: translateY(0);
 }
 
-/* Tactile Buttons (unslop-ui: 1 clear filled primary + understated secondary/link) */
+/* Tactile Architectural Buttons */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -138,8 +140,8 @@ p {
   transition: background-color 160ms ease-out, border-color 160ms ease-out, transform 140ms var(--ease-out-quint);
 }
 .btn-primary:hover {
-  background-color: var(--accent-berry);
-  border-color: var(--accent-berry);
+  background-color: var(--bg-olive-mid);
+  border-color: var(--bg-olive-mid);
 }
 .btn-primary:active {
   transform: scale(0.975);
@@ -162,12 +164,11 @@ p {
   transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
 }
 .btn-secondary:hover {
-  border-color: var(--accent-berry);
-  color: var(--accent-berry);
-  background-color: var(--accent-blush);
+  border-color: var(--bg-olive);
+  background-color: var(--bg-stone);
+  color: var(--bg-olive);
 }
 
-/* Ref 1 underlined editorial CTA link */
 .link-editorial {
   display: inline-flex;
   align-items: center;
@@ -182,7 +183,7 @@ p {
 }
 .link-editorial:hover {
   color: var(--accent-berry);
-  border-color: var(--accent-pink);
+  border-color: var(--accent-berry);
 }
 
 .btn-ghost {
@@ -191,7 +192,7 @@ p {
   justify-content: center;
   gap: 7px;
   min-height: 44px;
-  padding: 0 15px;
+  padding: 0 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-paper);
@@ -202,8 +203,8 @@ p {
   transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
 }
 .btn-ghost:hover {
-  border-color: var(--accent-berry);
-  color: var(--accent-berry);
+  border-color: var(--bg-olive);
+  background-color: var(--bg-stone);
 }
 .btn-ghost[data-active="true"] {
   border-color: var(--bg-olive);
@@ -217,10 +218,10 @@ p {
   justify-content: center;
   gap: 7px;
   min-height: 44px;
-  padding: 0 15px;
+  padding: 0 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-on-dark);
-  background-color: rgba(247, 244, 239, 0.08);
+  background-color: rgba(247, 244, 239, 0.06);
   color: var(--bg-paper);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -228,25 +229,31 @@ p {
   transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
 }
 .btn-dark-ghost:hover {
-  background-color: rgba(247, 244, 239, 0.16);
-  border-color: var(--bg-paper);
+  background-color: rgba(247, 244, 239, 0.14);
+  border-color: rgba(247, 244, 239, 0.45);
 }
 .btn-dark-ghost[data-active="true"] {
-  background-color: var(--accent-berry);
-  border-color: var(--accent-pink);
-  color: var(--bg-paper);
+  background-color: var(--bg-paper);
+  border-color: var(--bg-paper);
+  color: var(--bg-olive-deep);
 }
 
 @media (min-width: 768px) {
   .btn-ghost,
   .btn-dark-ghost {
-    min-height: 38px;
+    min-height: 36px;
   }
 }
 
-/* Tactile Surfaces */
+/* Tactile Architectural Surfaces */
 .surface-paper {
   background-color: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+}
+
+.surface-stone {
+  background-color: var(--bg-stone);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
 }
@@ -258,14 +265,14 @@ p {
   border-radius: var(--radius-stage);
 }
 
-/* Subtle architectural picnic gingham mat inspired by Ref 3, tuned to Whitewash + Sakura Blush */
-.sakura-gingham-mat {
-  background-color: var(--bg-paper);
+/* Masculine Architectural Drafting Grid Mat (replaces pink gingham) */
+.architect-drafting-mat {
+  background-color: var(--bg-stone);
   background-image:
-    linear-gradient(90deg, rgba(217, 54, 156, 0.09) 50%, transparent 50%),
-    linear-gradient(rgba(217, 54, 156, 0.09) 50%, transparent 50%);
-  background-size: 44px 44px;
-  border: 1px solid var(--border-subtle);
+    linear-gradient(to right, rgba(37, 42, 8, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 42, 8, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-stage);
 }
 
@@ -295,7 +302,7 @@ p {
   line-height: 1.3;
 }
 
-/* 3D Flipping Hanging ID Badge (Ref 3) */
+/* 3D Flipping Hanging ID Pass */
 .badge-scene {
   perspective: 1000px;
 }
@@ -315,23 +322,22 @@ p {
   transform: rotateY(180deg);
 }
 
-/* Tilted Polaroid Cards (Ref 3 + FHD Screenshots) */
-.polaroid-frame {
+/* Interactive Project Showcase Card Hover Depth */
+.project-showcase-card {
   background: var(--bg-paper);
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 10px 10px 16px;
-  box-shadow: 0 14px 32px rgba(49, 54, 7, 0.1);
-  transition: transform 320ms var(--ease-out-expo), box-shadow 260ms ease-out;
+  border-radius: var(--radius-stage);
+  transition: transform 320ms var(--ease-out-expo), border-color 220ms ease-out, box-shadow 280ms ease-out;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .polaroid-frame:hover {
-    transform: translateY(-6px) rotate(0deg) !important;
-    box-shadow: 0 22px 42px rgba(49, 54, 7, 0.16);
+  .project-showcase-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: 0 22px 44px rgba(37, 42, 8, 0.1);
   }
 }
 
-/* Angled Marquee Ticker (Ref 3 Bougainvillea Pink Ribbon) */
+/* Editorial Marquee Ticker */
 @keyframes marqueeScroll {
   from {
     transform: translateX(0);
@@ -347,7 +353,7 @@ p {
 }
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track {
-    animation: marqueeScroll 30s linear infinite;
+    animation: marqueeScroll 32s linear infinite;
   }
   .marquee-shell:hover .marquee-track,
   .marquee-shell[data-paused="true"] .marquee-track {
@@ -371,16 +377,16 @@ input[type="range"].studio-slider::-webkit-slider-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--accent-pink);
-  border: 2px solid var(--bg-paper);
+  background: var(--bg-paper);
+  border: 2px solid var(--bg-olive);
   cursor: pointer;
 }
 input[type="range"].studio-slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--accent-pink);
-  border: 2px solid var(--bg-paper);
+  background: var(--bg-paper);
+  border: 2px solid var(--bg-olive);
   cursor: pointer;
 }
 
@@ -391,7 +397,7 @@ input[type="range"].studio-slider::-moz-range-thumb {
   .btn-ghost,
   .btn-dark-ghost,
   .badge-card-3d,
-  .polaroid-frame {
+  .project-showcase-card {
     transition: none !important;
   }
   .marquee-track {
@@ -411,6 +417,7 @@ input[type="range"].studio-slider::-moz-range-thumb {
   .btn-ghost,
   .btn-dark-ghost,
   .surface-paper,
+  .surface-stone,
   .surface-olive,
   .tag-chip,
   .tag-chip-dark {

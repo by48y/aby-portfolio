@@ -73,7 +73,7 @@ export function KontakExperience() {
 
             {/* Topic Intent Helper */}
             <div className="surface-paper mt-8 p-6 sm:p-7">
-              <p className="text-xs font-bold text-[var(--accent-berry)]">
+              <p className="text-xs font-bold text-[var(--bg-olive-mid)]">
                 Pilih Konteks Percakapan
               </p>
               <div className="mt-3.5 flex flex-wrap gap-2">
@@ -159,11 +159,11 @@ export function KontakExperience() {
                       </span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="h-4 w-4 text-[var(--accent-berry)]"
+                        className="h-4 w-4 text-[var(--bg-olive-mid)]"
                         strokeWidth={1.75}
                       />
                     </div>
-                    <p className="font-code mt-1 text-xs font-semibold text-[var(--accent-berry)]">
+                    <p className="font-code mt-1 text-xs font-semibold text-[var(--bg-olive-mid)]">
                       {channel.handle}
                     </p>
                   </div>
@@ -181,7 +181,7 @@ export function KontakExperience() {
                 <span className="font-display text-sm font-semibold text-[var(--bg-paper)]">
                   Signal Beacon 3D
                 </span>
-                <span className="text-xs text-[var(--accent-blush)]">{IDENTITY.city}</span>
+                <span className="text-xs text-[var(--ink-on-dark-muted)]">{IDENTITY.city}</span>
               </div>
               <div className="h-[340px] w-full sm:h-[400px]">
                 <ScrollSculptureStage

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 interface SakuraAsciiBackdropProps {
-  /** Visual blend mode: pure live colored ASCII or crisp illustration softly veiled behind live ASCII */
+  /** Visual blend mode: crisp illustration softly veiled behind live ASCII or pure ASCII */
   mode?: "hybrid" | "pure-ascii";
   /** Pause petal & river wave motion (WCAG 2.2.2) */
   paused?: boolean;
@@ -17,7 +17,7 @@ interface SceneryCell {
   glyph: string;
   color: string;
   isWater: boolean;
-  isPink: boolean;
+  isBlossom: boolean;
   phase: number;
 }
 
@@ -32,9 +32,9 @@ interface DriftingPetal {
   phase: number;
 }
 
-// Wallpaper-inspired scenic ASCII characters: dense olive branches -> sakura petals -> river ripples
+// Architectural Tokyo riverside ASCII: dominant Deep Olive trunks/bridge/water + restrained natural sakura accents
 const FOLIAGE_RAMP = "@#%WM&xt+*:.";
-const SAKURA_GLYPHS = ["*", "%", "+", "~", ".", "x"];
+const SAKURA_GLYPHS = ["*", "+", "~", ".", "x"];
 const WATER_GLYPHS = ["=", "~", "-", ":", "."];
 
 export function SakuraAsciiBackdrop({
@@ -83,20 +83,21 @@ export function SakuraAsciiBackdrop({
     };
     mqReduced.addEventListener("change", onReducedChange);
 
-    const petals: DriftingPetal[] = Array.from({ length: 28 }, (_, i) => ({
-      x: (i * 0.037 + 0.05) % 1,
-      y: (i * 0.071) % 1,
-      vx: 0.012 + (i % 5) * 0.004,
-      vy: 0.018 + (i % 4) * 0.006,
+    // Subtle drifting blossom petals (restrained count & muted crimson-blossom ink)
+    const petals: DriftingPetal[] = Array.from({ length: 16 }, (_, i) => ({
+      x: (i * 0.063 + 0.04) % 1,
+      y: (i * 0.091) % 1,
+      vx: 0.01 + (i % 5) * 0.0035,
+      vy: 0.015 + (i % 4) * 0.005,
       glyph: i % 3 === 0 ? "*" : i % 3 === 1 ? "~" : ".",
-      size: 11 + (i % 4) * 2,
-      alpha: 0.45 + (i % 4) * 0.12,
-      phase: i * 1.13,
+      size: 10 + (i % 3) * 2,
+      alpha: 0.34 + (i % 3) * 0.1,
+      phase: i * 1.17,
     }));
 
     const buildCellsFromImage = (img: HTMLImageElement) => {
       const mobile = window.innerWidth < 768;
-      gridCols = mobile ? 62 : 112;
+      gridCols = mobile ? 62 : 114;
       gridRows = mobile ? 36 : 56;
 
       const off = document.createElement("canvas");
@@ -119,31 +120,37 @@ export function SakuraAsciiBackdrop({
           const B = data[offIdx + 2];
           const lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
 
-          // Keep sunlit central sky airy so display typography & 3D ASCII portrait stay crystal clear
-          const centerClear = nx > 0.25 && nx < 0.72 && ny < 0.54;
-          if (lum > 0.89 && centerClear) continue;
+          const centerClear = nx > 0.22 && nx < 0.78 && ny < 0.52;
+          if (lum > 0.88 && centerClear) continue;
           if (lum > 0.94) continue;
 
-          // Classify pixel into Ref 1 Botanical Triad: Bougainvillea Pink / Olive Green / River Ripple
-          const pinkness = R - G * 0.86 - (255 - B) * 0.08;
-          const isPink = pinkness > 18 && R > 155;
-          const isWater = ny > 0.62 && nx > 0.26 && nx < 0.78;
+          // Only pick strongest natural sakura canopy clusters for muted blossom ink;
+          // let architecture, river, railing, and trunks stay crisp Deep Moss Olive.
+          const pinkness = R - G * 0.9 - (255 - B) * 0.08;
+          const isBlossom = pinkness > 26 && R > 165 && ny < 0.62;
+          const isWater = ny > 0.62 && nx > 0.24 && nx < 0.8;
 
           let glyph: string;
           let color: string;
-          if (isPink) {
-            const pIdx = Math.min(SAKURA_GLYPHS.length - 1, Math.floor((1 - lum) * SAKURA_GLYPHS.length));
+          if (isBlossom) {
+            const pIdx = Math.min(
+              SAKURA_GLYPHS.length - 1,
+              Math.floor((1 - lum) * SAKURA_GLYPHS.length)
+            );
             glyph = SAKURA_GLYPHS[pIdx];
-            color = lum < 0.58 ? "#D9369C" : lum < 0.76 ? "#DF5CAD" : "#E58BC2";
+            color = lum < 0.6 ? "rgba(179, 62, 100, 0.72)" : "rgba(198, 102, 134, 0.54)";
           } else if (isWater) {
             const wIdx = Math.min(WATER_GLYPHS.length - 1, Math.floor(lum * WATER_GLYPHS.length));
             glyph = WATER_GLYPHS[wIdx];
-            color = lum < 0.52 ? "rgba(49, 54, 7, 0.55)" : "rgba(158, 29, 110, 0.44)";
+            color = lum < 0.55 ? "rgba(37, 42, 8, 0.52)" : "rgba(76, 87, 32, 0.36)";
           } else {
-            const fIdx = Math.min(FOLIAGE_RAMP.length - 1, Math.floor(lum * FOLIAGE_RAMP.length));
+            const fIdx = Math.min(
+              FOLIAGE_RAMP.length - 1,
+              Math.floor(lum * FOLIAGE_RAMP.length)
+            );
             glyph = FOLIAGE_RAMP[fIdx];
-            const alpha = lum < 0.42 ? 0.64 : lum < 0.72 ? 0.44 : 0.26;
-            color = `rgba(49, 54, 7, ${alpha})`;
+            const alpha = lum < 0.42 ? 0.62 : lum < 0.72 ? 0.4 : 0.24;
+            color = `rgba(37, 42, 8, ${alpha})`;
           }
 
           built.push({
@@ -152,7 +159,7 @@ export function SakuraAsciiBackdrop({
             glyph,
             color,
             isWater,
-            isPink,
+            isBlossom,
             phase: (c * 0.31 + r * 0.47) % (Math.PI * 2),
           });
         }
@@ -241,10 +248,10 @@ export function SakuraAsciiBackdrop({
 
         if (!isStatic) {
           if (cell.isWater) {
-            x += Math.sin(elapsed * 2.1 + cell.phase) * 3.4 + smoothPtrX * 5;
-          } else if (cell.isPink) {
-            x += Math.sin(elapsed * 1.35 + cell.phase) * 1.8 - smoothPtrX * 4;
-            y += Math.cos(elapsed * 1.1 + cell.phase) * 1.4 - smoothPtrY * 3;
+            x += Math.sin(elapsed * 2.0 + cell.phase) * 3.2 + smoothPtrX * 4.5;
+          } else if (cell.isBlossom) {
+            x += Math.sin(elapsed * 1.25 + cell.phase) * 1.5 - smoothPtrX * 3.2;
+            y += Math.cos(elapsed * 1.05 + cell.phase) * 1.2 - smoothPtrY * 2.4;
           }
         }
 
@@ -252,11 +259,10 @@ export function SakuraAsciiBackdrop({
         ctx.fillText(cell.glyph, x, y);
       }
 
-      // Drifting Bougainvillea Sakura ASCII petals
       if (!reducedMotion) {
         for (const petal of petals) {
           if (!isStatic) {
-            petal.x += (petal.vx + smoothPtrX * 0.008) * dt;
+            petal.x += (petal.vx + smoothPtrX * 0.007) * dt;
             petal.y += petal.vy * dt;
             if (petal.x > 1.05) petal.x = -0.05;
             if (petal.x < -0.05) petal.x = 1.05;
@@ -265,10 +271,10 @@ export function SakuraAsciiBackdrop({
               petal.x = (petal.x + 0.31) % 1;
             }
           }
-          const px = petal.x * w + Math.sin(elapsed * 1.9 + petal.phase) * 8;
+          const px = petal.x * w + Math.sin(elapsed * 1.8 + petal.phase) * 7;
           const py = petal.y * h;
           ctx.globalAlpha = petal.alpha;
-          ctx.fillStyle = "#D9369C";
+          ctx.fillStyle = "#B33E64";
           ctx.font = `700 ${petal.size}px ${computedMono || "JetBrains Mono"}, monospace`;
           ctx.fillText(petal.glyph, px, py);
         }
@@ -304,7 +310,7 @@ export function SakuraAsciiBackdrop({
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >
-      {/* Nano Banana FHD Tokyo Sakura Riverside layer softly harmonized into Whitewash */}
+      {/* Nano Banana FHD Tokyo Sakura Riverside softly harmonized with architectural desaturation */}
       <Image
         alt=""
         className="object-cover object-center transition-opacity duration-500"
@@ -313,21 +319,21 @@ export function SakuraAsciiBackdrop({
         sizes="100vw"
         src="/scenery/tokyo-sakura-fhd.webp"
         style={{
-          opacity: mode === "pure-ascii" ? 0.08 : 0.34,
+          opacity: mode === "pure-ascii" ? 0.06 : 0.3,
+          filter: "saturate(0.72) contrast(1.04)",
         }}
       />
-      {/* Live Colored ASCII Tokyo Sakura & River Ripples Canvas */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 h-full w-full transition-opacity duration-300"
         style={{ opacity: ready ? 1 : 0 }}
       />
-      {/* Gentle Whitewash atmospheric veil in center so typography & 3D ASCII portrait always stay razor-legible */}
+      {/* Airy Whitewash center veil for crisp readability */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 64% at 48% 46%, rgba(235, 231, 226, 0.78) 0%, rgba(235, 231, 226, 0.28) 65%, rgba(235, 231, 226, 0.08) 100%)",
+            "radial-gradient(ellipse 74% 68% at 50% 48%, rgba(235, 231, 226, 0.82) 0%, rgba(235, 231, 226, 0.36) 66%, rgba(235, 231, 226, 0.08) 100%)",
         }}
       />
     </div>

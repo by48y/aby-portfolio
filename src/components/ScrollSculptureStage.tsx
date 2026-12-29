@@ -25,7 +25,7 @@ export interface ScrollSculptureStageProps {
 
 /**
  * Procedural Studio Environment Map baked once via PMREMGenerator (zero external HDR download).
- * Casts sunlit Whitewash ceiling bounce, Olive depth, and Bougainvillea Pink rim reflection.
+ * Casts sunlit Whitewash ceiling bounce, Deep Olive depth, and warm architectural rim light.
  */
 function createStudioEnvironment(renderer: THREE.WebGLRenderer): {
   envRT: THREE.WebGLRenderTarget;
@@ -43,17 +43,17 @@ function createStudioEnvironment(renderer: THREE.WebGLRenderer): {
   ceiling.rotation.x = Math.PI / 2;
   envScene.add(ceiling);
 
-  const pinkPanel = new THREE.Mesh(
+  const warmPanel = new THREE.Mesh(
     new THREE.PlaneGeometry(9, 7),
-    new THREE.MeshBasicMaterial({ color: 0xf05db8, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xe6dfd4, side: THREE.DoubleSide })
   );
-  pinkPanel.position.set(-6.5, 1.8, 3.2);
-  pinkPanel.lookAt(0, 0, 0);
-  envScene.add(pinkPanel);
+  warmPanel.position.set(-6.5, 1.8, 3.2);
+  warmPanel.lookAt(0, 0, 0);
+  envScene.add(warmPanel);
 
   const sagePanel = new THREE.Mesh(
     new THREE.PlaneGeometry(7, 6),
-    new THREE.MeshBasicMaterial({ color: 0x8ea236, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0x73842d, side: THREE.DoubleSide })
   );
   sagePanel.position.set(6.5, 1.2, -2.5);
   sagePanel.lookAt(0, 0, 0);
@@ -478,64 +478,64 @@ export function ScrollSculptureStage({
     camera.position.set(0, 0.45, 7.6);
     camera.lookAt(0, 0, 0);
 
-    const hemi = new THREE.HemisphereLight(PALETTE_HEX.paper, PALETTE_HEX.oliveDeep, 0.78);
-    const keyLight = new THREE.DirectionalLight(PALETTE_HEX.paper, 2.5);
+    const hemi = new THREE.HemisphereLight(PALETTE_HEX.paper, PALETTE_HEX.oliveDeep, 0.82);
+    const keyLight = new THREE.DirectionalLight(PALETTE_HEX.paper, 2.6);
     keyLight.position.set(4.5, 6.2, 5.5);
-    const pinkRim = new THREE.DirectionalLight(0xf36bc1, 2.1);
-    pinkRim.position.set(-5.5, 2.2, -3.5);
-    const oliveRim = new THREE.DirectionalLight(0x9bb340, 1.6);
+    const warmRim = new THREE.DirectionalLight(0xd9ceb8, 1.9);
+    warmRim.position.set(-5.5, 2.2, -3.5);
+    const oliveRim = new THREE.DirectionalLight(0x889c36, 1.7);
     oliveRim.position.set(4.2, -3.5, -4.0);
-    scene.add(hemi, keyLight, pinkRim, oliveRim);
+    scene.add(hemi, keyLight, warmRim, oliveRim);
 
     const mats: SculptureMaterials = {
       espresso: new THREE.MeshPhysicalMaterial({
-        color: 0x3b420b,
+        color: 0x2a300a,
         roughness: 0.28,
-        metalness: 0.34,
-        clearcoat: 0.78,
-        clearcoatRoughness: 0.16,
+        metalness: 0.42,
+        clearcoat: 0.72,
+        clearcoatRoughness: 0.18,
       }),
       sand: new THREE.MeshPhysicalMaterial({
         color: PALETTE_HEX.whitewash,
         roughness: 0.34,
-        metalness: 0.1,
-        clearcoat: 0.45,
+        metalness: 0.12,
+        clearcoat: 0.42,
         clearcoatRoughness: 0.24,
       }),
       linen: new THREE.MeshPhysicalMaterial({
-        color: PALETTE_HEX.blush,
-        roughness: 0.22,
-        metalness: 0.08,
-        clearcoat: 0.88,
-        clearcoatRoughness: 0.12,
+        color: PALETTE_HEX.stone,
+        roughness: 0.26,
+        metalness: 0.18,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.16,
       }),
       tealGlass: new THREE.MeshPhysicalMaterial({
-        color: 0x627319,
-        roughness: 0.16,
-        metalness: 0.18,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.08,
-        iridescence: 0.65,
-        iridescenceIOR: 1.35,
+        color: 0x4d5a1c,
+        roughness: 0.18,
+        metalness: 0.26,
+        clearcoat: 0.95,
+        clearcoatRoughness: 0.1,
+        iridescence: 0.4,
+        iridescenceIOR: 1.32,
         iridescenceThicknessMinimum: 120,
-        iridescenceThicknessMaximum: 420,
+        iridescenceThicknessMaximum: 340,
       }),
       coral: new THREE.MeshPhysicalMaterial({
-        color: PALETTE_HEX.pink,
-        roughness: 0.2,
-        metalness: 0.18,
-        clearcoat: 0.92,
-        clearcoatRoughness: 0.12,
+        color: PALETTE_HEX.sakura,
+        roughness: 0.24,
+        metalness: 0.28,
+        clearcoat: 0.84,
+        clearcoatRoughness: 0.14,
       }),
       lineTeal: new THREE.LineBasicMaterial({
-        color: PALETTE_HEX.blush,
+        color: PALETTE_HEX.stone,
         transparent: true,
-        opacity: 0.62,
+        opacity: 0.52,
       }),
       lineSand: new THREE.LineBasicMaterial({
         color: PALETTE_HEX.whitewash,
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.42,
       }),
     };
     const pbrMaterials = [mats.espresso, mats.sand, mats.linen, mats.tealGlass, mats.coral];
@@ -740,11 +740,11 @@ export function ScrollSculptureStage({
             role="img"
             viewBox="0 0 200 200"
           >
-            <rect height="34" rx="8" stroke={PALETTE.blush} strokeWidth="2.5" width="124" x="38" y="34" />
+            <rect height="34" rx="8" stroke={PALETTE.stone} strokeWidth="2.5" width="124" x="38" y="34" />
             <rect height="34" rx="8" stroke={PALETTE.whitewash} strokeWidth="2.5" width="124" x="38" y="83" />
-            <rect height="34" rx="8" stroke={PALETTE.pink} strokeWidth="2.5" width="124" x="38" y="132" />
+            <rect height="34" rx="8" stroke={PALETTE.sakura} strokeWidth="2.5" width="124" x="38" y="132" />
             <line
-              stroke={PALETTE.pink}
+              stroke={PALETTE.sakura}
               strokeDasharray="4 4"
               strokeWidth="2"
               x1="100"

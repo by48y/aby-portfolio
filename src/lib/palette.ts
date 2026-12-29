@@ -1,22 +1,25 @@
-// Single source of truth for v6 Botanical ASCII Studio palette
-// Rooted in Ref 1 (Whitewash #EBE7E2, Olive Green #313607, Bougainvillea Pink #D9369C)
-// extended with Alabaster Paper (#F7F4EF) and Deep Berry (#9E1D6E) for WCAG 2.1 AA compliance.
+// Single source of truth for v7 Tokyo Ink & Botanical Olive Studio palette
+// 92% Whitewash / Warm Stone / Deep Moss Olive / Charcoal + ~8% restrained Sakura Seal Crimson.
 export const PALETTE = {
   whitewash: "#EBE7E2",
   paper: "#F7F4EF",
-  olive: "#313607",
-  oliveDeep: "#1E2204",
-  pink: "#D9369C",
-  berry: "#9E1D6E",
-  blush: "#F5D9EA",
+  stone: "#DFD9CE",
+  olive: "#252A08",
+  oliveMid: "#4C5720",
+  oliveDeep: "#161905",
+  sakura: "#B33E64",
+  berry: "#8A2949",
+  blush: "#E6DCE0",
 } as const;
 
 export const PALETTE_HEX = {
   whitewash: 0xebe7e2,
   paper: 0xf7f4ef,
-  olive: 0x313607,
-  oliveDeep: 0x1e2204,
-  pink: 0xd9369c,
-  berry: 0x9e1d6e,
-  blush: 0xf5d9ea,
+  stone: 0xdfd9ce,
+  olive: 0x252a08,
+  oliveMid: 0x4c5720,
+  oliveDeep: 0x161905,
+  sakura: 0xb33e64,
+  berry: 0x8a2949,
+  blush: 0xe6dce0,
 } as const;

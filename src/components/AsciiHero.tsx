@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowDown, ArrowRight, Eye, Pause, Play, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Eye, Pause, Play, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { IDENTITY } from "@/data/profile";
+import { IDENTITY, PROJECTS } from "@/data/profile";
 import { SakuraAsciiBackdrop } from "./SakuraAsciiBackdrop";
 
 // Exact approved ASCII glyph ramp from Stage 1 (shape, silhouette, and mapping preserved verbatim):
@@ -159,36 +159,36 @@ void main() {
 
   float calmBreath = 0.98 + 0.02 * sin(uTime * 1.05 + aSeed.w * 6.2831);
 
-  // Ref 1 Botanical Ink Calibration on Whitewash (#EBE7E2):
-  // Dense hair/brows/pupils -> Deep Olive Green (#313607)
-  // Facial contours -> Deep Berry (#9E1D6E) / Olive Green edge definition
-  // Cursor dispersion spark -> Vivid Bougainvillea Pink (#D9369C)
+  // Tokyo Ink & Botanical Olive Calibration on Whitewash (#EBE7E2):
+  // Dense hair/brows/pupils -> Deep Moss Olive (#252A08)
+  // Facial contours -> Crisp Architectural Olive-Charcoal (#383F10)
+  // Cursor dispersion spark -> Restrained Sakura Seal Crimson (#B83D65)
   vec3 color;
   float inkStrength = 1.0;
 
   if (lum < 0.30) {
     float t = lum / 0.30;
-    color = mix(vec3(0.155, 0.175, 0.025), vec3(0.235, 0.260, 0.055), t);
-    color = mix(color, vec3(0.620, 0.114, 0.431), clamp(spec * 0.50 + rim * 0.24, 0.0, 0.44));
+    color = mix(vec3(0.115, 0.135, 0.022), vec3(0.205, 0.235, 0.055), t);
+    color = mix(color, vec3(0.32, 0.37, 0.13), clamp(spec * 0.42 + rim * 0.22, 0.0, 0.36));
     inkStrength = 0.97;
   } else if (edge > 0.45 && lum < 0.76) {
-    color = mix(vec3(0.22, 0.245, 0.045), vec3(0.62, 0.114, 0.431), clamp(ndotl * 0.65, 0.0, 0.65));
+    color = mix(vec3(0.175, 0.200, 0.038), vec3(0.32, 0.36, 0.12), clamp(ndotl * 0.55, 0.0, 0.55));
     inkStrength = 0.94;
   } else if (lum > 0.89) {
-    color = vec3(0.62, 0.60, 0.55);
+    color = vec3(0.58, 0.57, 0.52);
     inkStrength = 0.42;
   } else {
     float t = clamp((lum - 0.30) / 0.70, 0.0, 1.0);
     float lightLift = (0.14 * ndotl + 0.12 * spec + 0.06 * aCellPos.z);
     float shirtCalm = aCellPos.y < -0.46 ? 0.06 : 0.0;
-    color = mix(vec3(0.29, 0.31, 0.12), vec3(0.55, 0.54, 0.44), clamp(t + lightLift + shirtCalm, 0.0, 1.0)) * calmBreath;
+    color = mix(vec3(0.24, 0.27, 0.10), vec3(0.52, 0.52, 0.43), clamp(t + lightLift + shirtCalm, 0.0, 1.0)) * calmBreath;
     inkStrength = mix(0.90, 0.66, t);
   }
 
-  // Cursor dispersion spark: vivid Bougainvillea / Sakura Pink (#D9369C)
-  vec3 sparkCol = mix(vec3(0.620, 0.114, 0.431), vec3(0.851, 0.212, 0.612), clamp(energy * 1.15, 0.0, 1.0));
-  color = mix(color, sparkCol, clamp(energy * 0.96, 0.0, 0.96));
-  inkStrength = mix(inkStrength, 1.0, clamp(energy * 0.90, 0.0, 0.90));
+  // Cursor dispersion spark: restrained Sakura Crimson (#B33E64) only on active disturbance
+  vec3 sparkCol = mix(vec3(0.32, 0.38, 0.13), vec3(0.702, 0.243, 0.392), clamp(energy * 1.1, 0.0, 1.0));
+  color = mix(color, sparkCol, clamp(energy * 0.88, 0.0, 0.88));
+  inkStrength = mix(inkStrength, 1.0, clamp(energy * 0.85, 0.0, 0.85));
 
   float glyphOut = baseGlyph;
   if (energy > 0.22) {
@@ -328,6 +328,10 @@ export function AsciiHero() {
   const [userPaused, setUserPaused] = useState(false);
   const [viewMode, setViewMode] = useState<"ascii" | "clean">("ascii");
   const [sceneryMode, setSceneryMode] = useState<"hybrid" | "pure-ascii">("hybrid");
+  const [heroProjectIdx, setHeroProjectIdx] = useState(0);
+
+  const heroFeaturedProjects = PROJECTS.slice(0, 3);
+  const activePreview = heroFeaturedProjects[heroProjectIdx] ?? heroFeaturedProjects[0];
 
   const pausedRef = useRef(false);
   const reducedMotionRef = useRef(false);
@@ -940,149 +944,293 @@ export function AsciiHero() {
     <section
       ref={heroSectionRef}
       aria-labelledby="hero-name"
-      className="relative min-h-[min(100svh,940px)] overflow-x-clip bg-[var(--bg-canvas)] pb-14 pt-24 sm:pb-24 sm:pt-32"
+      className="relative overflow-x-clip bg-[var(--bg-canvas)] pb-14 pt-24 sm:pb-20 sm:pt-28"
       id="hero-stage"
     >
       {/* Live Tokyo Sakura Riverside ASCII + Nano Banana Scenic Backdrop */}
       <SakuraAsciiBackdrop mode={sceneryMode} paused={userPaused} />
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
-        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Left Sunlit Editorial Column (unslop-ui: zero eyebrows, zero redundant badges, 1 filled CTA) */}
-          <div className="relative order-2 min-w-0 lg:order-1 lg:col-span-6">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-6 -z-10 rounded-[40px]"
-              style={{
-                background:
-                  "radial-gradient(ellipse at 38% 50%, rgba(235, 231, 226, 0.9) 0%, rgba(235, 231, 226, 0.72) 55%, rgba(235, 231, 226, 0) 84%)",
-              }}
-            />
-            <p className="text-sm font-semibold text-[var(--accent-berry)]">
-              {IDENTITY.institution} · {IDENTITY.major} ({IDENTITY.studyPeriod})
-            </p>
-
-            <h1
-              className="font-display mt-2.5 text-[clamp(2.45rem,5.7vw,5.15rem)] font-bold leading-[0.94] tracking-[-0.04em] text-[var(--bg-olive)]"
-              id="hero-name"
-            >
-              ABY
-              <br />
-              AMANULLAH
-            </h1>
-
-            <p className="mt-4 text-lg font-semibold text-[var(--ink-primary)] sm:mt-5 sm:text-xl">
-              {IDENTITY.role}
-            </p>
-
-            <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-[var(--ink-primary)]">
-              {IDENTITY.tagline}
-            </p>
-
-            {/* Ref 1 clean action rhythm: 1 filled Olive button + 1 understated underlined editorial link */}
-            <div className="mt-7 flex flex-wrap items-center gap-6 sm:mt-8">
-              <a className="btn-primary" href="#monolit-3d">
-                <span>Lihat Monolit 3D</span>
-                <ArrowDown aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-              </a>
-              <Link className="link-editorial" href="/karya">
-                <span>Jelajahi 5 karya pilihan</span>
-                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-              </Link>
-            </div>
-
-            <p className="mt-6 text-xs font-medium text-[var(--ink-secondary)]">
-              Tekan tombol{" "}
-              <kbd className="font-code rounded border border-[var(--border-strong)] bg-[var(--bg-paper)] px-1.5 py-0.5 font-semibold text-[var(--ink-primary)]">
-                K
-              </kbd>{" "}
-              untuk langsung ke halaman Karya.
-            </p>
+      <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8">
+        {/* Top Architectural Poster Datum Bar + Monumental Full-Width Display Headline */}
+        <div className="relative border-b border-[var(--border-strong)] pb-6 sm:pb-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-6 -top-4 bottom-0 -z-10"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(235, 231, 226, 0.72) 0%, rgba(235, 231, 226, 0.86) 65%, rgba(235, 231, 226, 0.45) 100%)",
+            }}
+          />
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[var(--ink-secondary)]">
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-[var(--accent-pink)]"
+              />
+              <span>
+                {IDENTITY.institution} · {IDENTITY.major} ({IDENTITY.studyPeriod})
+              </span>
+            </span>
+            <span className="font-code text-[11px] tracking-wider text-[var(--ink-muted)]">
+              PEKANBARU, RIAU · 0°30&apos;N 101°26&apos;E
+            </span>
           </div>
 
-          {/* Right Exact Approved 3D ASCII Cartoon Portrait floating directly over Tokyo Sakura ASCII */}
-          <div className="order-1 min-w-0 lg:order-2 lg:col-span-6">
-            <div className="relative mx-auto flex flex-col items-center">
-              <div
-                ref={stageContainerRef}
-                className="relative mx-auto aspect-[4/5] w-full max-w-[290px] overflow-hidden sm:max-w-[430px] lg:max-w-[540px]"
-              >
-                {showWebgl && (
-                  <canvas
-                    ref={canvasRef}
-                    aria-label="Potret 3D ASCII wajah kartun Aby Amanullah yang bereaksi terhadap gerak kursor"
-                    className="absolute inset-0 h-full w-full"
-                    role="img"
-                    style={{
-                      opacity: webglReady ? 1 : 0,
-                      transition: "opacity 240ms ease-out",
-                    }}
-                  />
-                )}
+          <h1
+            className="font-display mt-3 text-[clamp(2.55rem,8.4vw,7.4rem)] font-bold leading-[0.89] tracking-[-0.045em] text-[var(--bg-olive)]"
+            id="hero-name"
+          >
+            ABY AMANULLAH
+          </h1>
+        </div>
 
-                {(!showWebgl || !webglReady) && (
-                  <Image
-                    alt={
-                      viewMode === "clean"
-                        ? "Ilustrasi potret kartun asli Aby Amanullah"
-                        : "Potret 3D ASCII statis wajah kartun Aby Amanullah"
-                    }
-                    className="object-contain"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 90vw, 540px"
-                    src={
-                      viewMode === "clean"
-                        ? "/hero/aby-portrait-clean.png"
-                        : "/hero/aby-ascii-static.png"
-                    }
-                  />
+        {/* 3-Column Studio Command Deck: Manifesto | Approved 3D ASCII Portrait | Live Interactive Work Deck */}
+        <div className="mt-7 grid items-stretch gap-6 lg:grid-cols-12">
+          {/* Column 1: Engineering Positioning, Capabilities & Primary Actions */}
+          <div className="order-2 flex min-w-0 flex-col justify-between rounded-[24px] border border-[var(--border-strong)] bg-[rgba(247,244,239,0.88)] p-6 backdrop-blur-md lg:order-1 lg:col-span-4">
+            <div>
+              <p className="font-display text-xl font-bold leading-snug text-[var(--bg-olive)] sm:text-2xl">
+                {IDENTITY.role}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+                {IDENTITY.tagline}
+              </p>
+
+              {/* Compact 4-Discipline Studio Spec Matrix */}
+              <div className="mt-5 grid grid-cols-2 gap-2 border-t border-[var(--border-subtle)] pt-4">
+                {[
+                  { label: "Web Systems", sub: "Next.js · Laravel" },
+                  { label: "Data & Matriks", sub: "SQL · Star Schema" },
+                  { label: "UI Architecture", sub: "Sistem & Akses" },
+                  { label: "3D & Motion", sub: "WebGL2 · Three.js" },
+                ].map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5"
+                  >
+                    <p className="text-xs font-bold text-[var(--bg-olive)]">{spec.label}</p>
+                    <p className="font-code mt-0.5 text-[11px] text-[var(--ink-muted)]">
+                      {spec.sub}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6 space-y-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <a className="btn-primary" href="#karya-utama">
+                  <span>Lihat Karya Nyata</span>
+                  <ArrowDown aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                </a>
+                <Link className="link-editorial text-sm" href="/kontak">
+                  <span>Diskusi &amp; Magang</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                </Link>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--ink-muted)]">
+                <span>Aktif · UKM CTS, CSIRT, ISO &amp; PKM</span>
+                <span className="hidden sm:inline">
+                  Tekan{" "}
+                  <kbd className="font-code rounded border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-1.5 py-0.5 font-semibold text-[var(--ink-primary)]">
+                    K
+                  </kbd>{" "}
+                  → Karya
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 2: Exact Approved 3D ASCII Cartoon Portrait inside Architectural Specimen Viewport */}
+          <div className="order-1 flex min-w-0 flex-col justify-between rounded-[24px] border border-[var(--border-strong)] bg-[rgba(247,244,239,0.64)] p-4 backdrop-blur-[3px] lg:order-2 lg:col-span-4">
+            <div className="flex items-center justify-between px-1 text-[11px] font-semibold text-[var(--ink-secondary)]">
+              <span className="font-code tracking-wide">3D ASCII PORTRAIT · WEBGL2</span>
+              <span className="inline-flex items-center gap-1.5 text-[var(--ink-muted)]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[var(--bg-olive-mid)]"
+                />
+                {reducedMotion ? "Statis" : "Parallax Aktif"}
+              </span>
+            </div>
+
+            <div
+              ref={stageContainerRef}
+              className="relative mx-auto my-2 aspect-[4/5] w-full max-w-[285px] overflow-hidden sm:max-w-[360px] lg:max-w-[380px]"
+            >
+              {showWebgl && (
+                <canvas
+                  ref={canvasRef}
+                  aria-label="Potret 3D ASCII wajah kartun Aby Amanullah yang bereaksi terhadap gerak kursor"
+                  className="absolute inset-0 h-full w-full"
+                  role="img"
+                  style={{
+                    opacity: webglReady ? 1 : 0,
+                    transition: "opacity 240ms ease-out",
+                  }}
+                />
+              )}
+
+              {(!showWebgl || !webglReady) && (
+                <Image
+                  alt={
+                    viewMode === "clean"
+                      ? "Ilustrasi potret kartun asli Aby Amanullah"
+                      : "Potret 3D ASCII statis wajah kartun Aby Amanullah"
+                  }
+                  className="object-contain"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 84vw, 380px"
+                  src={
+                    viewMode === "clean"
+                      ? "/hero/aby-portrait-clean.png"
+                      : "/hero/aby-ascii-static.png"
+                  }
+                />
+              )}
+            </div>
+
+            {/* Compact 1-row specimen control rail */}
+            <div className="flex flex-wrap items-center justify-center gap-1.5 border-t border-[var(--border-subtle)] pt-3">
+              <button
+                className="btn-ghost !px-3 !text-xs"
+                disabled={reducedMotion && viewMode === "clean"}
+                type="button"
+                onClick={() => setUserPaused((p) => !p)}
+              >
+                {userPaused ? (
+                  <Play aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+                ) : (
+                  <Pause aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+                )}
+                <span>{userPaused ? "Lanjut" : "Jeda"}</span>
+              </button>
+              <button
+                className="btn-ghost !px-3 !text-xs"
+                data-active={sceneryMode === "pure-ascii"}
+                type="button"
+                onClick={() =>
+                  setSceneryMode((s) => (s === "hybrid" ? "pure-ascii" : "hybrid"))
+                }
+              >
+                <Sparkles aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <span>{sceneryMode === "pure-ascii" ? "Latar Sakura" : "ASCII Murni"}</span>
+              </button>
+              <button
+                className="btn-ghost !px-3 !text-xs"
+                data-active={viewMode === "clean"}
+                type="button"
+                onClick={() => setViewMode((m) => (m === "ascii" ? "clean" : "ascii"))}
+              >
+                <Eye aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <span>{viewMode === "clean" ? "ASCII" : "Potret"}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Column 3: Live Interactive Featured Work Monitor directly inside the Hero */}
+          <div className="surface-olive order-3 flex min-w-0 flex-col justify-between p-5 lg:col-span-4">
+            <div>
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--border-on-dark)] pb-3">
+                <span className="font-code text-[11px] font-semibold tracking-wide text-[var(--ink-on-dark-muted)]">
+                  PRATINJAU KARYA LANGSUNG
+                </span>
+                <span className="font-code text-[11px] text-[var(--bg-paper)]">
+                  {heroProjectIdx + 1} / {heroFeaturedProjects.length}
+                </span>
+              </div>
+
+              {/* Project Switcher Tabs */}
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {heroFeaturedProjects.map((proj, idx) => (
+                  <button
+                    key={proj.id}
+                    aria-pressed={heroProjectIdx === idx}
+                    className="btn-dark-ghost !min-h-[34px] !px-3 !text-xs"
+                    data-active={heroProjectIdx === idx}
+                    type="button"
+                    onClick={() => setHeroProjectIdx(idx)}
+                  >
+                    {proj.shortTitle}
+                  </button>
+                ))}
+              </div>
+
+              {/* Crisp 16:9 Live Preview Window */}
+              <div className="mt-4 overflow-hidden rounded-xl border border-[var(--border-on-dark)] bg-[#101304]">
+                {activePreview.visualType === "image" && activePreview.imageSrc ? (
+                  <div className="relative aspect-[16/9] w-full">
+                    <Image
+                      alt={activePreview.imageAlt ?? activePreview.title}
+                      className="object-cover"
+                      fill
+                      priority
+                      quality={95}
+                      sizes="(max-width: 1024px) 90vw, 420px"
+                      src={activePreview.imageSrc}
+                    />
+                  </div>
+                ) : (
+                  <div className="flex aspect-[16/9] w-full flex-col justify-center gap-2.5 bg-[rgba(247,244,239,0.04)] p-4">
+                    <p className="font-code text-[10px] tracking-wider text-[var(--ink-on-dark-muted)]">
+                      STAR SCHEMA · 4-LAYER ETL PIPELINE
+                    </p>
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {["Sumber", "Staging", "Star Schema", "Dashboard"].map((node, i) => (
+                        <div
+                          key={node}
+                          className="rounded-lg border border-[var(--border-on-dark)] px-2 py-2.5 text-center"
+                          style={{
+                            backgroundColor:
+                              i === 2 ? "rgba(76, 87, 32, 0.55)" : "rgba(247, 244, 239, 0.06)",
+                          }}
+                        >
+                          <p className="font-code text-[10px] font-semibold text-[var(--bg-paper)]">
+                            {node}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-[11px] leading-snug text-[var(--ink-on-dark-muted)]">
+                      Pemodelan fakta &amp; dimensi transparan tanpa angka KPI fiktif.
+                    </p>
+                  </div>
                 )}
               </div>
 
-              {/* Clean floating pill controls directly under the bust */}
-              <div className="mt-2 flex w-full max-w-[540px] flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[rgba(247,244,239,0.88)] px-3.5 py-2.5 backdrop-blur-md">
-                <p className="hidden text-xs text-[var(--ink-secondary)] sm:block">
-                  {reducedMotion
-                    ? "Mode gerak minimal aktif"
-                    : "Arahkan kursor ke wajah untuk parallax 3D & kilau sakura"}
+              <div className="mt-4">
+                <h2 className="font-display text-xl font-bold text-[var(--bg-paper)]">
+                  {activePreview.title}
+                </h2>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--ink-on-dark-muted)]">
+                  {activePreview.summary}
                 </p>
-                <div className="flex w-full flex-wrap items-center justify-center gap-1.5 sm:w-auto sm:justify-end sm:gap-2">
-                  <button
-                    className="btn-ghost"
-                    disabled={reducedMotion && viewMode === "clean"}
-                    type="button"
-                    onClick={() => setUserPaused((p) => !p)}
-                  >
-                    {userPaused ? (
-                      <Play aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                    ) : (
-                      <Pause aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                    )}
-                    <span>{userPaused ? "Lanjutkan" : "Jeda"}</span>
-                  </button>
-                  <button
-                    className="btn-ghost"
-                    data-active={sceneryMode === "pure-ascii"}
-                    type="button"
-                    onClick={() =>
-                      setSceneryMode((s) => (s === "hybrid" ? "pure-ascii" : "hybrid"))
-                    }
-                  >
-                    <Sparkles aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                    <span>{sceneryMode === "pure-ascii" ? "Latar Sakura" : "ASCII Murni"}</span>
-                  </button>
-                  <button
-                    className="btn-ghost"
-                    data-active={viewMode === "clean"}
-                    type="button"
-                    onClick={() => setViewMode((m) => (m === "ascii" ? "clean" : "ascii"))}
-                  >
-                    <Eye aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-                    <span>{viewMode === "clean" ? "Mode ASCII" : "Potret Asli"}</span>
-                  </button>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {activePreview.stack.slice(0, 4).map((tech) => (
+                    <span key={tech} className="tag-chip-dark font-code !text-[11px]">
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
+            </div>
+
+            <div className="mt-5 flex items-center justify-between border-t border-[var(--border-on-dark)] pt-3.5">
+              <Link
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--bg-paper)] transition-colors hover:text-[var(--bg-stone)]"
+                href={`/karya#${activePreview.id}`}
+              >
+                <span>Buka studi kasus lengkap</span>
+                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+              </Link>
+              <Link
+                className="font-code text-[11px] text-[var(--ink-on-dark-muted)] hover:text-[var(--bg-paper)]"
+                href="/karya"
+              >
+                Semua 5 karya →
+              </Link>
             </div>
           </div>
         </div>

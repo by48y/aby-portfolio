@@ -1,11 +1,11 @@
 import { AsciiHero } from "@/components/AsciiHero";
-import { HomeMonolithExperience } from "@/components/HomeMonolithExperience";
+import { HomeShowcaseExperience } from "@/components/HomeShowcaseExperience";
 
 export default function HomePage() {
   return (
     <>
       <AsciiHero />
-      <HomeMonolithExperience />
+      <HomeShowcaseExperience />
     </>
   );
 }

@@ -35,9 +35,9 @@ export function VerticalChapterRail({ chapters }: { chapters: readonly ChapterIt
   return (
     <aside
       aria-label="Navigasi bab halaman"
-      className="fixed right-5 top-1/2 z-50 hidden -translate-y-1/2 xl:block"
+      className="fixed right-3 top-1/2 z-50 hidden -translate-y-1/2 2xl:block"
     >
-      <div className="flex w-9 flex-col items-center gap-3 rounded-full border border-[var(--border-subtle)] bg-[rgba(247,244,239,0.88)] py-3.5 shadow-[0_8px_24px_rgba(49,54,7,0.12)] backdrop-blur-md">
+      <div className="flex w-8 flex-col items-center gap-3 rounded-full border border-[var(--border-subtle)] bg-[rgba(247,244,239,0.9)] py-3 shadow-[0_8px_24px_rgba(37,42,8,0.12)] backdrop-blur-md">
         {chapters.map((chapter) => {
           const active = activeId === chapter.id;
           return (
@@ -50,11 +50,7 @@ export function VerticalChapterRail({ chapters }: { chapters: readonly ChapterIt
               title={chapter.label}
             >
               <span
-                className={`pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold shadow-sm transition-opacity duration-200 ${
-                  active
-                    ? "bg-[var(--bg-olive)] text-[var(--bg-paper)] opacity-100"
-                    : "border border-[var(--border-subtle)] bg-[var(--bg-paper)] text-[var(--ink-primary)] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
-                }`}
+                className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full border border-[var(--border-subtle)] bg-[var(--bg-olive)] px-2.5 py-1 text-[11px] font-semibold text-[var(--bg-paper)] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
               >
                 {chapter.label}
               </span>

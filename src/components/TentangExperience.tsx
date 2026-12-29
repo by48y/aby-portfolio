@@ -73,7 +73,7 @@ export function TentangExperience() {
                 <span className="font-display text-sm font-semibold text-[var(--bg-paper)]">
                   Studio Gyroscope 3D
                 </span>
-                <span className="text-xs text-[var(--accent-blush)]">Scroll-reaktif</span>
+                <span className="text-xs text-[var(--ink-on-dark-muted)]">Scroll-reaktif</span>
               </div>
               <div className="h-[300px] w-full sm:h-[340px]">
                 <ScrollSculptureStage
@@ -102,7 +102,7 @@ export function TentangExperience() {
           </h2>
           <div className="mt-5 grid gap-6 md:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold text-[var(--accent-berry)]">Bahasa Pemrograman</p>
+              <p className="text-xs font-semibold text-[var(--bg-olive-mid)]">Bahasa Pemrograman</p>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {TECH_STACK_LANGUAGES.map((lang) => (
                   <span key={lang} className="tag-chip font-code !text-xs">
@@ -135,7 +135,7 @@ export function TentangExperience() {
           <div className="surface-olive min-w-0 p-6 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-on-dark)] pb-4">
               <div>
-                <p className="text-xs font-semibold text-[var(--accent-blush)]">Aktif Sekarang</p>
+                <p className="text-xs font-semibold text-[var(--ink-on-dark-muted)]">Aktif Sekarang</p>
                 <h3 className="font-display mt-1 text-2xl font-bold text-[var(--bg-paper)]">
                   Kampus, UKM &amp; Kepanitiaan
                 </h3>
@@ -152,7 +152,7 @@ export function TentangExperience() {
                     </h4>
                     <span className="tag-chip-dark">{item.period}</span>
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-[var(--accent-blush)]">
+                  <p className="mt-1 text-sm font-semibold text-[var(--bg-stone)]">
                     {item.role}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
@@ -165,7 +165,7 @@ export function TentangExperience() {
 
           <div className="surface-paper min-w-0 p-6 sm:p-8 lg:col-span-5">
             <div className="border-b border-[var(--border-subtle)] pb-4">
-              <p className="text-xs font-semibold text-[var(--accent-berry)]">
+              <p className="text-xs font-semibold text-[var(--bg-olive-mid)]">
                 Riwayat (Bukan Afiliasi Aktif)
               </p>
               <h3 className="font-display mt-1 text-2xl font-bold text-[var(--bg-olive)]">
@@ -180,7 +180,7 @@ export function TentangExperience() {
                     <h4 className="font-display text-lg font-bold text-[var(--bg-olive)]">
                       {item.entity}
                     </h4>
-                    <span className="font-code text-xs font-semibold text-[var(--accent-berry)]">
+                    <span className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
                       {item.period}
                     </span>
                   </div>
@@ -210,13 +210,13 @@ export function TentangExperience() {
               <article key={cert.title} className="surface-paper flex items-start gap-4 p-6">
                 <span
                   aria-hidden="true"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-blush)] text-[var(--bg-olive)]"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-stone)] text-[var(--bg-olive)]"
                 >
                   <Award className="h-5 w-5" strokeWidth={1.75} />
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-code text-xs font-semibold text-[var(--accent-berry)]">
+                    <span className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
                       {cert.year}
                     </span>
                     <span className="text-xs text-[var(--ink-muted)]">· {cert.organizer}</span>

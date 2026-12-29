@@ -42,7 +42,7 @@ function ArchiveBlueprintCard({ kind }: { kind: "minecraft" | "roblox" }) {
               className="rounded-2xl border border-[var(--border-on-dark)] p-4"
               style={{
                 backgroundColor:
-                  i === 1 ? "rgba(217, 54, 156, 0.16)" : "rgba(247, 244, 239, 0.05)",
+                  i === 1 ? "rgba(76, 87, 32, 0.34)" : "rgba(247, 244, 239, 0.05)",
               }}
             >
               <p className="font-display text-sm font-bold text-[var(--bg-paper)]">{node.title}</p>
@@ -75,7 +75,7 @@ function ArchiveBlueprintCard({ kind }: { kind: "minecraft" | "roblox" }) {
             className="rounded-2xl border border-[var(--border-on-dark)] p-4"
             style={{
               backgroundColor:
-                i === 2 ? "rgba(217, 54, 156, 0.16)" : "rgba(247, 244, 239, 0.05)",
+                i === 2 ? "rgba(76, 87, 32, 0.34)" : "rgba(247, 244, 239, 0.05)",
             }}
           >
             <p className="font-display text-sm font-bold text-[var(--bg-paper)]">{step.title}</p>
@@ -199,7 +199,7 @@ export function KaryaExperience() {
                 <span className="font-display text-sm font-semibold text-[var(--bg-paper)]">
                   {currentProject.artifactLabel}
                 </span>
-                <span className="font-code text-xs text-[var(--accent-blush)]">
+                <span className="font-code text-xs text-[var(--ink-on-dark-muted)]">
                   {safeActiveIdx + 1} / {filteredProjects.length}
                 </span>
               </div>
@@ -253,7 +253,7 @@ export function KaryaExperience() {
                 id={project.id}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-code text-xs font-semibold text-[var(--accent-berry)]">
+                  <span className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
                     {project.year}
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -263,7 +263,7 @@ export function KaryaExperience() {
                       </span>
                     ))}
                     {project.highlightBadge && (
-                      <span className="tag-chip !bg-[var(--accent-blush)]">
+                      <span className="tag-chip !border-[var(--border-strong)] !bg-[var(--bg-stone)]">
                         {project.highlightBadge}
                       </span>
                     )}
@@ -273,15 +273,15 @@ export function KaryaExperience() {
                 <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-[var(--bg-olive)] sm:text-4xl">
                   {project.title}
                 </h2>
-                <p className="mt-1.5 text-sm font-medium text-[var(--accent-berry)]">
+                <p className="mt-1.5 text-sm font-medium text-[var(--bg-olive-mid)]">
                   {project.subtitle}
                 </p>
 
                 <div className="mt-6">
                   {project.visualType === "image" && project.imageSrc ? (
                     <figure>
-                      {/* Crisp 16:9 Full HD frame without excessive cropping or blur */}
-                      <div className="rounded-2xl bg-[var(--accent-blush)] p-2.5 sm:p-3.5">
+                      {/* Grounded matte stone frame (zero pink border) */}
+                      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-stone)] p-2 sm:p-2.5">
                         <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-olive-deep)]">
                           <Image
                             alt={project.imageAlt ?? project.title}
@@ -320,7 +320,7 @@ export function KaryaExperience() {
 
                 <div className="mt-6 grid gap-5 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-2">
                   <div>
-                    <h3 className="text-xs font-bold text-[var(--accent-berry)]">Masalah Utama</h3>
+                    <h3 className="text-xs font-bold text-[var(--bg-olive-mid)]">Masalah Utama</h3>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {project.problem}
                     </p>

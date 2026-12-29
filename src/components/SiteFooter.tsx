@@ -39,12 +39,12 @@ export function SiteFooter() {
           {/* Ref 3 Bottom Dark Translucent Pill Bar holding Email + Copy + Socials */}
           <div className="flex flex-wrap items-center gap-2 rounded-3xl border border-[rgba(247,244,239,0.2)] bg-[rgba(30,34,4,0.9)] p-2.5 text-[var(--bg-paper)] shadow-lg backdrop-blur-md">
             <button
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[rgba(247,244,239,0.12)] px-4 text-xs font-semibold text-[var(--bg-paper)] transition-colors hover:bg-[var(--accent-berry)]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[rgba(247,244,239,0.12)] px-4 text-xs font-semibold text-[var(--bg-paper)] transition-colors hover:bg-[var(--bg-olive-mid)]"
               type="button"
               onClick={copyEmail}
             >
               {copied ? (
-                <Check aria-hidden="true" className="h-4 w-4 text-[var(--accent-blush)]" strokeWidth={1.75} />
+                <Check aria-hidden="true" className="h-4 w-4 text-[var(--bg-paper)]" strokeWidth={1.75} />
               ) : (
                 <Copy aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
               )}

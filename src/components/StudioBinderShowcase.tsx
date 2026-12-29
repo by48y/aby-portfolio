@@ -9,15 +9,16 @@ import {
   CERTIFICATES,
   EDUCATION_AND_EXPERIENCE,
   IDENTITY,
-  PROJECTS,
+  TECH_STACK_LANGUAGES,
+  TECH_STACK_TOOLS,
 } from "@/data/profile";
 import { handleRovingTabKeyDown } from "@/lib/useRovingTabs";
 
 const BINDER_TABS = [
-  { id: "profil", label: "Profil", bg: "#F5D9EA", ink: "#313607" },
-  { id: "aktif", label: "Aktif PCR", bg: "#DCE6B8", ink: "#313607" },
-  { id: "riwayat", label: "Riwayat", bg: "#E7DFD3", ink: "#313607" },
-  { id: "sertifikat", label: "Sertifikat", bg: "#313607", ink: "#F7F4EF" },
+  { id: "profil", label: "Profil", bg: "#ECE7DE", ink: "#252A08" },
+  { id: "aktif", label: "Aktif PCR", bg: "#D8DEC3", ink: "#252A08" },
+  { id: "riwayat", label: "Riwayat", bg: "#DFD9CE", ink: "#252A08" },
+  { id: "sertifikat", label: "Sertifikat", bg: "#252A08", ink: "#F7F4EF" },
 ] as const;
 
 export function StudioBinderShowcase() {
@@ -25,8 +26,6 @@ export function StudioBinderShowcase() {
   const [badgeFlipped, setBadgeFlipped] = useState(false);
   const [copied, setCopied] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-
-  const polaroidProjects = PROJECTS.filter((p) => p.visualType === "image");
 
   const copyEmail = async () => {
     try {
@@ -44,24 +43,23 @@ export function StudioBinderShowcase() {
       className="bg-[var(--bg-canvas)] py-20 sm:py-28"
       id="studio-binder"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
         <div className="max-w-2xl">
           <h2
             className="font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[var(--bg-olive)]"
             id="binder-heading"
           >
-            Folder Studio &amp; Kartu Identitas Aby.
+            Folder Studio &amp; Identitas Kerja.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
             Ringkasan profil, afiliasi aktif di Politeknik Caltex Riau, riwayat SMKN 2 &amp; PKL
-            PTPN IV, serta arsip sertifikat dalam folder ber-tab yang bisa langsung kamu buka.
+            PTPN IV, serta perangkat kerja dalam satu meja studio arsitektural.
           </p>
         </div>
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
-          {/* LEFT: Ref 3 Tactile 4-Tab Folder Binder with Paperclip */}
-          <div className="min-w-0 lg:col-span-6 lg:-rotate-[0.8deg]">
-            {/* Folder Tabs */}
+          {/* LEFT: Tactile 4-Tab Architectural Folder Binder with Paperclip */}
+          <div className="min-w-0 lg:col-span-6">
             <div
               aria-label="Tab folder profil Aby Amanullah"
               className="flex flex-wrap gap-1.5 pl-3"
@@ -77,7 +75,7 @@ export function StudioBinderShowcase() {
                     }}
                     aria-controls={`binder-panel-${tab.id}`}
                     aria-selected={selected}
-                    className={`min-h-[44px] rounded-t-2xl border border-b-0 border-[var(--border-subtle)] px-4 text-sm font-semibold transition-transform ${
+                    className={`min-h-[44px] rounded-t-2xl border border-b-0 border-[var(--border-strong)] px-4 text-sm font-semibold transition-transform ${
                       selected ? "translate-y-[1px] shadow-sm" : "opacity-80 hover:opacity-100"
                     }`}
                     id={`binder-tab-${tab.id}`}
@@ -96,14 +94,13 @@ export function StudioBinderShowcase() {
               })}
             </div>
 
-            {/* Folder Sheet with Metallic Paperclip */}
             <div
               aria-labelledby={`binder-tab-${BINDER_TABS[activeTab].id}`}
-              className="surface-paper relative min-h-[380px] p-6 shadow-[0_18px_40px_rgba(49,54,7,0.08)] sm:p-8"
+              className="surface-paper relative min-h-[390px] border-[var(--border-strong)] p-6 shadow-[0_18px_38px_rgba(37,42,8,0.08)] sm:p-8"
               id={`binder-panel-${BINDER_TABS[activeTab].id}`}
               role="tabpanel"
             >
-              {/* Tactile SVG Paperclip */}
+              {/* Tactile Metallic Paperclip */}
               <svg
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-5 right-6 h-12 w-7 text-[var(--bg-olive)] opacity-75"
@@ -123,7 +120,7 @@ export function StudioBinderShowcase() {
                   <h3 className="font-display text-2xl font-bold text-[var(--bg-olive)]">
                     {IDENTITY.name}
                   </h3>
-                  <p className="mt-1 text-sm font-semibold text-[var(--accent-berry)]">
+                  <p className="mt-1 text-sm font-semibold text-[var(--bg-olive-mid)]">
                     {IDENTITY.role}
                   </p>
                   <div className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
@@ -152,7 +149,7 @@ export function StudioBinderShowcase() {
                       <div key={item.entity} className="py-3 first:pt-0 last:pb-0">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <h4 className="font-semibold text-[var(--bg-olive)]">{item.entity}</h4>
-                          <span className="font-code text-xs text-[var(--accent-berry)]">
+                          <span className="font-code text-xs text-[var(--bg-olive-mid)]">
                             {item.period}
                           </span>
                         </div>
@@ -172,7 +169,7 @@ export function StudioBinderShowcase() {
                     <h3 className="font-display text-xl font-bold text-[var(--bg-olive)]">
                       Riwayat Pendidikan &amp; PKL
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-[var(--accent-berry)]">
+                    <p className="mt-1 text-xs font-medium text-[var(--ink-muted)]">
                       Riwayat terdahulu — bukan afiliasi aktif saat ini.
                     </p>
                   </div>
@@ -181,7 +178,7 @@ export function StudioBinderShowcase() {
                       <div key={item.entity} className="py-4 first:pt-0 last:pb-0">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <h4 className="font-semibold text-[var(--bg-olive)]">{item.entity}</h4>
-                          <span className="font-code text-xs text-[var(--accent-berry)]">
+                          <span className="font-code text-xs text-[var(--bg-olive-mid)]">
                             {item.period}
                           </span>
                         </div>
@@ -210,7 +207,7 @@ export function StudioBinderShowcase() {
                       >
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <h4 className="font-semibold text-[var(--bg-olive)]">{cert.title}</h4>
-                          <span className="font-code text-xs text-[var(--accent-berry)]">
+                          <span className="font-code text-xs text-[var(--bg-olive-mid)]">
                             {cert.year}
                           </span>
                         </div>
@@ -235,14 +232,13 @@ export function StudioBinderShowcase() {
             </div>
           </div>
 
-          {/* RIGHT: Sakura Gingham Studio Mat with Flipping Hanging ID Badge + FHD Polaroid Snapshots */}
-          <div className="sakura-gingham-mat min-w-0 p-6 sm:p-8 lg:col-span-6">
+          {/* RIGHT: Masculine Architectural Drafting Mat with Dark-Olive 3D Flip ID Pass + Stack Matrix */}
+          <div className="architect-drafting-mat min-w-0 p-6 sm:p-7 lg:col-span-6">
             <div className="grid items-center gap-6 sm:grid-cols-12">
-              {/* Interactive Flipping Hanging Lanyard ID Badge (Ref 3) */}
+              {/* Masculine Matte Dark-Olive Hanging Lanyard ID Pass */}
               <div className="flex flex-col items-center sm:col-span-5">
-                {/* Lanyard Clip & Strap */}
                 <div aria-hidden="true" className="flex flex-col items-center">
-                  <div className="h-8 w-5 rounded-t-md bg-[var(--bg-olive)]" />
+                  <div className="h-7 w-5 rounded-t-md bg-[var(--bg-olive)]" />
                   <div className="-mt-1 h-4 w-9 rounded-md border-2 border-[var(--bg-olive)] bg-[var(--bg-paper)]" />
                 </div>
 
@@ -253,25 +249,29 @@ export function StudioBinderShowcase() {
                         ? "Balik kartu identitas Aby ke sisi depan"
                         : "Balik kartu identitas Aby untuk melihat kontak cepat"
                     }
-                    className="badge-card-3d block h-[310px] w-full text-left"
+                    className="badge-card-3d block h-[306px] w-full text-left"
                     data-flipped={badgeFlipped}
                     type="button"
                     onClick={() => setBadgeFlipped((f) => !f)}
                   >
-                    {/* Front Face */}
-                    <div className="badge-face absolute inset-0 flex flex-col justify-between rounded-[22px] border-2 border-[var(--bg-olive)] bg-[var(--accent-blush)] p-4 shadow-[0_16px_32px_rgba(49,54,7,0.16)]">
+                    {/* Front Face: Deep Matte Olive Studio Pass */}
+                    <div className="badge-face absolute inset-0 flex flex-col justify-between rounded-[20px] border border-[rgba(247,244,239,0.22)] bg-[var(--bg-olive-deep)] p-4 text-[var(--bg-paper)] shadow-[0_16px_34px_rgba(22,25,5,0.24)]">
                       <div className="flex items-center justify-between">
-                        <span className="font-code rounded-full bg-[var(--bg-olive)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--bg-paper)]">
-                          STUDIO ID
+                        <span className="font-code inline-flex items-center gap-1.5 rounded-full border border-[var(--border-on-dark)] px-2.5 py-0.5 text-[10px] font-semibold">
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full bg-[var(--accent-pink)]"
+                          />
+                          STUDIO PASS
                         </span>
                         <RotateCw
                           aria-hidden="true"
-                          className="h-4 w-4 text-[var(--bg-olive)]"
+                          className="h-3.5 w-3.5 text-[var(--ink-on-dark-muted)]"
                           strokeWidth={1.75}
                         />
                       </div>
 
-                      <div className="relative mx-auto my-2 h-36 w-32 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-paper)]">
+                      <div className="relative mx-auto my-2 h-36 w-32 overflow-hidden rounded-xl border border-[var(--border-on-dark)] bg-[var(--bg-canvas)]">
                         <Image
                           alt="Potret kartun Aby Amanullah pada kartu identitas"
                           className="object-contain p-1"
@@ -282,39 +282,39 @@ export function StudioBinderShowcase() {
                       </div>
 
                       <div className="text-center">
-                        <p className="font-display text-lg font-bold leading-tight text-[var(--bg-olive)]">
+                        <p className="font-display text-lg font-bold leading-tight text-[var(--bg-paper)]">
                           {IDENTITY.name}
                         </p>
-                        <p className="mt-0.5 text-xs font-medium text-[var(--accent-berry)]">
+                        <p className="font-code mt-0.5 text-[11px] text-[var(--ink-on-dark-muted)]">
                           Teknik Informatika · PCR
                         </p>
-                        <p className="mt-2 text-[11px] text-[var(--ink-secondary)]">
+                        <p className="mt-2 text-[11px] text-[var(--ink-on-dark-muted)] opacity-75">
                           Klik untuk membalik kartu
                         </p>
                       </div>
                     </div>
 
-                    {/* Back Face */}
-                    <div className="badge-face badge-face-back absolute inset-0 flex flex-col justify-between rounded-[22px] border-2 border-[var(--bg-olive)] bg-[var(--bg-olive)] p-5 text-[var(--bg-paper)] shadow-[0_16px_32px_rgba(49,54,7,0.2)]">
+                    {/* Back Face: Clean Architectural Cream Paper */}
+                    <div className="badge-face badge-face-back absolute inset-0 flex flex-col justify-between rounded-[20px] border-2 border-[var(--bg-olive)] bg-[var(--bg-paper)] p-5 text-[var(--bg-olive)] shadow-[0_16px_34px_rgba(22,25,5,0.2)]">
                       <div>
-                        <span className="inline-block rounded-full bg-[var(--accent-pink)] px-3 py-1 text-xs font-bold text-[var(--bg-paper)]">
-                          Halo!
+                        <span className="font-code inline-block rounded-full bg-[var(--bg-olive)] px-3 py-1 text-[10px] font-semibold text-[var(--bg-paper)]">
+                          PEKANBARU · 2026
                         </span>
-                        <p className="font-display mt-3 text-xl font-bold leading-snug">
+                        <p className="font-display mt-3 text-lg font-bold leading-snug">
                           Terbuka untuk riset, proyek kampus &amp; magang.
                         </p>
-                        <p className="mt-2 text-xs leading-relaxed text-[var(--ink-on-dark-muted)]">
-                          Web Developer, UI Designer, Motion Builder · Pekanbaru.
+                        <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                          Web Developer, UI Designer, Motion Builder.
                         </p>
                       </div>
 
                       <div className="space-y-2">
-                        <div className="rounded-xl border border-[rgba(247,244,239,0.2)] bg-[rgba(247,244,239,0.08)] px-3 py-2 text-center">
-                          <span className="font-code block truncate text-[11px] text-[var(--bg-paper)]">
+                        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-center">
+                          <span className="font-code block truncate text-[11px] text-[var(--bg-olive)]">
                             {IDENTITY.email}
                           </span>
                         </div>
-                        <p className="text-center text-[11px] text-[var(--ink-on-dark-muted)]">
+                        <p className="text-center text-[11px] text-[var(--ink-muted)]">
                           Klik lagi untuk sisi depan
                         </p>
                       </div>
@@ -323,7 +323,7 @@ export function StudioBinderShowcase() {
                 </div>
 
                 <button
-                  className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)] px-4 text-xs font-semibold text-[var(--bg-olive)] transition-colors hover:border-[var(--accent-pink)] hover:text-[var(--accent-berry)]"
+                  className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)] px-4 text-xs font-semibold text-[var(--bg-olive)] transition-colors hover:bg-[var(--bg-olive)] hover:text-[var(--bg-paper)]"
                   type="button"
                   onClick={copyEmail}
                 >
@@ -336,46 +336,54 @@ export function StudioBinderShowcase() {
                 </button>
               </div>
 
-              {/* Tilted Full HD Polaroid Snapshots */}
-              <div className="flex flex-col gap-5 sm:col-span-7">
-                {polaroidProjects.map((proj, idx) => (
+              {/* Concrete Technical Stack & Engineering Navigation Card */}
+              <div className="flex flex-col gap-4 sm:col-span-7">
+                <div className="surface-paper border-[var(--border-strong)] p-5">
+                  <p className="font-code text-[11px] font-semibold text-[var(--ink-muted)]">
+                    BAHASA PEMROGRAMAN
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {TECH_STACK_LANGUAGES.map((lang) => (
+                      <span key={lang} className="tag-chip font-code !text-[11px]">
+                        {lang}
+                      </span>
+                    ))}
+                  </div>
+
+                  <p className="font-code mt-4 text-[11px] font-semibold text-[var(--ink-muted)]">
+                    FRAMEWORK, 3D &amp; DESAIN
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {TECH_STACK_TOOLS.map((tool) => (
+                      <span key={tool} className="tag-chip font-code !text-[11px]">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
                   <Link
-                    key={proj.id}
-                    className="polaroid-frame block"
-                    href={`/karya#${proj.id}`}
-                    style={{
-                      transform: idx === 0 ? "rotate(1.6deg)" : "rotate(-1.8deg)",
-                    }}
+                    className="surface-paper group flex flex-col justify-between border-[var(--border-strong)] p-4 transition-colors hover:bg-[var(--bg-olive)] hover:text-[var(--bg-paper)]"
+                    href="/cara-kerja"
                   >
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-[var(--bg-olive-deep)]">
-                      {proj.imageSrc && (
-                        <Image
-                          alt={proj.imageAlt ?? proj.title}
-                          className="object-cover"
-                          fill
-                          quality={95}
-                          sizes="(max-width: 768px) 88vw, 340px"
-                          src={proj.imageSrc}
-                        />
-                      )}
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-sm font-bold">Cara Kerja</span>
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
                     </div>
-                    <div className="mt-2.5 flex items-center justify-between px-1">
-                      <div>
-                        <p className="font-display text-sm font-bold text-[var(--bg-olive)]">
-                          {proj.shortTitle}
-                        </p>
-                        <p className="text-xs text-[var(--ink-muted)]">
-                          Full HD · {proj.categories[0]}
-                        </p>
-                      </div>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="h-4 w-4 text-[var(--accent-berry)]"
-                        strokeWidth={1.75}
-                      />
-                    </div>
+                    <p className="mt-2 text-xs opacity-80">4 bidang, prinsip &amp; perakitan 3D</p>
                   </Link>
-                ))}
+                  <Link
+                    className="surface-paper group flex flex-col justify-between border-[var(--border-strong)] p-4 transition-colors hover:bg-[var(--bg-olive)] hover:text-[var(--bg-paper)]"
+                    href="/kontak"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-sm font-bold">Kontak</span>
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                    </div>
+                    <p className="mt-2 text-xs opacity-80">Magang, riset &amp; kolaborasi</p>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
