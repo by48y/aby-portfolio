@@ -1,11 +1,13 @@
 "use client";
 
+import { ArrowDown, ArrowUpRight, Eye, Pause, Play } from "lucide-react";
 import Image from "next/image";
-import { ArrowDownRight, Eye, Pause, Play } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { IDENTITY } from "@/data/profile";
 
-// Exact approved ASCII glyph ramp from Stage 1 (shape & mapping preserved verbatim):
+// Exact approved ASCII glyph ramp from Stage 1 (shape, silhouette, and mapping preserved verbatim):
 // 0..16  : Dense dark (hair/brows/eyes) -> mid -> Open light (skin/shirt)
 // 17..20 : Directional contour strokes (tepi wajah tegas)
 // 21     : Eye sclera / highlight accent
@@ -58,7 +60,7 @@ void main() {
 }
 `;
 
-// Soft sculptural paper relief shade strictly inside the bust (daylight mineral paper)
+// Soft sculptural paper relief shade inside the bust tuned for Warm Linen (#F6F3EC)
 const GLAZE_FRAG = `#version 300 es
 precision highp float;
 in vec2 vUv;
@@ -80,8 +82,8 @@ void main() {
   float ndotl = max(0.0, dot(n, lightDir));
   float shade = (1.0 - ndotl) * edgeMask;
 
-  vec3 shadowTint = vec3(0.11, 0.20, 0.30);
-  float outAlpha = shade * 0.085 * (1.0 - smoothstep(0.20, 0.92, uScroll));
+  vec3 shadowTint = vec3(0.118, 0.110, 0.102);
+  float outAlpha = shade * 0.08 * (1.0 - smoothstep(0.20, 0.92, uScroll));
   fragColor = vec4(shadowTint, outAlpha);
 }
 `;
@@ -142,7 +144,7 @@ void main() {
   float persp = camZ / max(0.55, camZ - pos3d.z);
   vec2 ndcCenter = pos3d.xy * persp * uScale;
 
-  // Real-time 3D normal lighting on daylight mineral paper (#EDF1F5)
+  // Real-time 3D normal lighting on Warm Architectural Sand (#F6F3EC)
   vec3 n1 = vec3(aNormal.x * cy + aNormal.z * sy, aNormal.y, -aNormal.x * sy + aNormal.z * cy);
   vec3 N = normalize(vec3(n1.x, n1.y * cx - n1.z * sx, n1.y * sx + n1.z * cx));
 
@@ -156,36 +158,35 @@ void main() {
 
   float calmBreath = 0.98 + 0.02 * sin(uTime * 1.05 + aSeed.w * 6.2831);
 
-  // Daylight ink-on-mineral-paper ramp:
-  // Dense dark hair/eyebrows/pupils -> rich obsidian ink with subtle mineral-teal 3D highlight
-  // Sharp facial contours -> deep mineral teal (#0B6E8C)
-  // Lit skin & shirt -> calibrated lighter slate ink so paper brightness shines through naturally
+  // Warm Architectural Sand ink calibration:
+  // Espresso Slate (#1E1C1A) dense hair/brows/pupils + Deep Teal (#0F6E7A) crisp contours
+  // + Rust Coral (#C74B32) energy highlight on cursor scatter
   vec3 color;
   float inkStrength = 1.0;
 
   if (lum < 0.30) {
     float t = lum / 0.30;
-    color = mix(vec3(0.045, 0.085, 0.155), vec3(0.11, 0.20, 0.31), t);
-    color = mix(color, vec3(0.043, 0.431, 0.549), clamp(spec * 0.65 + rim * 0.25, 0.0, 0.55));
-    inkStrength = 0.96;
+    color = mix(vec3(0.095, 0.088, 0.082), vec3(0.18, 0.165, 0.152), t);
+    color = mix(color, vec3(0.059, 0.431, 0.478), clamp(spec * 0.62 + rim * 0.24, 0.0, 0.52));
+    inkStrength = 0.97;
   } else if (edge > 0.45 && lum < 0.76) {
-    color = mix(vec3(0.043, 0.36, 0.47), vec3(0.043, 0.48, 0.60), ndotl);
-    inkStrength = 0.92;
+    color = mix(vec3(0.059, 0.38, 0.43), vec3(0.059, 0.45, 0.50), ndotl);
+    inkStrength = 0.93;
   } else if (lum > 0.89) {
-    // Eye sclera and brightest catchlight: delicate pale dot so daylight paper stays bright white
-    color = vec3(0.56, 0.64, 0.72);
-    inkStrength = 0.42;
+    color = vec3(0.60, 0.57, 0.52);
+    inkStrength = 0.40;
   } else {
     float t = clamp((lum - 0.30) / 0.70, 0.0, 1.0);
     float lightLift = (0.14 * ndotl + 0.12 * spec + 0.06 * aCellPos.z);
     float shirtCalm = aCellPos.y < -0.46 ? 0.06 : 0.0;
-    color = mix(vec3(0.22, 0.32, 0.43), vec3(0.52, 0.61, 0.70), clamp(t + lightLift + shirtCalm, 0.0, 1.0)) * calmBreath;
+    color = mix(vec3(0.28, 0.255, 0.23), vec3(0.56, 0.525, 0.475), clamp(t + lightLift + shirtCalm, 0.0, 1.0)) * calmBreath;
     inkStrength = mix(0.88, 0.64, t);
   }
 
-  // Cursor dispersion spark: crisp deep mineral teal on light paper
-  color = mix(color, vec3(0.043, 0.431, 0.549), clamp(energy * 0.92, 0.0, 0.92));
-  inkStrength = mix(inkStrength, 1.0, clamp(energy * 0.85, 0.0, 0.85));
+  // Cursor dispersion spark: Deep Teal blending into Rust Coral at peak energy
+  vec3 sparkCol = mix(vec3(0.059, 0.431, 0.478), vec3(0.780, 0.294, 0.196), clamp(energy * 1.15, 0.0, 1.0));
+  color = mix(color, sparkCol, clamp(energy * 0.94, 0.0, 0.94));
+  inkStrength = mix(inkStrength, 1.0, clamp(energy * 0.88, 0.0, 0.88));
 
   float glyphOut = baseGlyph;
   if (energy > 0.22) {
@@ -269,6 +270,13 @@ function buildGlyphAtlasCanvas(): HTMLCanvasElement {
   const ctx = canvas.getContext("2d");
   if (!ctx) return canvas;
 
+  const computedMono = getComputedStyle(document.documentElement)
+    .getPropertyValue("--font-mono")
+    .trim();
+  const monoStack = computedMono
+    ? `${computedMono}, "JetBrains Mono", "Cascadia Mono", Consolas, monospace`
+    : `"JetBrains Mono", "Cascadia Mono", Consolas, monospace`;
+
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "#ffffff";
   ctx.strokeStyle = "#ffffff";
@@ -276,7 +284,7 @@ function buildGlyphAtlasCanvas(): HTMLCanvasElement {
   ctx.lineJoin = "round";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `700 ${Math.round(GLYPH_PX * 0.80)}px "JetBrains Mono", "Cascadia Mono", Consolas, monospace`;
+  ctx.font = `700 ${Math.round(GLYPH_PX * 0.8)}px ${monoStack}`;
 
   GLYPHS.forEach((glyph, i) => {
     const col = i % ATLAS_COLS;
@@ -307,6 +315,7 @@ function getTierConfig(width: number): { cols: number; rows: number; maxDpr: num
 }
 
 export function AsciiHero() {
+  const router = useRouter();
   const heroSectionRef = useRef<HTMLElement>(null);
   const stageContainerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -338,20 +347,19 @@ export function AsciiHero() {
     pausedRef.current = userPaused;
   }, [userPaused]);
 
-  // Tactile keyboard shortcut: press K to jump cleanly to Karya Pilihan
+  // Keyboard shortcut: press K to open /karya directly
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const tag = (event.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (event.key.toLowerCase() === "k") {
-        const el = document.getElementById("karya");
-        el?.scrollIntoView({ behavior: reducedMotionRef.current ? "auto" : "smooth" });
+        router.push("/karya");
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (!showWebgl) {
@@ -547,8 +555,8 @@ export function AsciiHero() {
             const ang = Math.atan2(-ny, nx);
             const sector = Math.floor(((ang + Math.PI) / (Math.PI * 2)) * 8 + 0.5) % 4;
             glyph = 17 + ((sector + 4) % 4);
-          } else if (lum > 0.90) {
-            glyph = lum > 0.95 ? 16 : 14; // . or : so eye whites stay clean daylight bright
+          } else if (lum > 0.9) {
+            glyph = lum > 0.95 ? 16 : 14;
           } else {
             glyph = Math.min(RAMP_COUNT - 1, Math.floor(lum * RAMP_COUNT));
           }
@@ -712,7 +720,7 @@ export function AsciiHero() {
     window.addEventListener("resize", resize, { passive: true });
 
     const drawFrame = (timeSec: number, staticMode: boolean) => {
-      gl.clearColor(0.9294, 0.9451, 0.9608, 0.0);
+      gl.clearColor(0.9647, 0.9529, 0.9255, 0.0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -788,8 +796,16 @@ export function AsciiHero() {
             const dist = Math.sqrt(distSq) + 0.0001;
             const falloff = 1.0 - dist / radius;
             const push = falloff * falloff * 0.022 * speedBoost;
-            vx += (rx / dist) * push + (-ry / dist) * push * 0.32 + pvx * falloff * 0.14 + cellSeedX[i] * push * 0.35;
-            vy += (ry / dist) * push + (rx / dist) * push * 0.32 + pvy * falloff * 0.14 + cellSeedY[i] * push * 0.35;
+            vx +=
+              (rx / dist) * push +
+              (-ry / dist) * push * 0.32 +
+              pvx * falloff * 0.14 +
+              cellSeedX[i] * push * 0.35;
+            vy +=
+              (ry / dist) * push +
+              (rx / dist) * push * 0.32 +
+              pvy * falloff * 0.14 +
+              cellSeedY[i] * push * 0.35;
             vz += falloff * 0.026 * speedBoost;
             en = Math.min(1.0, en + falloff * 0.36 * speedBoost);
           }
@@ -810,7 +826,9 @@ export function AsciiHero() {
           dx += vx;
           dy += vy;
           dz += vz;
-          en *= 0.91;
+          en *= 0.905;
+          if (en < 0.001) en = 0;
+
           dynData[d4] = dx;
           dynData[d4 + 1] = dy;
           dynData[d4 + 2] = dz;
@@ -828,61 +846,68 @@ export function AsciiHero() {
       }
     };
 
-    const startEngine = async () => {
-      try {
-        if (document.fonts?.ready) await document.fonts.ready;
-        const [dataImg, normImg] = await Promise.all([
-          loadImage("/hero/aby-portrait-data.png"),
-          loadImage("/hero/aby-portrait-normals.png"),
-        ]);
-        if (disposed) return;
+    const startTime = performance.now();
+    let staticDrawn = false;
 
-        imgW = dataImg.naturalWidth;
-        imgH = dataImg.naturalHeight;
+    const loop = (now: number) => {
+      if (disposed) return;
+      rafId = window.requestAnimationFrame(loop);
+      if (!inViewRef.current || !tabVisible || instanceCount === 0) return;
 
-        const tmp1 = document.createElement("canvas");
-        tmp1.width = imgW;
-        tmp1.height = imgH;
-        const c1 = tmp1.getContext("2d");
-        c1?.drawImage(dataImg, 0, 0);
-        dataPixels = c1?.getImageData(0, 0, imgW, imgH).data ?? null;
-
-        const tmp2 = document.createElement("canvas");
-        tmp2.width = imgW;
-        tmp2.height = imgH;
-        const c2 = tmp2.getContext("2d");
-        c2?.drawImage(normImg, 0, 0);
-        normPixels = c2?.getImageData(0, 0, imgW, imgH).data ?? null;
-
-        uploadTexture(atlasTex, buildGlyphAtlasCanvas());
-        uploadTexture(dataTex, dataImg);
-        uploadTexture(normTex, normImg);
-
-        resize();
-        rebuildInstanceBuffers(activeTier.cols, activeTier.rows);
-        updateScroll();
-        drawFrame(0, reducedMotionRef.current || pausedRef.current);
-        setWebglReady(true);
-
-        const startMs = performance.now();
-        const loop = (now: number) => {
-          if (disposed) return;
-          rafId = window.requestAnimationFrame(loop);
-          if (!tabVisible || !inViewRef.current) return;
-          if (pausedRef.current || reducedMotionRef.current) return;
-
-          currentMouseX += (targetMouseX - currentMouseX) * 0.085;
-          currentMouseY += (targetMouseY - currentMouseY) * 0.085;
-          stepParticles();
-          drawFrame((now - startMs) / 1000, false);
-        };
-        rafId = window.requestAnimationFrame(loop);
-      } catch {
-        if (!disposed) setWebglFailed(true);
+      const isStatic = reducedMotionRef.current || pausedRef.current;
+      if (isStatic) {
+        if (!staticDrawn) {
+          drawFrame(0, true);
+          staticDrawn = true;
+        }
+        return;
       }
+
+      staticDrawn = false;
+      currentMouseX += (targetMouseX - currentMouseX) * 0.095;
+      currentMouseY += (targetMouseY - currentMouseY) * 0.095;
+      stepParticles();
+      drawFrame((now - startTime) * 0.001, false);
     };
 
-    startEngine();
+    Promise.all([
+      loadImage("/hero/aby-portrait-data.png"),
+      loadImage("/hero/aby-portrait-normals.png"),
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+    ])
+      .then(([dataImg, normImg]) => {
+        if (disposed) return;
+        imgW = dataImg.width;
+        imgH = dataImg.height;
+
+        const offCanvas = document.createElement("canvas");
+        offCanvas.width = imgW;
+        offCanvas.height = imgH;
+        const offCtx = offCanvas.getContext("2d", { willReadFrequently: true });
+        if (!offCtx) {
+          setWebglFailed(true);
+          return;
+        }
+        offCtx.drawImage(dataImg, 0, 0);
+        dataPixels = offCtx.getImageData(0, 0, imgW, imgH).data;
+        offCtx.clearRect(0, 0, imgW, imgH);
+        offCtx.drawImage(normImg, 0, 0);
+        normPixels = offCtx.getImageData(0, 0, imgW, imgH).data;
+
+        uploadTexture(dataTex, dataImg);
+        uploadTexture(normTex, normImg);
+        uploadTexture(atlasTex, buildGlyphAtlasCanvas());
+
+        resize();
+        updateScroll();
+        rebuildInstanceBuffers(activeTier.cols, activeTier.rows);
+        drawFrame(0, reducedMotionRef.current || pausedRef.current);
+        setWebglReady(true);
+        rafId = window.requestAnimationFrame(loop);
+      })
+      .catch(() => {
+        if (!disposed) setWebglFailed(true);
+      });
 
     return () => {
       disposed = true;
@@ -908,150 +933,136 @@ export function AsciiHero() {
     };
   }, [showWebgl]);
 
-  const effectivePaused = userPaused || reducedMotion;
-
   return (
     <section
-      aria-labelledby="hero-name"
-      className="relative isolate flex min-h-[100svh] w-full flex-col justify-between overflow-x-clip pt-16"
       ref={heroSectionRef}
+      aria-labelledby="hero-name"
+      className="relative overflow-x-clip bg-[var(--color-linen)] pb-14 pt-24 sm:pb-20 sm:pt-28 lg:pt-24"
     >
-      <div className="mx-auto grid w-full max-w-[1320px] flex-1 grid-cols-1 items-center gap-4 px-5 pb-6 pt-3 sm:px-8 md:grid-cols-12 md:gap-8 md:px-12 md:pb-8 md:pt-4">
-        {/* 3D ASCII Portrait Stage — Top on mobile, monumental right-center on desktop */}
-        <div className="order-1 relative flex w-full items-end justify-center md:order-2 md:col-span-7 md:h-[min(80svh,760px)] md:justify-end">
-          <div
-            className="relative aspect-[4/5] w-full max-w-[330px] sm:max-w-[390px] md:h-full md:w-auto md:max-w-none"
-            ref={stageContainerRef}
-          >
-            {/* Instant SSR poster & WebGL failure fallback (seamless #EDF1F5 daylight match) */}
-            {(webglFailed || !webglReady) && viewMode === "ascii" ? (
-              <Image
-                alt="Potret 3D ASCII Aby Amanullah dengan karakter rapat gelap pada rambut, alis, dan mata serta karakter renggang terang pada kulit dan kemeja"
-                className="h-full w-full select-none object-contain"
-                height={1200}
-                priority
-                src="/hero/aby-ascii-static.png"
-                width={960}
-              />
-            ) : null}
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
+          {/* Asymmetric Editorial Copy Column */}
+          <div className="order-2 min-w-0 lg:order-1 lg:col-span-6">
+            <div className="hero-rise-1 inline-flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[var(--color-sand)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-espresso)]">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-[var(--color-coral)]"
+                />
+                <span>Studio Digital Satu Orang</span>
+              </span>
+              <span className="font-code text-xs text-[var(--color-teal)]">
+                {IDENTITY.institution} · {IDENTITY.studyPeriod}
+              </span>
+            </div>
 
-            {/* Clean original cartoon portrait view if toggled */}
-            {viewMode === "clean" ? (
-              <Image
-                alt="Potret kartun bersih Aby Amanullah tanpa latar dan tanpa scanline"
-                className="h-full w-full select-none object-contain"
-                height={960}
-                priority
-                src="/hero/aby-portrait-clean.png"
-                width={768}
-              />
-            ) : null}
-
-            {/* Live interactive WebGL2 3D ASCII Shader */}
-            {showWebgl ? (
-              <canvas
-                aria-label="Potret 3D ASCII interaktif Aby Amanullah yang bereaksi terhadap gerak kursor dan scroll"
-                className={`absolute inset-0 h-full w-full transition-opacity duration-300 motion-reduce:transition-none ${
-                  webglReady ? "opacity-100" : "opacity-0"
-                }`}
-                ref={canvasRef}
-                role="img"
-              />
-            ) : null}
-
-            {/* Gentle daylight floor blend on lower chest edge */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#EDF1F5] via-[#EDF1F5]/55 to-transparent"
-            />
-          </div>
-        </div>
-
-        {/* Left Editorial Identity Column — 0% overlap with eyes or face */}
-        <div className="order-2 relative z-10 flex flex-col items-start md:order-1 md:col-span-5 md:pr-2">
-          <h1
-            className="hero-rise-1 font-display text-[clamp(2.8rem,5.7vw,5.4rem)] font-bold uppercase leading-[0.93] tracking-[-0.038em] text-[#0F1A2B]"
-            id="hero-name"
-            tabIndex={-1}
-          >
-            ABY
-            <br />
-            AMANULLAH
-          </h1>
-
-          <p className="hero-rise-2 mt-4 text-[clamp(1.0625rem,1.4vw,1.25rem)] font-semibold leading-[1.4] text-[#0B6E8C]">
-            {IDENTITY.role}
-          </p>
-
-          <p className="hero-rise-3 mt-4 max-w-[44ch] text-[0.95rem] leading-[1.68] text-[#3F5268] sm:text-base">
-            {IDENTITY.tagline}
-          </p>
-
-          <div className="hero-rise-4 mt-7 flex flex-wrap items-center gap-2.5">
-            <a className="btn-primary" href="#karya">
-              <span>Lihat Karya</span>
-              <ArrowDownRight aria-hidden="true" size={16} />
-            </a>
-
-            {showWebgl ? (
-              <button
-                aria-label={effectivePaused ? "Lanjutkan gerak shader 3D ASCII" : "Jeda gerak shader 3D ASCII"}
-                className="btn-ghost"
-                onClick={() => setUserPaused((prev) => !prev)}
-                type="button"
-              >
-                {effectivePaused ? (
-                  <>
-                    <Play aria-hidden="true" size={14} />
-                    <span>Lanjutkan Gerak</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause aria-hidden="true" size={14} />
-                    <span>Jeda Gerak</span>
-                  </>
-                )}
-              </button>
-            ) : null}
-
-            <button
-              aria-label={
-                viewMode === "ascii"
-                  ? "Tampilkan potret kartun asli bersih"
-                  : "Kembali ke tampilan 3D ASCII"
-              }
-              className="btn-ghost"
-              data-active={viewMode === "clean"}
-              onClick={() => setViewMode((prev) => (prev === "ascii" ? "clean" : "ascii"))}
-              type="button"
+            <h1
+              className="hero-rise-2 font-display mt-5 text-[clamp(2.45rem,5.4vw,4.9rem)] font-extrabold leading-[0.94] tracking-[-0.04em] text-[var(--color-espresso)]"
+              id="hero-name"
             >
-              <Eye aria-hidden="true" size={14} />
-              <span>{viewMode === "ascii" ? "Potret Asli" : "Mode 3D ASCII"}</span>
-            </button>
+              ABY
+              <br />
+              AMANULLAH
+            </h1>
+
+            <p className="hero-rise-3 mt-5 text-lg font-semibold text-[var(--color-teal)] sm:text-xl">
+              {IDENTITY.role}
+            </p>
+
+            <p className="hero-rise-3 mt-3 max-w-[52ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+              {IDENTITY.tagline}
+            </p>
+
+            <div className="hero-rise-4 mt-8 flex flex-wrap items-center gap-3">
+              <a className="btn-primary" href="#monolit-3d">
+                <span>Lihat Monolit 3D Scroll</span>
+                <ArrowDown aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+              </a>
+              <Link className="btn-teal" href="/karya">
+                <span>Buka Halaman Karya</span>
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
+            </div>
+
+            <p className="hero-rise-4 font-code mt-7 text-xs text-[var(--ink-muted)]">
+              Tekan tombol <kbd className="rounded border border-[var(--border-strong)] bg-[var(--color-sand)] px-1.5 py-0.5 font-semibold text-[var(--color-espresso)]">K</kbd> untuk melompat ke halaman Karya.
+            </p>
           </div>
 
-          <p className="mt-5 hidden max-w-[46ch] text-xs leading-relaxed text-[#566A80] md:block">
-            Arahkan kursor ke wajah untuk parallax 3D dan pecahan karakter, atau tekan{" "}
-            <kbd className="kbd-hint mx-0.5 align-baseline">K</kbd> untuk menuju Karya.
-          </p>
-        </div>
-      </div>
+          {/* Exact Approved 3D ASCII Cartoon Portrait Stage (frameless on Warm Linen) */}
+          <div className="order-1 min-w-0 lg:order-2 lg:col-span-6">
+            <div className="relative mx-auto flex flex-col items-center">
+              <div
+                ref={stageContainerRef}
+                className="relative mx-auto aspect-[4/5] w-full max-w-[560px] overflow-hidden"
+              >
+                {showWebgl && (
+                  <canvas
+                    ref={canvasRef}
+                    aria-label="Potret 3D ASCII wajah kartun Aby Amanullah yang bereaksi terhadap gerak kursor"
+                    className="absolute inset-0 h-full w-full"
+                    role="img"
+                    style={{
+                      opacity: webglReady ? 1 : 0,
+                      transition: "opacity 240ms ease-out",
+                    }}
+                  />
+                )}
 
-      {/* Quiet studio footing ledger */}
-      <div className="w-full border-t border-[#CED8E3]">
-        <div className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-3.5 text-xs text-[#566A80] sm:px-8 md:px-12">
-          <span>
-            <span translate="no">{IDENTITY.institution}</span>, {IDENTITY.major} (
-            {IDENTITY.studyPeriod})
-          </span>
-          <span>{IDENTITY.city}, Riau</span>
-          <span className="font-code text-[#3F5268]" translate="no">
-            {reducedMotion
-              ? "Reduced motion aktif"
-              : webglFailed
-                ? "Mode ASCII statis"
-                : "WebGL2 3D ASCII"}
-          </span>
+                {(!showWebgl || !webglReady) && (
+                  <Image
+                    alt={
+                      viewMode === "clean"
+                        ? "Ilustrasi potret kartun asli Aby Amanullah"
+                        : "Potret 3D ASCII statis wajah kartun Aby Amanullah"
+                    }
+                    className="object-contain"
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 90vw, 560px"
+                    src={
+                      viewMode === "clean"
+                        ? "/hero/aby-portrait-clean.png"
+                        : "/hero/aby-ascii-static.png"
+                    }
+                  />
+                )}
+              </div>
+
+              {/* Controls right beside the canvas (WCAG 2.2.2 Pause, Stop, Hide; no aria-pressed when label swaps) */}
+              <div className="mt-3 flex w-full max-w-[560px] flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border-subtle)] pt-3.5">
+                <p className="font-code text-xs text-[var(--ink-muted)]">
+                  {reducedMotion
+                    ? "Reduced motion aktif · tampilan statis"
+                    : "Arahkan kursor ke wajah untuk parallax 3D & sebaran karakter"}
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    className="btn-ghost"
+                    disabled={reducedMotion || viewMode === "clean"}
+                    type="button"
+                    onClick={() => setUserPaused((p) => !p)}
+                  >
+                    {userPaused ? (
+                      <Play aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                    ) : (
+                      <Pause aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                    )}
+                    <span>{userPaused ? "Lanjutkan" : "Jeda Gerak"}</span>
+                  </button>
+                  <button
+                    className="btn-ghost"
+                    data-active={viewMode === "clean"}
+                    type="button"
+                    onClick={() => setViewMode((m) => (m === "ascii" ? "clean" : "ascii"))}
+                  >
+                    <Eye aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                    <span>{viewMode === "clean" ? "Mode 3D ASCII" : "Potret Asli"}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

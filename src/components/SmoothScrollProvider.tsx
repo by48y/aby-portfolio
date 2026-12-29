@@ -1,61 +1,111 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
-export function SmoothScrollProvider({ children }: { children: ReactNode }) {
+gsap.registerPlugin(ScrollTrigger);
+
+export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    if (prefersReduced || !finePointer) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      ScrollTrigger.refresh();
+      return;
+    }
 
     const lenis = new Lenis({
       duration: 1.05,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: "vertical",
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
+    // Official GSAP ScrollTrigger + Lenis synchronization
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
     };
-    rafId = window.requestAnimationFrame(raf);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
-    const handleAnchorClick = (event: MouseEvent) => {
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      ) {
-        return;
-      }
-      const target = event.target as HTMLElement | null;
-      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
-      if (!anchor) return;
-      const hash = anchor.getAttribute("href");
-      if (!hash || hash === "#") return;
-      const el = document.querySelector(hash);
-      if (el instanceof HTMLElement) {
-        event.preventDefault();
-        lenis.scrollTo(el, { offset: -76 });
-        if (el.hasAttribute("tabindex")) {
-          el.focus({ preventScroll: true });
-        }
-        window.history.pushState(null, "", hash);
+    const teardownLenis = () => {
+      gsap.ticker.remove(tick);
+      gsap.ticker.lagSmoothing(500, 33);
+      if (lenisRef.current) {
+        lenisRef.current.destroy();
+        lenisRef.current = null;
       }
     };
 
-    document.addEventListener("click", handleAnchorClick);
+    const onReducedMotionChange = () => {
+      if (mq.matches) teardownLenis();
+    };
+    mq.addEventListener("change", onReducedMotionChange);
+
+    // Smooth in-page hash anchor navigation coordinated through Lenis
+    const onAnchorClick = (event: MouseEvent) => {
+      const target = (event.target as HTMLElement | null)?.closest("a");
+      if (!target) return;
+      const href = target.getAttribute("href");
+      if (!href || !href.startsWith("#") || href.length <= 1) return;
+      const dest = document.getElementById(href.slice(1));
+      if (!dest) return;
+      event.preventDefault();
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(dest, { offset: -84 });
+      } else {
+        dest.scrollIntoView({ behavior: "auto" });
+      }
+    };
+    document.addEventListener("click", onAnchorClick);
+
+    let alive = true;
+    document.fonts?.ready.then(() => {
+      if (alive) ScrollTrigger.refresh();
+    });
+
     return () => {
-      document.removeEventListener("click", handleAnchorClick);
-      window.cancelAnimationFrame(rafId);
-      lenis.destroy();
+      alive = false;
+      mq.removeEventListener("change", onReducedMotionChange);
+      document.removeEventListener("click", onAnchorClick);
+      teardownLenis();
     };
   }, []);
+
+  // Honor fragment deep links (e.g. /karya#proyeksi) on multi-page route transitions
+  useEffect(() => {
+    const hash = window.location.hash;
+    const rafId = window.requestAnimationFrame(() => {
+      if (hash && hash.length > 1) {
+        const target = document.getElementById(hash.slice(1));
+        if (target) {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(target, { offset: -88, immediate: true });
+          } else {
+            target.scrollIntoView({ behavior: "auto" });
+          }
+          ScrollTrigger.refresh();
+          return;
+        }
+      }
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+      ScrollTrigger.refresh();
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pathname]);
 
   return <>{children}</>;
 }

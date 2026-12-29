@@ -324,8 +324,8 @@ def build_depth_and_normals(rgb: np.ndarray, alpha: np.ndarray) -> tuple[np.ndar
 
 
 def render_static_ascii(cal_lum: np.ndarray, depth: np.ndarray, edge_mag: np.ndarray, alpha: np.ndarray, normals_rgb: np.ndarray) -> Image.Image:
-    """Render high-res static ASCII portrait (960x1200) matching the bright mineral-daylight WebGL2 shader.
-    Keeps the EXACT approved ASCII shape, density ramp, and proportions on calm #EDF1F5 paper.
+    """Render high-res static ASCII portrait (960x1200) matching the Warm Architectural Sand WebGL2 shader.
+    Keeps the EXACT approved ASCII shape, density ramp, and proportions on calm #F6F3EC paper.
     """
     out_w, out_h = 960, 1200
     cols = 96
@@ -339,16 +339,16 @@ def render_static_ascii(cal_lum: np.ndarray, depth: np.ndarray, edge_mag: np.nda
     light_dir /= np.linalg.norm(light_dir)
     ndotl_map = np.clip(np.sum(normals * light_dir[None, None, :], axis=2), 0.0, 1.0)
 
-    # Calm Mineral Paper ground (#EDF1F5 = 237, 241, 245) with ultra-subtle sculptural 3D shadow shading inside bust
+    # Warm Architectural Sand ground (#F6F3EC = 246, 243, 236) with ultra-subtle sculptural 3D shadow shading
     shadow_zone = (1.0 - np.clip(ndotl_map, 0.0, 1.0)) * np.clip((alpha - 0.30) / 0.70, 0.0, 1.0)
     shadow_blur = np.asarray(
         Image.fromarray(np.clip(shadow_zone * 255, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(12)),
         dtype=np.float32,
     ) / 255.0
     bg_arr = np.zeros((h, w, 3), dtype=np.float32)
-    bg_arr[:, :, 0] = 237.0 - shadow_blur * 16.0
-    bg_arr[:, :, 1] = 241.0 - shadow_blur * 14.0
-    bg_arr[:, :, 2] = 245.0 - shadow_blur * 10.0
+    bg_arr[:, :, 0] = 246.0 - shadow_blur * 14.0
+    bg_arr[:, :, 1] = 243.0 - shadow_blur * 14.0
+    bg_arr[:, :, 2] = 236.0 - shadow_blur * 16.0
     canvas = Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), mode="RGB").resize(
         (out_w, out_h), Image.Resampling.BICUBIC
     )
@@ -396,53 +396,53 @@ def render_static_ascii(cal_lum: np.ndarray, depth: np.ndarray, edge_mag: np.nda
                 idx = int(np.clip(lum, 0.0, 0.999) * (len(ramp_dense_to_open) - 1))
                 ch = ramp_dense_to_open[idx]
 
-            # Ink-on-paper daylight ramp (#EDF1F5 ground):
-            # - Hair, eyebrows, eye pupils: rich obsidian slate-ink (#0D1829 -> #1E3550) with mineral-teal sheen on crests
-            # - Crisp facial contours: deep mineral teal (#0B6E8C)
-            # - Skin & shirt: delicate calibrated slate ink (#586E85 -> #95A8BC) fading gently toward paper on highlights
+            # Warm Architectural Sand ink ramp (#F6F3EC ground):
+            # - Hair/brows/pupils: Espresso Slate (#1E1C1A) with Deep Teal (#0F6E7A) highlight on crests
+            # - Facial contours: Deep Teal (#0F6E7A)
+            # - Skin & shirt: warm calibrated charcoal-stone fading smoothly into Warm Linen
             if lum < 0.30:
                 t = lum / 0.30
                 glint = max(0.0, ndotl - 0.65) * 1.3
-                ir = 12.0 + t * 24.0 + glint * 6.0
-                ig = 23.0 + t * 38.0 + glint * 72.0 + rim * 26.0
-                ib = 39.0 + t * 50.0 + glint * 92.0 + rim * 38.0
+                ir = 24.0 + t * 22.0 + glint * 4.0
+                ig = 22.0 + t * 20.0 + glint * 64.0 + rim * 22.0
+                ib = 20.0 + t * 18.0 + glint * 72.0 + rim * 26.0
             elif e > 0.45 and lum < 0.75:
-                ir, ig, ib = 11.0, 96.0, 124.0
+                ir, ig, ib = 15.0, 110.0, 122.0
             elif lum > 0.89:
-                ir, ig, ib = 168.0, 184.0, 198.0
+                ir, ig, ib = 166.0, 160.0, 148.0
             else:
                 t = np.clip((lum - 0.30) / 0.70, 0.0, 1.0)
                 shade = 1.0 - (0.20 * ndotl + 0.08 * d)
-                shirt_shift = 12.0 if (sy / h) > 0.74 else 0.0
-                ir = (66.0 + t * 88.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
-                ig = (86.0 + t * 86.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
-                ib = (108.0 + t * 82.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
+                shirt_shift = 10.0 if (sy / h) > 0.74 else 0.0
+                ir = (72.0 + t * 80.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
+                ig = (66.0 + t * 76.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
+                ib = (60.0 + t * 70.0 + shirt_shift) * (0.88 + 0.14 * (1.0 - shade))
 
-            # Blend with #EDF1F5 by alpha near bust fade edge
-            cr = int(np.clip(237.0 * (1.0 - a) + ir * a, 0, 255))
-            cg = int(np.clip(241.0 * (1.0 - a) + ig * a, 0, 255))
-            cb = int(np.clip(245.0 * (1.0 - a) + ib * a, 0, 255))
+            # Blend with Warm Linen (#F6F3EC) by alpha near bust fade edge
+            cr = int(np.clip(246.0 * (1.0 - a) + ir * a, 0, 255))
+            cg = int(np.clip(243.0 * (1.0 - a) + ig * a, 0, 255))
+            cb = int(np.clip(236.0 * (1.0 - a) + ib * a, 0, 255))
             draw.text((x0, y0 - 1), ch, fill=(cr, cg, cb), font=font)
 
     return canvas
 
 
 def build_og_image(ascii_img: Image.Image) -> None:
-    """Generate clean 1200x630 daylight OG card replacing the wrong CSIRT event banner."""
-    og = Image.new("RGB", (1200, 630), (237, 241, 245))
+    """Generate bespoke 1200x630 Warm Architectural Sand 5-color OG card."""
+    og = Image.new("RGB", (1200, 630), (246, 243, 236))
     draw = ImageDraw.Draw(og)
 
-    # Place crisp ASCII bust on right side first, then draw crisp framing hairlines on top
-    bust_h = 510
+    # Warm Sand Stone right panel framing the approved 3D ASCII bust
+    draw.rounded_rectangle([(690, 48), (1152, 582)], radius=24, fill=(232, 226, 213), outline=(30, 28, 26), width=1)
+    bust_h = 496
     bust_w = int(ascii_img.width * (bust_h / ascii_img.height))
     bust_resized = ascii_img.resize((bust_w, bust_h), Image.Resampling.LANCZOS)
-    og.paste(bust_resized, (1152 - bust_w - 20, 574 - bust_h))
+    og.paste(bust_resized, (690 + (462 - bust_w) // 2, 582 - bust_h - 14))
 
-    # Subtle architectural framing hairlines
-    draw.line([(48, 56), (1152, 56)], fill=(206, 216, 227), width=1)
-    draw.line([(48, 574), (1152, 574)], fill=(206, 216, 227), width=1)
+    # Subtle architectural accent bar at top-left
+    draw.rectangle([(64, 72), (168, 78)], fill=(15, 110, 122))
+    draw.rectangle([(178, 72), (212, 78)], fill=(199, 75, 50))
 
-    # Typography on left
     def load_font(candidates: list[str], size: int):
         for p in candidates:
             if Path(p).exists():
@@ -453,17 +453,18 @@ def build_og_image(ascii_img: Image.Image) -> None:
     sans_reg = [r"C:\Windows\Fonts\segoeui.ttf", r"C:\Windows\Fonts\arial.ttf"]
     mono = [r"C:\Windows\Fonts\consola.ttf", r"C:\Windows\Fonts\lucon.ttf"]
 
-    f_title = load_font(sans_bold, 74)
-    f_role = load_font(sans_bold, 25)
-    f_body = load_font(sans_reg, 22)
-    f_meta = load_font(mono, 18)
+    f_title = load_font(sans_bold, 76)
+    f_role = load_font(sans_bold, 24)
+    f_body = load_font(sans_reg, 21)
+    f_meta = load_font(mono, 17)
 
-    draw.text((64, 150), "ABY", fill=(15, 26, 43), font=f_title)
-    draw.text((64, 226), "AMANULLAH", fill=(15, 26, 43), font=f_title)
-    draw.text((64, 330), "Web Developer, UI Designer, Motion Builder", fill=(11, 110, 140), font=f_role)
-    draw.text((64, 378), "Mahasiswa Teknik Informatika Politeknik Caltex Riau.", fill=(63, 82, 104), font=f_body)
-    draw.text((64, 410), "Website, dashboard data, dan gerak antarmuka.", fill=(63, 82, 104), font=f_body)
-    draw.text((64, 530), "PEKANBARU  /  GITHUB.COM/BY48Y  /  ABY-PORTFOLIO", fill=(86, 106, 128), font=f_meta)
+    draw.text((64, 136), "ABY", fill=(30, 28, 26), font=f_title)
+    draw.text((64, 212), "AMANULLAH", fill=(30, 28, 26), font=f_title)
+    draw.text((64, 322), "Web Developer, UI Designer, Motion Builder", fill=(15, 110, 122), font=f_role)
+    draw.text((64, 370), "Portofolio Multi-Halaman 3D · Politeknik Caltex Riau", fill=(72, 68, 63), font=f_body)
+    draw.text((64, 404), "3D ASCII · Three.js Scroll Monolith · Studi Kasus Nyata", fill=(72, 68, 63), font=f_body)
+    draw.rectangle([(64, 492), (186, 496)], fill=(199, 75, 50))
+    draw.text((64, 522), "PEKANBARU  /  GITHUB.COM/BY48Y  /  ABY-PORTFOLIO", fill=(72, 68, 63), font=f_meta)
 
     og.save(ROOT / "public" / "og-image.jpg", format="JPEG", quality=92, optimize=True)
     print("OK og-image.jpg: (1200, 630) JPEG")
@@ -495,40 +496,45 @@ def build_project_webps() -> None:
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    src = Image.open(SRC_PATH).convert("RGB")
-    arr = np.asarray(src, dtype=np.float32)
+    if SRC_PATH.exists():
+        src = Image.open(SRC_PATH).convert("RGB")
+        arr = np.asarray(src, dtype=np.float32)
 
-    bg_rows = estimate_bg_per_row(arr)
-    alpha = build_clean_alpha(arr, bg_rows)
-    cleaned_rgb = remove_shirt_watermark(arr)
-    cleaned_rgb = decontaminate_edges(cleaned_rgb, alpha, bg_rows)
+        bg_rows = estimate_bg_per_row(arr)
+        alpha = build_clean_alpha(arr, bg_rows)
+        cleaned_rgb = remove_shirt_watermark(arr)
+        cleaned_rgb = decontaminate_edges(cleaned_rgb, alpha, bg_rows)
 
-    framed_rgb, framed_alpha = crop_and_frame(cleaned_rgb, alpha)
-    cal_lum, depth, edge_mag, normals_rgb = build_depth_and_normals(framed_rgb, framed_alpha)
+        framed_rgb, framed_alpha = crop_and_frame(cleaned_rgb, alpha)
+        cal_lum, depth, edge_mag, normals_rgb = build_depth_and_normals(framed_rgb, framed_alpha)
 
-    # 1. Clean RGBA cutout
-    clean_rgba = np.dstack([np.clip(framed_rgb, 0, 255), np.clip(framed_alpha * 255, 0, 255)]).astype(np.uint8)
-    Image.fromarray(clean_rgba, mode="RGBA").save(OUT_DIR / "aby-portrait-clean.png", optimize=True)
+        clean_rgba = np.dstack([np.clip(framed_rgb, 0, 255), np.clip(framed_alpha * 255, 0, 255)]).astype(np.uint8)
+        Image.fromarray(clean_rgba, mode="RGBA").save(OUT_DIR / "aby-portrait-clean.png", optimize=True)
 
-    # 2. Packed GPU data texture (R=lum, G=depth, B=edge, A=alpha)
-    packed = np.dstack(
-        [
-            np.clip(cal_lum * 255, 0, 255),
-            np.clip(depth * 255, 0, 255),
-            np.clip(edge_mag * 255, 0, 255),
-            np.clip(framed_alpha * 255, 0, 255),
-        ]
-    ).astype(np.uint8)
-    Image.fromarray(packed, mode="RGBA").save(OUT_DIR / "aby-portrait-data.png", optimize=True)
+        packed = np.dstack(
+            [
+                np.clip(cal_lum * 255, 0, 255),
+                np.clip(depth * 255, 0, 255),
+                np.clip(edge_mag * 255, 0, 255),
+                np.clip(framed_alpha * 255, 0, 255),
+            ]
+        ).astype(np.uint8)
+        Image.fromarray(packed, mode="RGBA").save(OUT_DIR / "aby-portrait-data.png", optimize=True)
+        Image.fromarray(normals_rgb, mode="RGB").save(OUT_DIR / "aby-portrait-normals.png", optimize=True)
+    else:
+        # Reuse already-verified packed maps directly (preserves exact approved ASCII bust shape)
+        data_arr = np.asarray(Image.open(OUT_DIR / "aby-portrait-data.png").convert("RGBA"), dtype=np.float32) / 255.0
+        normals_rgb = np.asarray(Image.open(OUT_DIR / "aby-portrait-normals.png").convert("RGB"), dtype=np.uint8)
+        cal_lum = data_arr[:, :, 0]
+        depth = data_arr[:, :, 1]
+        edge_mag = data_arr[:, :, 2]
+        framed_alpha = data_arr[:, :, 3]
 
-    # 3. 3D Tangent-space normal map
-    Image.fromarray(normals_rgb, mode="RGB").save(OUT_DIR / "aby-portrait-normals.png", optimize=True)
-
-    # 4. Crisp static ASCII portrait fallback (bright daylight mineral-paper)
+    # 4. Crisp static ASCII portrait fallback (Warm Architectural Sand)
     ascii_img = render_static_ascii(cal_lum, depth, edge_mag, framed_alpha, normals_rgb)
     ascii_img.save(OUT_DIR / "aby-ascii-static.png", optimize=True)
 
-    # 5. Generate new bespoke 1200x630 daylight OG image & optimized project WebPs
+    # 5. Generate bespoke 1200x630 Warm Architectural Sand OG image & optimized project WebPs
     build_og_image(ascii_img)
     build_project_webps()
 

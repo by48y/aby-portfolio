@@ -1,148 +1,141 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { IDENTITY, NAV_ROUTES } from "@/data/profile";
 
-const NAV_ITEMS = [
-  { id: "karya", label: "Karya" },
-  { id: "nilai", label: "Nilai" },
-  { id: "proses", label: "Proses" },
-  { id: "tentang", label: "Tentang" },
-  { id: "sertifikat", label: "Sertifikat" },
-  { id: "kontak", label: "Kontak" },
-] as const;
+function isRouteActive(pathname: string | null, href: string): boolean {
+  return href === "/" ? pathname === "/" : Boolean(pathname?.startsWith(href));
+}
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("");
-
-  const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
-    restDelta: 0.001,
-  });
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-    if (!sections.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+    setMobileOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
+  }, [mobileOpen]);
 
   return (
     <header className="site-header" data-scrolled={scrolled}>
-      <div className="mx-auto flex h-full w-full max-w-[1320px] items-center justify-between px-5 sm:px-8 md:px-12">
-        <a
-          className="font-display text-base font-semibold tracking-[-0.025em] text-[#0F1A2B] transition-colors duration-150 hover:text-[#0B6E8C] touch-manipulation"
-          href="#hero-name"
-          translate="no"
+      <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between px-5 sm:px-8">
+        <Link
+          aria-label={`${IDENTITY.name} — Beranda`}
+          className="inline-flex items-center gap-3 text-[var(--color-espresso)]"
+          href="/"
         >
-          Aby Amanullah
-        </a>
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-espresso)]"
+          >
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-coral)]" />
+          </span>
+          <span className="font-display text-base font-extrabold tracking-tight sm:text-lg">
+            ABY AMANULLAH
+          </span>
+        </Link>
 
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-7 md:flex">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-1.5 md:flex">
+          {NAV_ROUTES.map((route) => {
+            const active = isRouteActive(pathname, route.href);
             return (
-              <a
-                className="nav-link"
-                data-active={isActive}
-                href={`#${item.id}`}
-                key={item.id}
+              <Link
+                key={route.href}
+                aria-current={active ? "page" : undefined}
+                className="nav-route-link"
+                href={route.href}
               >
-                <span>{item.label}</span>
-                {isActive ? (
-                  <motion.span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-1 h-[2px] rounded-full bg-[#0B6E8C]"
-                    layoutId="activeNavUnderline"
-                    transition={
-                      shouldReduceMotion
-                        ? { duration: 0 }
-                        : { type: "spring", stiffness: 420, damping: 34 }
-                    }
-                  />
-                ) : null}
-              </a>
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    active ? "bg-[var(--color-coral)]" : "bg-[var(--color-teal)] opacity-55"
+                  }`}
+                />
+                <span>{route.label}</span>
+              </Link>
             );
           })}
         </nav>
 
+        <div className="hidden items-center gap-4 md:flex">
+          <span className="font-code text-xs text-[var(--ink-muted)]">
+            PCR · {IDENTITY.city}
+          </span>
+          <Link className="btn-teal !min-h-[40px] !px-5 !text-xs" href="/kontak">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--color-linen)]" />
+            <span>Hubungi Aby</span>
+          </Link>
+        </div>
+
         <button
-          aria-controls="mobile-nav-drawer"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          className="btn-ghost mobile-only"
-          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-controls="mobile-route-drawer"
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+          className="btn-ghost mobile-only !px-3.5"
           type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
         >
-          {menuOpen ? <X aria-hidden="true" size={18} /> : <Menu aria-hidden="true" size={18} />}
+          {mobileOpen ? (
+            <X aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+          ) : (
+            <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
+          )}
+          <span>Menu</span>
         </button>
       </div>
 
-      {/* Compositor-friendly scroll progress hairline */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#0B6E8C]/75"
-        style={{ scaleX: shouldReduceMotion ? scrollYProgress : scaleX }}
-      />
-
-      {menuOpen ? (
+      {mobileOpen && (
         <nav
-          aria-label="Navigasi seluler"
-          className="max-h-[calc(100svh-56px)] overflow-y-auto overscroll-contain border-b border-[#CED8E3] bg-[#F7F9FB]/98 px-5 py-4 shadow-sm md:hidden"
-          id="mobile-nav-drawer"
+          aria-label="Navigasi mobile"
+          className="mobile-only max-h-[80dvh] overflow-y-auto overscroll-contain border-b border-[var(--border-subtle)] bg-[var(--color-linen)] px-5 pb-6 pt-3 shadow-lg"
+          id="mobile-route-drawer"
         >
-          <ul className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.id}>
-                <a
-                  className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#0F1A2B] touch-manipulation hover:bg-[#E2E9F0]"
-                  href={`#${item.id}`}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+          <ul className="flex flex-col gap-2">
+            {NAV_ROUTES.map((route) => {
+              const active = isRouteActive(pathname, route.href);
+              return (
+                <li key={route.href}>
+                  <Link
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-[48px] items-center justify-between gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
+                      active
+                        ? "border-[var(--color-espresso)] bg-[var(--color-espresso)] text-[var(--color-linen)]"
+                        : "border-[var(--border-subtle)] bg-[var(--color-sand)] text-[var(--color-espresso)]"
+                    }`}
+                    href={route.href}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="font-code text-xs opacity-80">{route.index}</span>
+                      <span>{route.label}</span>
+                    </span>
+                    <span className="font-code text-[11px] opacity-80">{route.artifactTitle}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
-      ) : null}
+      )}
     </header>
   );
 }

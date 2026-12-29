@@ -7,10 +7,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/about", destination: "/#tentang", permanent: true },
-      { source: "/portfolio", destination: "/#karya", permanent: true },
-      { source: "/portfolio/:id", destination: "/#karya", permanent: true },
-      { source: "/contact", destination: "/#kontak", permanent: true },
+      { source: "/about", destination: "/tentang", permanent: true },
+      { source: "/portfolio", destination: "/karya", permanent: true },
+      { source: "/portfolio/:id", destination: "/karya", permanent: true },
+      { source: "/contact", destination: "/kontak", permanent: true },
     ];
   },
 };

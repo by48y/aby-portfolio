@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { PageTransitionShell } from "@/components/PageTransitionShell";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
@@ -29,14 +32,17 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Aby Amanullah — Web Developer, UI Designer, Motion Builder",
+  title: {
+    default: "Aby Amanullah — Web Developer, UI Designer, Motion Builder",
+    template: "%s · Aby Amanullah",
+  },
   description:
-    "Portofolio Aby Amanullah, mahasiswa Teknik Informatika Politeknik Caltex Riau, Pekanbaru. Menampilkan karya website, dashboard data, UI/UX, dan video motion.",
+    "Portofolio multi-halaman Aby Amanullah, mahasiswa Teknik Informatika Politeknik Caltex Riau, Pekanbaru. Karya website, dashboard data, UI/UX, dan gerak 3D interaktif.",
   authors: [{ name: "Aby Amanullah", url: "https://github.com/by48y" }],
   openGraph: {
     title: "Aby Amanullah — Web Developer, UI Designer, Motion Builder",
     description:
-      "Studio digital satu orang di Pekanbaru: karya nyata website, dashboard data, UI/UX, dan video motion.",
+      "Studio digital satu orang di Pekanbaru: wajah 3D ASCII, monolit scroll Three.js, studi kasus nyata, dan cara berpikir desain.",
     url: SITE_URL,
     siteName: "Aby Amanullah",
     locale: "id_ID",
@@ -46,7 +52,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Portofolio Aby Amanullah dengan ilustrasi 3D ASCII",
+        alt: "Portofolio Aby Amanullah dengan palet Warm Architectural Sand dan ilustrasi 3D ASCII",
       },
     ],
   },
@@ -60,7 +66,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EDF1F5",
+  themeColor: "#F6F3EC",
 };
 
 export default function RootLayout({
@@ -70,11 +76,18 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
       lang="id"
     >
       <body>
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <a className="skip-link" href="#main-content">
+          Lewati ke konten utama
+        </a>
+        <SmoothScrollProvider>
+          <SiteHeader />
+          <PageTransitionShell>{children}</PageTransitionShell>
+          <SiteFooter />
+        </SmoothScrollProvider>
       </body>
     </html>
   );
