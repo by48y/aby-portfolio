@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import { TentangExperience } from "@/components/TentangExperience";
+import { getOptionalPublicAssets } from "@/lib/assetCheck";
 
 export const metadata: Metadata = {
   title: "Tentang & Sertifikat",
   description:
-    "Profil Aby Amanullah di Politeknik Caltex Riau (2025–2029), UKM CTS & CSIRT, riwayat SMKN 2 Pekanbaru dan PKL PTPN IV, serta sertifikat tercatat.",
+    "Cerita perjalanan dan profil Aby Amanullah di Politeknik Caltex Riau (2025–2029), UKM CTS & CSIRT, riwayat SMKN 2 Pekanbaru, PKL PTPN IV & Telkom, kepanitiaan, serta sertifikat tercatat.",
 };
 
 export default function TentangPage() {
-  return <TentangExperience />;
+  const { hasRainScenery, hasBridgeScenery } = getOptionalPublicAssets();
+
+  return (
+    <TentangExperience
+      hasBridgeScenery={hasBridgeScenery}
+      hasRainScenery={hasRainScenery}
+    />
+  );
 }

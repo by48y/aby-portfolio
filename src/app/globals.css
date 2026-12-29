@@ -238,6 +238,20 @@ p {
   color: var(--bg-olive-deep);
 }
 
+/* Tactile Press & Card Elevation Utilities (avoiding transition: all) */
+.tactile-press {
+  touch-action: manipulation;
+  transition: transform 160ms var(--ease-out-quint), background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, box-shadow 220ms ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tactile-press:hover {
+    transform: translateY(-1px);
+  }
+}
+.tactile-press:active {
+  transform: scale(0.975);
+}
+
 @media (min-width: 768px) {
   .btn-ghost,
   .btn-dark-ghost {
@@ -396,6 +410,7 @@ input[type="range"].studio-slider::-moz-range-thumb {
   .btn-secondary,
   .btn-ghost,
   .btn-dark-ghost,
+  .tactile-press,
   .badge-card-3d,
   .project-showcase-card {
     transition: none !important;

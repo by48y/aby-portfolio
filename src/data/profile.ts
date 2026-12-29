@@ -63,6 +63,45 @@ export interface ContactTopic {
   description: string;
 }
 
+export interface ArchiveProjectItem {
+  id: string;
+  title: string;
+  period: string;
+  category: "Web" | "Desktop" | "Hardware" | "UI/UX";
+  description: string;
+  techStack: string[];
+}
+
+export interface CommitteeRoleEntry {
+  id: string;
+  role: string;
+  entity: string;
+  period: string;
+  description: string;
+  archiveUrl?: string;
+}
+
+export interface DesignGalleryItem {
+  id: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  isBanner?: boolean;
+}
+
+export interface StoryChapter {
+  id: string;
+  step: string;
+  period: string;
+  title: string;
+  paragraphs: string[];
+  visualVariant: "rain" | "bridge" | "campus" | "craft";
+  imageSrc?: string;
+  imageAlt?: string;
+  highlights: string[];
+}
+
 export const IDENTITY = {
   name: "Aby Amanullah",
   role: "Web Developer · UI Designer · Motion Builder",
@@ -73,8 +112,8 @@ export const IDENTITY = {
   tagline:
     "Membangun website yang cepat, dashboard data yang terbaca, antarmuka UI/UX yang rapi, dan video motion dari struktur masalah sampai siap dipakai.",
   story: [
-    "Berawal dari jurusan Rekayasa Perangkat Lunak (RPL) di SMKN 2 Pekanbaru dan pengalaman PKL di PTPN IV Regional 3, saya terbiasa membangun antarmuka dan kode yang rapi.",
-    "Kini berkuliah di Teknik Informatika Politeknik Caltex Riau (2025–2029), aktif di UKM CTS Mobile Programming, UKM CSIRT Publikasi, serta kepanitiaan ISO dan PKM.",
+    "Berawal dari jurusan Rekayasa Perangkat Lunak (RPL) di SMKN 2 Pekanbaru serta pengalaman PKL di PTPN IV Regional 3 dan Telkom Sudirman & Telkom Akses, saya terbiasa membangun antarmuka dan kode yang rapi.",
+    "Kini berkuliah di Teknik Informatika Politeknik Caltex Riau (2025–2029), aktif di UKM Caltex Techno Scientist (CTS) Divisi Mobile Programming, UKM CSIRT PCR Divisi Publikasi, serta Panitia ISO & PKM.",
   ],
   email: "aby25ti@mahasiswa.pcr.ac.id",
   links: {
@@ -110,12 +149,17 @@ export const TECH_STACK_DESIGN_DATA = [
   "Framer Motion",
   "WebGL2 / GLSL",
   "Remotion",
+  "Arduino",
+  "Spline",
+  "Canva",
+  "VS Code",
 ] as const;
 
 export const NAV_ROUTES: readonly NavRouteItem[] = [
   { href: "/", label: "Beranda", summary: "Ringkasan karya, bahasa pemrograman & profil" },
-  { href: "/karya", label: "Karya", summary: "5 proyek nyata beserta stack & kode sumber" },
-  { href: "/tentang", label: "Tentang", summary: "Keahlian, PCR aktif, riwayat & sertifikat" },
+  { href: "/karya", label: "Karya", summary: "13 proyek nyata, arsip awal & galeri desain" },
+  { href: "/tentang", label: "Tentang", summary: "Cerita perjalanan, PCR aktif, riwayat & sertifikat" },
+  { href: "/mainan", label: "Mainan", summary: "Mini-game interaktif bertema logika, keamanan siber & ASCII" },
   { href: "/kontak", label: "Kontak", summary: "Diskusi proyek, magang & kolaborasi" },
 ] as const;
 
@@ -247,6 +291,81 @@ export const PROJECTS: readonly ProjectItem[] = [
   },
 ] as const;
 
+export const ARCHIVE_PROJECTS: readonly ArchiveProjectItem[] = [
+  {
+    id: "arduino-led",
+    title: "Membuat LED dengan Arduino",
+    period: "2024",
+    category: "Hardware",
+    description:
+      "Proyek perangkat keras eksplorasi kontrol dan pola nyala lampu LED menggunakan papan mikrokontroler Arduino serta pemrograman C++.",
+    techStack: ["Arduino", "C++", "Hardware"],
+  },
+  {
+    id: "persona-promotion-ui",
+    title: 'Design Website "Persona Promotion"',
+    period: "2024",
+    category: "UI/UX",
+    description:
+      "Perancangan konsep antarmuka website promosi bergaya editorial yang terinspirasi dari estetika visual seri Persona.",
+    techStack: ["Figma", "UI/UX", "Web Design"],
+  },
+  {
+    id: "web-aplikasi-kasir",
+    title: "Website Aplikasi Kasir",
+    period: "2024",
+    category: "Web",
+    description:
+      "Konsep aplikasi kasir (Point of Sale) berbasis web untuk pencatatan item belanja, perhitungan total, dan alur transaksi harian.",
+    techStack: ["Web", "Frontend", "POS"],
+  },
+  {
+    id: "web-aplikasi-tabungan",
+    title: "Website Aplikasi Tabungan",
+    period: "2024",
+    category: "Web",
+    description:
+      "Konsep aplikasi web pencatatan dan pengelolaan saldo tabungan pribadi agar arus masuk dan keluar mudah dipantau.",
+    techStack: ["Web", "Frontend", "Finance"],
+  },
+  {
+    id: "java-kasir-desktop",
+    title: "Aplikasi Kasir Menggunakan Java",
+    period: "2024",
+    category: "Desktop",
+    description:
+      "Aplikasi kasir desktop yang dibangun dengan bahasa Java dan pendekatan pemrograman berorientasi objek (OOP).",
+    techStack: ["Java", "OOP", "Desktop"],
+  },
+  {
+    id: "java-flora-fauna",
+    title: "Aplikasi Log Pencatatan Flora dan Fauna",
+    period: "2024",
+    category: "Desktop",
+    description:
+      "Aplikasi desktop berbasis Java untuk mencatat, menyimpan, dan mengelola data log observasi flora dan fauna secara terstruktur.",
+    techStack: ["Java", "Data Management", "Desktop"],
+  },
+  {
+    id: "anime-list-jikan",
+    title: "Website Anime List Menggunakan API Jikan",
+    period: "2024",
+    category: "Web",
+    description:
+      "Website katalog daftar anime yang mengambil serta menampilkan data judul secara dinamis melalui integrasi Jikan API.",
+    techStack: ["Web", "API", "Frontend"],
+  },
+  {
+    id: "mk1-promotion-web",
+    title: "Website Mortal Kombat 1 Promotion",
+    period: "2024",
+    category: "Web",
+    description:
+      "Konsep website promosi bertema Mortal Kombat 1 dengan fokus pada tata letak halaman, komposisi visual, dan antarmuka pengguna.",
+    techStack: ["Web", "UI/UX", "Frontend"],
+  },
+] as const;
+
 export const HELD_WORK_NOTE =
   "Proyek Sadare sengaja belum ditampilkan di sini; baru akan dipublikasikan sesudah revisi final selesai dan memperoleh izin pemilik.";
 
@@ -328,19 +447,19 @@ export const ACTIVE_AFFILIATIONS: readonly AffiliationEntry[] = [
     note: "Fokus pada rekayasa web, basis data, interaksi manusia dan komputer, serta grafika interaktif.",
   },
   {
-    entity: "UKM CTS (Caltex Tech Society)",
+    entity: "UKM Caltex Techno Scientist (CTS)",
     role: "Divisi Mobile Programming",
     period: "Aktif",
-    note: "Belajar bersama dan membangun proyek aplikasi lintas platform di lingkungan kampus.",
+    note: "Merancang logistik acara, menyusun dokumentasi strategis, dan membangun proyek aplikasi di Divisi Mobile Programming.",
   },
   {
     entity: "UKM CSIRT PCR",
     role: "Divisi Publikasi",
     period: "Aktif",
-    note: "Menyusun materi visual dan komunikasi edukasi keamanan informasi.",
+    note: "Menyusun materi visual dan komunikasi edukasi keamanan siber serta mempelajari protokol mitigasi insiden.",
   },
   {
-    entity: "Kepanitiaan ISO & PKM",
+    entity: "Panitia ISO & PKM",
     role: "Panitia Kegiatan Kampus",
     period: "Aktif",
     note: "Mendukung operasional, dokumentasi, dan media kegiatan kemahasiswaan.",
@@ -349,10 +468,16 @@ export const ACTIVE_AFFILIATIONS: readonly AffiliationEntry[] = [
 
 export const EDUCATION_AND_EXPERIENCE: readonly AffiliationEntry[] = [
   {
-    entity: "PTPN IV Regional 3",
-    role: "Praktik Kerja Lapangan (PKL)",
+    entity: "PT Perkebunan Nusantara IV Regional 3",
+    role: "Praktik Kerja Lapangan (PKL) — IT Support & Data",
     period: "Agu–Des 2024",
-    note: "Mengenal langsung ritme kerja, dokumentasi, dan kedisiplinan tim di lingkungan operasional perusahaan.",
+    note: "Menangani infrastruktur jaringan, troubleshooting perangkat keras dan lunak, dukungan kerja digital serta data, dan menjaga kelancaran operasional IT harian.",
+  },
+  {
+    entity: "Telkom Sudirman & Telkom Akses",
+    role: "Internship Data Analyst",
+    period: "Riwayat Magang",
+    note: "Menganalisis dataset perusahaan, menyusun visualisasi data interaktif, dan merangkum insight berbasis metrik untuk mendukung evaluasi tim.",
   },
   {
     entity: "SMKN 2 Pekanbaru",
@@ -362,9 +487,39 @@ export const EDUCATION_AND_EXPERIENCE: readonly AffiliationEntry[] = [
   },
 ] as const;
 
+export const COMMITTEE_ARCHIVE: readonly CommitteeRoleEntry[] = [
+  {
+    id: "iso-pcr-2026",
+    role: "Tim Dokum",
+    entity: "ISO PCR 2026",
+    period: "2026",
+    description:
+      "Bertanggung jawab penuh atas pengabadian aset visual, pengeditan media, dan manajemen arsip digital Google Drive untuk dokumentasi resmi acara.",
+    archiveUrl: "https://drive.google.com/drive/folders/1Zmm8MMr9PLgScg2U57c15khWJmDvwigN",
+  },
+  {
+    id: "sts-2026",
+    role: "Tim Dokum",
+    entity: "STS 2026",
+    period: "2026",
+    description:
+      "Melakukan liputan visual secara real-time, menjaga kualitas estetika foto dan video, serta mengelola distribusi media pasca-acara.",
+    archiveUrl:
+      "https://drive.google.com/drive/folders/1Jv1tjotZPXQs2v4lkvLLgCEunofs3Sxy?usp=sharing",
+  },
+  {
+    id: "cyberconnect-2026",
+    role: "Participant / Committee",
+    entity: "CyberConnect CSIRT PCR X ERC UNRI 2026",
+    period: "2026",
+    description:
+      "Berkolaborasi lintas institusi dalam eksekusi acara keamanan siber, mengelola alur komunikasi, dan mendukung kelancaran teknis operasional.",
+  },
+] as const;
+
 export const CERTIFICATES: readonly CertificateEntry[] = [
   {
-    title: "IDCamp 2024",
+    title: "Beasiswa Data Science IDCamp 2024",
     organizer: "Indosat Ooredoo Hutchison · Dicoding",
     year: "2024",
     status: "Tercatat pada arsip pendidikan (nomor kredensial tidak dikarang).",
@@ -372,8 +527,142 @@ export const CERTIFICATES: readonly CertificateEntry[] = [
   {
     title: "Samsung Innovation Campus Batch 8 — Tim SLEKERS",
     organizer: "Samsung Innovation Campus",
-    year: "2025",
-    status: "Keikutsertaan tercatat bersama Tim SLEKERS.",
+    year: "2024",
+    status: "Keikutsertaan tercatat bersama Tim SLEKERS (nomor kredensial tidak dikarang).",
+  },
+] as const;
+
+export const DESIGN_GALLERY: readonly DesignGalleryItem[] = [
+  {
+    id: "design-1",
+    src: "/designs/design-1.webp",
+    alt: "Karya Desain 1 — Poster Vertikal",
+    width: 900,
+    height: 1600,
+    isBanner: false,
+  },
+  {
+    id: "design-2",
+    src: "/designs/design-2.webp",
+    alt: "Karya Desain 2 — Poster Vertikal",
+    width: 900,
+    height: 1600,
+    isBanner: false,
+  },
+  {
+    id: "design-3",
+    src: "/designs/design-3.webp",
+    alt: "Karya Desain 3 — Eksplorasi Grafis",
+    width: 1280,
+    height: 1600,
+    isBanner: false,
+  },
+  {
+    id: "design-4",
+    src: "/designs/design-4.webp",
+    alt: "Karya Desain 4 — Banner Horizontal",
+    width: 1600,
+    height: 512,
+    isBanner: true,
+  },
+  {
+    id: "design-5",
+    src: "/designs/design-5.webp",
+    alt: "Karya Desain 5 — Banner Horizontal",
+    width: 1600,
+    height: 512,
+    isBanner: true,
+  },
+  {
+    id: "design-6",
+    src: "/designs/design-6.webp",
+    alt: "Karya Desain 6 — Poster Vertikal",
+    width: 900,
+    height: 1600,
+    isBanner: false,
+  },
+  {
+    id: "design-7",
+    src: "/designs/design-7.webp",
+    alt: "Karya Desain 7 — Visual Persegi",
+    width: 938,
+    height: 938,
+    isBanner: false,
+  },
+  {
+    id: "design-8",
+    src: "/designs/design-8.webp",
+    alt: "Karya Desain 8 — Tata Letak Panjang",
+    width: 681,
+    height: 1600,
+    isBanner: false,
+  },
+  {
+    id: "design-9",
+    src: "/designs/design-9.webp",
+    alt: "Karya Desain 9 — Elemen Grafis Ringkas",
+    width: 312,
+    height: 294,
+    isBanner: false,
+  },
+] as const;
+
+export const STORY_CHAPTERS: readonly StoryChapter[] = [
+  {
+    id: "smkn2-rpl",
+    step: "01",
+    period: "Fondasi · Lulus",
+    title: "Langkah Awal di RPL SMKN 2 Pekanbaru",
+    paragraphs: [
+      "Perjalanan teknis dimulai dari jurusan Rekayasa Perangkat Lunak (RPL) di SMKN 2 Pekanbaru. Di sana, fondasi pemrograman web, basis data, logika Java, serta eksperimen antarmuka mulai terbentuk.",
+      "Ketertarikan pada estetika UI/UX yang ekspresif mendorong kebiasaan menggabungkan kode yang terstruktur dengan tata letak visual yang nyaman dipandang.",
+    ],
+    visualVariant: "rain",
+    imageSrc: "/scenery/story-pekanbaru-rain.png",
+    imageAlt: "Ilustrasi suasana hujan tenang di Pekanbaru",
+    highlights: ["SMKN 2 Pekanbaru (Lulus)", "Java, PHP & Web Dasar", "Eksplorasi UI/UX"],
+  },
+  {
+    id: "pkl-industri",
+    step: "02",
+    period: "2024 · Pengalaman Lapangan",
+    title: "Belajar Ritme Industri di PTPN IV & Telkom",
+    paragraphs: [
+      "Selama Praktik Kerja Lapangan (PKL) di PT Perkebunan Nusantara IV Regional 3 (Agu–Des 2024), saya menangani infrastruktur jaringan, troubleshooting perangkat keras/lunak, serta dukungan kerja digital harian.",
+      "Kesempatan magang Data Analyst di Telkom Sudirman & Telkom Akses turut melatih kebiasaan membaca dataset perusahaan dan merangkumnya ke visualisasi yang ringkas.",
+    ],
+    visualVariant: "rain",
+    imageSrc: "/scenery/story-pekanbaru-rain.png",
+    imageAlt: "Ilustrasi suasana kerja dan hujan di Pekanbaru",
+    highlights: ["PTPN IV Regional 3", "Telkom Sudirman & Telkom Akses", "IT Support & Data"],
+  },
+  {
+    id: "pcr-kampus",
+    step: "03",
+    period: "2025–2029 · Aktif Sekarang",
+    title: "Teknik Informatika PCR & Komunitas Kampus",
+    paragraphs: [
+      "Kini menempuh studi Teknik Informatika di Politeknik Caltex Riau (2025–2029), mendalami kembali fondasi Python, C++, SQL, pemodelan data, serta rekayasa aplikasi web modern.",
+      "Di luar kelas, saya aktif di UKM Caltex Techno Scientist (CTS) Divisi Mobile Programming, UKM CSIRT PCR Divisi Publikasi, dan Panitia ISO & PKM termasuk peran Tim Dokum pada ISO PCR 2026 serta STS 2026.",
+    ],
+    visualVariant: "campus",
+    imageSrc: "/hero/aby-portrait-clean.png",
+    imageAlt: "Potret kartun Aby Amanullah",
+    highlights: ["Politeknik Caltex Riau", "UKM CTS · Mobile", "UKM CSIRT · Publikasi", "ISO & PKM"],
+  },
+  {
+    id: "studio-craft",
+    step: "04",
+    period: "Sekarang · Pekanbaru",
+    title: "Meracik Web, Data, UI/UX & Motion Secara Jujur",
+    paragraphs: [
+      "Setiap proyek—mulai dari BiteSavr, lab aljabar Proyeksi, hingga pemodelan Star Schema—dibangun agar masalahnya jelas, datanya transparan tanpa angka rekaan, dan antarmukanya mudah dipakai.",
+      "Dari Pekanbaru dengan sentuhan ruang kerja yang tenang ala studio Kyoto, saya terus mengeksplorasi Next.js, TypeScript, WebGL2 ASCII, dan animasi 60fps.",
+    ],
+    visualVariant: "bridge",
+    imageSrc: "/scenery/story-kyoto-bridge.png",
+    imageAlt: "Ilustrasi jembatan tenang bernuansa studio Kyoto",
+    highlights: ["Next.js & TypeScript", "Star Schema & SQL", "Figma & WebGL2", "60fps Motion"],
   },
 ] as const;
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, Pause, Play, Sparkles } from "lucide-react";
+import { ArrowDown, Pause, Play, RotateCcw, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { IDENTITY } from "@/data/profile";
 import { SakuraAsciiBackdrop } from "./SakuraAsciiBackdrop";
@@ -66,7 +66,7 @@ export function AsciiHero() {
           <ArrowDown aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
         </a>
 
-        <div className="flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[rgba(247,244,239,0.82)] p-1 backdrop-blur-md">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[rgba(247,244,239,0.82)] p-1 backdrop-blur-md">
           <button
             aria-label={paused ? "Lanjutkan animasi hero" : "Jeda animasi hero"}
             className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold text-[var(--bg-olive)] transition-colors hover:bg-[var(--bg-stone)]"
@@ -92,6 +92,15 @@ export function AsciiHero() {
           >
             <Sparkles aria-hidden="true" className="h-3 w-3" strokeWidth={1.75} />
             <span>{sceneryMode === "pure-ascii" ? "Latar Sakura" : "ASCII Murni"}</span>
+          </button>
+          <button
+            aria-label="Putar ulang animasi pembuka"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold text-[var(--bg-olive)] transition-colors hover:bg-[var(--bg-stone)] active:scale-[0.97]"
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("aby:replay-intro"))}
+          >
+            <RotateCcw aria-hidden="true" className="h-3 w-3" strokeWidth={1.75} />
+            <span>Putar Intro</span>
           </button>
         </div>
       </div>

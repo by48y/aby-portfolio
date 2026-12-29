@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { AssetAvailabilityProvider } from "@/components/BrandLogo";
+import { OpeningLoader } from "@/components/OpeningLoader";
 import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { getOptionalPublicAssets } from "@/lib/assetCheck";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -74,6 +77,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const optionalAssets = getOptionalPublicAssets();
+
   return (
     <html
       className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
@@ -83,11 +88,14 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Lewati ke konten utama
         </a>
-        <SmoothScrollProvider>
-          <SiteHeader />
-          <PageTransitionShell>{children}</PageTransitionShell>
-          <SiteFooter />
-        </SmoothScrollProvider>
+        <AssetAvailabilityProvider assets={optionalAssets}>
+          <OpeningLoader hasLogoPng={optionalAssets.hasLogoPng} />
+          <SmoothScrollProvider>
+            <SiteHeader hasLogoPng={optionalAssets.hasLogoPng} />
+            <PageTransitionShell>{children}</PageTransitionShell>
+            <SiteFooter hasLogoPng={optionalAssets.hasLogoPng} />
+          </SmoothScrollProvider>
+        </AssetAvailabilityProvider>
       </body>
     </html>
   );

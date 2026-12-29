@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Info, X } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   HELD_WORK_NOTE,
@@ -12,7 +13,9 @@ import {
 } from "@/data/profile";
 import { DataWarehouseDiagram } from "./DataWarehouseDiagram";
 import { MarqueeRibbon } from "./MarqueeRibbon";
+import { RevealOnScroll, StaggerGroup, StaggerItem, TactilePress } from "./MotionPrimitives";
 import { StudioBinderShowcase } from "./StudioBinderShowcase";
+import { TechIcon } from "./TechIcons";
 
 const FILTERS: { key: ProjectFilterKey; label: string }[] = [
   { key: "semua", label: "Semua" },
@@ -171,7 +174,7 @@ export function HomeShowcaseExperience() {
       >
         <div className="mx-auto max-w-[1260px] px-5 sm:px-8">
           {/* Asymmetric Editorial Top Header (Exact Arilla Calm Proportion) */}
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <RevealOnScroll className="flex flex-col justify-between gap-6 md:flex-row md:items-end" y={14}>
             <h2
               className="font-display text-[clamp(3rem,7.2vw,6.2rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.045em] text-[var(--bg-olive)]"
               id="project-heading"
@@ -179,93 +182,128 @@ export function HomeShowcaseExperience() {
               PROJECT
             </h2>
             <p className="max-w-[38ch] text-base leading-relaxed text-[var(--ink-secondary)]">
-              Lima proyek nyata yang saya rancang dan bangun — klik kartu mana saja untuk membaca
-              detail, peran, serta bahasa dan alat yang digunakan.
+              Lima proyek pilihan yang saya rancang dan bangun — klik kartu mana saja untuk
+              membaca detail, peran, serta bahasa dan alat yang digunakan.
             </p>
-          </div>
+          </RevealOnScroll>
 
           {/* Segmented Pill Filter Bar */}
-          <div className="mt-10 inline-flex flex-wrap items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5">
-            {FILTERS.map((f) => {
-              const count =
-                f.key === "semua"
-                  ? PROJECTS.length
-                  : PROJECTS.filter((p) => p.filterKey === f.key).length;
-              const selected = filter === f.key;
-              return (
-                <button
-                  key={f.key}
-                  aria-pressed={selected}
-                  className={`relative inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors sm:text-sm ${
-                    selected
-                      ? "text-[var(--bg-olive)]"
-                      : "text-[var(--ink-secondary)] hover:text-[var(--bg-olive)]"
-                  }`}
-                  type="button"
-                  onClick={() => setFilter(f.key)}
-                >
-                  {selected && (
-                    <motion.span
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-[var(--bg-paper)] shadow-sm"
-                      layoutId={prefersReduced ? undefined : "project-filter-pill"}
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    />
-                  )}
-                  <span className="relative z-10">{f.label}</span>
-                  <span className="font-code relative z-10 text-[11px] opacity-65">{count}</span>
-                </button>
-              );
-            })}
-          </div>
+          <RevealOnScroll delay={0.05} y={10}>
+            <div className="mt-10 inline-flex flex-wrap items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5">
+              {FILTERS.map((f) => {
+                const count =
+                  f.key === "semua"
+                    ? PROJECTS.length
+                    : PROJECTS.filter((p) => p.filterKey === f.key).length;
+                const selected = filter === f.key;
+                return (
+                  <button
+                    key={f.key}
+                    aria-pressed={selected}
+                    className={`relative inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors sm:text-sm ${
+                      selected
+                        ? "text-[var(--bg-olive)]"
+                        : "text-[var(--ink-secondary)] hover:text-[var(--bg-olive)]"
+                    }`}
+                    type="button"
+                    onClick={() => setFilter(f.key)}
+                  >
+                    {selected && (
+                      <motion.span
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-full bg-[var(--bg-paper)] shadow-sm"
+                        layoutId={prefersReduced ? undefined : "project-filter-pill"}
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                    <span className="relative z-10">{f.label}</span>
+                    <span className="font-code relative z-10 text-[11px] opacity-65">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </RevealOnScroll>
 
-          {/* Clean 2-Column Symmetric Card Grid (Zero Clutter) */}
-          <div className="mt-10 grid gap-x-8 gap-y-11 md:grid-cols-2">
+          {/* Clean 2-Column Symmetric Card Grid */}
+          <StaggerGroup
+            key={filter}
+            className="mt-10 grid gap-x-8 gap-y-11 md:grid-cols-2"
+            staggerDelay={0.07}
+          >
             {filteredProjects.map((project) => (
-              <motion.article
-                key={project.id}
-                className="group"
-                layout={!prefersReduced}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <button
-                  aria-label={`Buka detail proyek ${project.title}`}
-                  className="block w-full text-left"
-                  type="button"
-                  onClick={() => setSelectedProjectId(project.id)}
-                >
-                  <ProjectLaptopMockup project={project} />
-
-                  <div className="mt-4 flex items-center justify-between gap-4 px-1">
-                    <div className="min-w-0">
-                      <h3 className="font-display truncate text-xl font-bold tracking-tight text-[var(--bg-olive)] sm:text-2xl">
-                        {project.title}
-                      </h3>
-                      <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
-                        {project.categories[0]}, {project.year} · {project.stack.slice(0, 3).join(", ")}
-                      </p>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--bg-olive)] transition-colors group-hover:border-[var(--bg-olive)] group-hover:bg-[var(--bg-olive)] group-hover:text-[var(--bg-paper)]"
+              <StaggerItem key={project.id} pop>
+                <article className="group">
+                  <TactilePress>
+                    <button
+                      aria-label={`Buka detail proyek ${project.title}`}
+                      className="block w-full text-left"
+                      type="button"
+                      onClick={() => setSelectedProjectId(project.id)}
                     >
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-                    </span>
-                  </div>
-                </button>
-              </motion.article>
+                      <ProjectLaptopMockup project={project} />
+
+                      <div className="mt-4 flex items-start justify-between gap-4 px-1">
+                        <div className="min-w-0">
+                          <h3 className="font-display truncate text-xl font-bold tracking-tight text-[var(--bg-olive)] sm:text-2xl">
+                            {project.title}
+                          </h3>
+                          <p className="mt-0.5 text-sm text-[var(--ink-muted)]">
+                            {project.categories[0]} · {project.year}
+                          </p>
+                          <div className="mt-2.5 flex flex-wrap gap-1.5">
+                            {project.stack.slice(0, 3).map((tech) => (
+                              <span
+                                key={tech}
+                                className="tag-chip font-code inline-flex items-center gap-1.5 !py-1 !text-[11px]"
+                              >
+                                <TechIcon className="h-3 w-3" name={tech} />
+                                <span>{tech}</span>
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--bg-olive)] transition-colors group-hover:border-[var(--bg-olive)] group-hover:bg-[var(--bg-olive)] group-hover:text-[var(--bg-paper)]"
+                        >
+                          <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                        </span>
+                      </div>
+                    </button>
+                  </TactilePress>
+                </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
+
+          {/* CTA to full 13-project archive & Design Gallery */}
+          <RevealOnScroll
+            className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 py-4 sm:px-6"
+            delay={0.05}
+            y={12}
+          >
+            <p className="text-sm text-[var(--ink-secondary)]">
+              Jelajahi seluruh 13 proyek termasuk arsip awal (2024) dan koleksi 9 karya desain grafis.
+            </p>
+            <TactilePress>
+              <Link className="btn-primary !min-h-[44px] !px-5 !text-sm" href="/karya">
+                <span>Lihat seluruh 13 proyek &amp; Galeri Desain</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
+            </TactilePress>
+          </RevealOnScroll>
 
           {/* Subtle Transparent Curation Footnote for Sadare */}
-          <p className="mt-14 flex items-start gap-2.5 border-t border-[var(--border-subtle)] pt-6 text-xs leading-relaxed text-[var(--ink-muted)]">
-            <Info
-              aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-berry)]"
-              strokeWidth={1.75}
-            />
-            <span>{HELD_WORK_NOTE}</span>
-          </p>
+          <RevealOnScroll delay={0.08} y={10}>
+            <p className="mt-10 flex items-start gap-2.5 border-t border-[var(--border-subtle)] pt-6 text-xs leading-relaxed text-[var(--ink-muted)]">
+              <Info
+                aria-hidden="true"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-berry)]"
+                strokeWidth={1.75}
+              />
+              <span>{HELD_WORK_NOTE}</span>
+            </p>
+          </RevealOnScroll>
         </div>
       </section>
 
@@ -335,8 +373,16 @@ export function HomeShowcaseExperience() {
                     </div>
                     <div className="grid grid-cols-12 gap-2 py-3">
                       <dt className="col-span-4 text-[var(--ink-muted)]">Bahasa &amp; Alat</dt>
-                      <dd className="col-span-8 font-medium text-[var(--bg-olive)]">
-                        {selectedProject.stack.join(", ")}
+                      <dd className="col-span-8 flex flex-wrap gap-1.5 font-medium text-[var(--bg-olive)]">
+                        {selectedProject.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="tag-chip font-code inline-flex items-center gap-1.5 !py-1 !text-[11px]"
+                          >
+                            <TechIcon className="h-3 w-3" name={tech} />
+                            <span>{tech}</span>
+                          </span>
+                        ))}
                       </dd>
                     </div>
                   </dl>
