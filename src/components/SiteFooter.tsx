@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUp, Check, Copy, Mail } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { IDENTITY, NAV_ROUTES } from "@/data/profile";
+import { IDENTITY } from "@/data/profile";
 import { SakuraAsciiBackdrop } from "./SakuraAsciiBackdrop";
+import { Sculpted3DText } from "./Sculpted3DText";
+import { GitHubIcon, InstagramIcon, LinkedInIcon } from "./SocialIcons";
 
 export function SiteFooter() {
   const [copied, setCopied] = useState(false);
@@ -20,82 +22,90 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-      {/* Scenic Tokyo Sakura ASCII Closing Band (Ref 3 lush closing + Aby's ASCII world) */}
+    <footer
+      className="relative flex min-h-[78svh] flex-col justify-between overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
+      id="kontak"
+    >
+      {/* Full-Bleed Tokyo Sakura Riverside Live ASCII Backdrop (Full-Circle Closing World) */}
       <SakuraAsciiBackdrop mode="hybrid" />
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 py-16 sm:px-8 lg:py-20">
-        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-          <div className="max-w-xl">
-            <h2 className="font-display text-[clamp(2.4rem,6vw,4.6rem)] font-bold leading-[0.95] tracking-[-0.035em] text-[var(--bg-olive)]">
-              Terima kasih sudah berkunjung.
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Studio digital satu orang milik {IDENTITY.name} di {IDENTITY.city}. Mahasiswa{" "}
-              {IDENTITY.major} {IDENTITY.institution} ({IDENTITY.studyPeriod}).
+      <div aria-hidden="true" className="h-12 shrink-0" />
+
+      {/* Centerpiece: Sculpted 3D "terima kasih" + Floating Dark-Olive Contact Pill */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 py-10 sm:px-8">
+        <div className="h-[180px] w-full max-w-[980px] sm:h-[250px] lg:h-[290px]">
+          <Sculpted3DText
+            ariaLabel="Tipografi 3D terima kasih pada penutup portofolio Aby Amanullah"
+            text="terima kasih"
+            variant="footer"
+          />
+        </div>
+
+        {/* Translucent Dark-Olive Contact Pill (Exact Arilla Calm Contact Bar in Aby's Palette) */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 rounded-full border border-[rgba(247,244,239,0.22)] bg-[rgba(24,28,6,0.88)] px-5 py-3 text-[var(--bg-paper)] shadow-[0_18px_44px_rgba(22,25,5,0.28)] backdrop-blur-md sm:gap-5 sm:px-7">
+          <div className="text-left">
+            <p className="text-[11px] font-medium text-[var(--ink-on-dark-muted)]">Kirim pesan</p>
+            <p className="font-display text-sm font-bold text-[var(--bg-paper)] sm:text-base">
+              {IDENTITY.email}
             </p>
           </div>
 
-          {/* Ref 3 Bottom Dark Translucent Pill Bar holding Email + Copy + Socials */}
-          <div className="flex flex-wrap items-center gap-2 rounded-3xl border border-[rgba(247,244,239,0.2)] bg-[rgba(30,34,4,0.9)] p-2.5 text-[var(--bg-paper)] shadow-lg backdrop-blur-md">
-            <button
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[rgba(247,244,239,0.12)] px-4 text-xs font-semibold text-[var(--bg-paper)] transition-colors hover:bg-[var(--bg-olive-mid)]"
-              type="button"
-              onClick={copyEmail}
-            >
-              {copied ? (
-                <Check aria-hidden="true" className="h-4 w-4 text-[var(--bg-paper)]" strokeWidth={1.75} />
-              ) : (
-                <Copy aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-              )}
-              <span className="break-all">{copied ? "Email tersalin" : IDENTITY.email}</span>
-            </button>
-            <a
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-3.5 text-xs font-semibold text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--bg-paper)]"
-              href={IDENTITY.links.github}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </a>
-            <a
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-3.5 text-xs font-semibold text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--bg-paper)]"
-              href={IDENTITY.links.linkedin}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <span>LinkedIn</span>
-              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </a>
-            <a
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-3.5 text-xs font-semibold text-[var(--ink-on-dark-muted)] transition-colors hover:text-[var(--bg-paper)]"
-              href={IDENTITY.links.instagram}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <span>Instagram</span>
-              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </a>
+          <button
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--border-on-dark)] bg-[rgba(247,244,239,0.12)] px-4 text-xs font-semibold text-[var(--bg-paper)] transition-colors hover:bg-[var(--bg-paper)] hover:text-[var(--bg-olive-deep)]"
+            type="button"
+            onClick={copyEmail}
+          >
+            {copied ? (
+              <Check aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+            ) : (
+              <Copy aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+            )}
+            <span>{copied ? "Tersalin" : "Salin"}</span>
+          </button>
+
+          <div className="flex items-center gap-2">
+            {[
+              { label: "GitHub", href: IDENTITY.links.github, icon: <GitHubIcon />, ext: true },
+              { label: "LinkedIn", href: IDENTITY.links.linkedin, icon: <LinkedInIcon />, ext: true },
+              { label: "Instagram", href: IDENTITY.links.instagram, icon: <InstagramIcon />, ext: true },
+              { label: "Email", href: IDENTITY.links.email, icon: <Mail aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />, ext: false },
+            ].map(({ label, href, icon, ext }) => (
+              <a
+                key={label}
+                aria-label={label}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-paper)] text-[var(--bg-olive-deep)] transition-transform hover:scale-105"
+                href={href}
+                rel={ext ? "noreferrer" : undefined}
+                target={ext ? "_blank" : undefined}
+                title={label}
+              >
+                {icon}
+              </a>
+            ))}
           </div>
         </div>
+      </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--ink-secondary)] sm:flex-row sm:items-center sm:justify-between">
-          <nav aria-label="Navigasi footer" className="flex flex-wrap gap-x-5 gap-y-2">
-            {NAV_ROUTES.map((route) => (
-              <Link
-                key={route.href}
-                className="font-medium transition-colors hover:text-[var(--accent-berry)]"
-                href={route.href}
-              >
-                {route.label}
-              </Link>
-            ))}
-          </nav>
-          <p>
-            © {new Date().getFullYear()} {IDENTITY.name} · {IDENTITY.city}
-          </p>
+      {/* Minimal 3-Item Bottom Strip */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 pb-6 pt-4 text-xs font-semibold text-[var(--bg-olive)] sm:px-8">
+        <span>
+          Portofolio {new Date().getFullYear()} · {IDENTITY.name}
+        </span>
+        <div className="flex items-center gap-4">
+          <Link className="hover:text-[var(--accent-berry)]" href="/karya">
+            Arsip Karya
+          </Link>
+          <Link className="hover:text-[var(--accent-berry)]" href="/tentang">
+            Profil Lengkap
+          </Link>
         </div>
+        <a
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[rgba(247,244,239,0.85)] px-3.5 py-1.5 backdrop-blur-sm transition-colors hover:bg-[var(--bg-olive)] hover:text-[var(--bg-paper)]"
+          href="#beranda"
+        >
+          <span>Kembali ke atas</span>
+          <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.75} />
+        </a>
       </div>
     </footer>
   );

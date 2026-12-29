@@ -1,30 +1,22 @@
-# Aby Amanullah — Tokyo Ink & Botanical Olive 3D Portfolio (`v7`)
+# Aby Amanullah — Tokyo Sakura 3D & Kyoto Studio Desk Portfolio (`v9`)
 
-Portofolio studio digital satu orang milik **Aby Amanullah**, mahasiswa Teknik Informatika **Politeknik Caltex Riau** (2025–2029), Pekanbaru — **Web Developer, UI Designer, Motion Builder**.
+Portofolio bersih, tenang, dan to the point milik **Aby Amanullah**, mahasiswa Teknik Informatika **Politeknik Caltex Riau** (2025–2029), Pekanbaru — **Web Developer · UI Designer · Motion Builder**.
 
-Portofolio ini menampilkan karya nyata, arsitektur sistem, dan cara berpikir tanpa penawaran paket jasa, DP, atau daftar harga.
+## Arsitektur 4 Babak (Tenang & Tidak Rusuh)
 
-## Sorotan Arsitektur v7
-
-- **Palet Maskulin Tokyo Ink & Botanical Olive** (~92% Whitewash / Stone / Deep Moss Olive + ~8% aksen Sakura Crimson terkendali):
-  - `Whitewash` (`#EBE7E2`) & `Alabaster Paper` (`#F7F4EF`) — kanvas plaster terang dan lembar studio
-  - `Architectural Stone` (`#DFD9CE`) — bingkai proyek Full HD dan alas drafting grid
-  - `Deep Moss Olive` (`#252A08`) & `Olive Deep` (`#161905`) — tinta utama, kartu ID gelap, dan panggung 3D
-  - `Sakura Seal Crimson` (`#B33E64` / `#8A2949`) — aksen minimalis seperlunya pada titik status, kilau kursor ASCII, dan cincin 3D
-- **Hero Poster Arsitektural & 3-Zone Studio Command Deck**:
-  - Latar belakang pemandangan **Tokyo Sakura Riverside ASCII** real-time ([SakuraAsciiBackdrop.tsx](src/components/SakuraAsciiBackdrop.tsx)).
-  - Judul display penuh melintasi horizon dipasangkan dengan 3 kolom seimbang: manifesto & kapabilitas, **Potret 3D ASCII WebGL2 Aby** dalam bingkai spesimen arsitektural, serta **Pratinjau Karya Langsung Interaktif** (BiteSavr, Proyeksi, Data Warehouse) langsung di dalam Hero.
-- **Karya Nyata Menggantikan Monolit Abstrak**:
-  - Galeri Full HD (`1920×1080`) untuk BiteSavr dan Proyeksi + indeks interaktif seluruh 5 karya nyata yang langsung memutar dan mengubah bentuk objek 3D Three.js r188 sesuai proyek aktif.
-- **Meja Studio Arsitektural (`StudioBinderShowcase.tsx`)**:
-  - Folder 4-tab berklip (`Profil`, `Aktif PCR`, `Riwayat`, `Sertifikat`), kartu pas ID studio dark-olive 3D flip, dan matriks bahasa serta perangkat kerja.
-- **5 Halaman Penuh (Next.js App Router)** dengan redirect 308 permanen (`/about` → `/tentang`, `/portfolio` → `/karya`, `/contact` → `/kontak`).
-
-## Stack Utama
-
-- Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS v4
-- WebGL2 Instanced ASCII Shader (`src/components/AsciiHero.tsx`) + Real-Time Tokyo Sakura ASCII (`src/components/SakuraAsciiBackdrop.tsx`)
-- Three.js r188 + GSAP ScrollTrigger (`@gsap/react`) + Lenis + Framer Motion
+1. **`#beranda` — Full-Bleed Tokyo Sakura ASCII + Tipografi 3D `Portofolio`**:
+   - Latar promenade sungai Tokyo bermekaran sakura dirender real-time sebagai ASCII berwarna (`src/components/SakuraAsciiBackdrop.tsx`), dipadukan huruf 3D pahatan Three.js r188 **`Portofolio`** dengan bevel keramik + Deep Moss Olive yang bereaksi terhadap kursor & klik (`src/components/Sculpted3DText.tsx`).
+   - Navigasi melayang **Dynamic Island** (`src/components/SiteHeader.tsx`) yang menyusut jadi pil progres gulir melingkar saat berpindah bagian.
+2. **`#tentang` — Meja Studio Kyoto (`src/components/StudioBinderShowcase.tsx`)**:
+   - Latar meja linen-kayu moss-olive (`public/scenery/studio-desk-fhd.webp`) menampung 3 objek utama yang teratur:
+     - **Folder 4-Tab Berklip**: `Profil`, `Pendidikan` (PCR aktif vs riwayat PKL PTPN IV & SMKN 2 RPL), `Keahlian` (bahasa pemrograman, framework, data & motion lengkap), dan `Sertifikat`.
+     - **Kartu Lanyard Studio ID Dark-Olive**: bisa digeser berayun & dibalik 3D 180°, dilengkapi salin email satu klik.
+     - **Potret 3D ASCII WebGL2 Aby** (`src/components/AsciiPortraitDeskUnit.tsx`): model ASCII wajah kartun Aby yang disetujui tetap interaktif (parallax & pecah kursor) di sisi kanan meja.
+3. **Pita Marquee Miring & `#project` — Galeri Editorial Bersih + Modal Detail (`src/components/HomeShowcaseExperience.tsx`)**:
+   - Header asimetris **`PROJECT`**, filter kategori beranimasi (`Semua 5`, `Website & UI 2`, `Data 2`, `Infrastruktur 1`), dan grid 2 kolom mockup laptop Full HD (`1920×1080`) yang bersih.
+   - Klik kartu membuka modal lembar detail penuh berisi tabel metadata 4 baris (`Bidang`, `Tahun`, `Peran`, `Bahasa & Alat`), narasi tantangan & eksekusi, tautan GitHub, serta navigasi `Project berikutnya`.
+4. **`#kontak` — Penutup Tokyo Sakura ASCII + Tipografi 3D `terima kasih` (`src/components/SiteFooter.tsx`)**:
+   - Tipografi 3D `terima kasih` + pil kontak kaca dark-olive (`aby25ti@mahasiswa.pcr.ac.id`, tombol Salin, GitHub, LinkedIn, Instagram, Email).
 
 ## Menjalankan Secara Lokal
 

@@ -50,17 +50,25 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     };
     mq.addEventListener("change", onReducedMotionChange);
 
-    // Smooth in-page hash anchor navigation coordinated through Lenis
+    // Smooth in-page hash anchor navigation coordinated through Lenis (supports #id and /#id on home)
     const onAnchorClick = (event: MouseEvent) => {
       const target = (event.target as HTMLElement | null)?.closest("a");
       if (!target) return;
       const href = target.getAttribute("href");
-      if (!href || !href.startsWith("#") || href.length <= 1) return;
-      const dest = document.getElementById(href.slice(1));
+      if (!href) return;
+      let hashId = "";
+      if (href.startsWith("#") && href.length > 1) {
+        hashId = href.slice(1);
+      } else if (href.startsWith("/#") && href.length > 2 && window.location.pathname === "/") {
+        hashId = href.slice(2);
+      } else {
+        return;
+      }
+      const dest = document.getElementById(hashId);
       if (!dest) return;
       event.preventDefault();
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(dest, { offset: -84 });
+        lenisRef.current.scrollTo(dest, { offset: hashId === "beranda" ? 0 : -24 });
       } else {
         dest.scrollIntoView({ behavior: "auto" });
       }

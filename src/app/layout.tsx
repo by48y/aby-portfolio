@@ -37,12 +37,12 @@ export const metadata: Metadata = {
     template: "%s · Aby Amanullah",
   },
   description:
-    "Portofolio multi-halaman Aby Amanullah, mahasiswa Teknik Informatika Politeknik Caltex Riau, Pekanbaru. Karya website, dashboard data, UI/UX, dan gerak 3D interaktif.",
+    "Portofolio Aby Amanullah, mahasiswa Teknik Informatika Politeknik Caltex Riau, Pekanbaru. Karya nyata website, dashboard data, UI/UX, dan motion dengan Next.js, TypeScript, Laravel, Python, dan SQL.",
   authors: [{ name: "Aby Amanullah", url: "https://github.com/by48y" }],
   openGraph: {
     title: "Aby Amanullah — Web Developer, UI Designer, Motion Builder",
     description:
-      "Studio digital satu orang di Pekanbaru: wajah 3D ASCII, monolit scroll Three.js, studi kasus nyata, dan cara berpikir desain.",
+      "Karya nyata, bahasa pemrograman, keahlian Web/UI/Data/Motion, dan profil Aby Amanullah — Politeknik Caltex Riau, Pekanbaru.",
     url: SITE_URL,
     siteName: "Aby Amanullah",
     locale: "id_ID",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Portofolio Aby Amanullah dengan pemandangan Tokyo Sakura ASCII dan potret 3D ASCII",
+        alt: "Portofolio Aby Amanullah — Tokyo Sakura ASCII & Potret 3D ASCII",
       },
     ],
   },

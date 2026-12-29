@@ -1,61 +1,29 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Award } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
 import {
   ACTIVE_AFFILIATIONS,
   CERTIFICATES,
+  CORE_SKILLS,
   EDUCATION_AND_EXPERIENCE,
   IDENTITY,
+  TECH_STACK_DESIGN_DATA,
+  TECH_STACK_FRAMEWORKS,
   TECH_STACK_LANGUAGES,
-  TECH_STACK_TOOLS,
 } from "@/data/profile";
-import { ScrollSculptureStage } from "./ScrollSculptureStage";
-import { SculptureWorkbench } from "./SculptureWorkbench";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function TentangExperience() {
-  const pageRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<number>(0);
-  const [paused, setPaused] = useState(false);
-
-  useGSAP(
-    () => {
-      const container = pageRef.current;
-      if (!container) return;
-
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        ScrollTrigger.create({
-          trigger: container,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: true,
-          onUpdate: (self) => {
-            progressRef.current = self.progress;
-          },
-        });
-      });
-
-      return () => mm.revert();
-    },
-    { scope: pageRef }
-  );
-
   return (
-    <div ref={pageRef} className="bg-[var(--bg-canvas)] pb-20 pt-28 sm:pt-32">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-        <section className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-7">
-            <h1 className="font-display text-[clamp(2.4rem,6vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[var(--bg-olive)]">
+    <div className="bg-[var(--bg-canvas)] pb-20 pt-28 sm:pt-32">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+        <section className="grid items-center gap-8 md:grid-cols-12">
+          <div className="min-w-0 md:col-span-8">
+            <h1 className="font-display text-[clamp(2.4rem,6vw,4.4rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[var(--bg-olive)]">
               Tentang Aby Amanullah.
             </h1>
-            <div className="mt-5 max-w-[58ch] space-y-3 text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
+            <div className="mt-4 max-w-[58ch] space-y-3 text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
               {IDENTITY.story.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -67,67 +35,95 @@ export function TentangExperience() {
             </div>
           </div>
 
-          <div className="min-w-0 lg:col-span-5">
-            <div className="surface-olive overflow-hidden">
-              <div className="flex items-center justify-between border-b border-[var(--border-on-dark)] px-5 py-3.5">
-                <span className="font-display text-sm font-semibold text-[var(--bg-paper)]">
-                  Studio Gyroscope 3D
-                </span>
-                <span className="text-xs text-[var(--ink-on-dark-muted)]">Scroll-reaktif</span>
-              </div>
-              <div className="h-[300px] w-full sm:h-[340px]">
-                <ScrollSculptureStage
-                  ariaLabel="Giroskop 3D tiga cincin konsentris yang berputar mengikuti scroll halaman Tentang"
-                  mode="gyroscope"
-                  paused={paused}
-                  progressRef={progressRef}
+          <div className="md:col-span-4">
+            <div className="surface-paper mx-auto max-w-[260px] overflow-hidden border-[var(--border-strong)] p-3">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[var(--bg-canvas)]">
+                <Image
+                  alt="Potret kartun Aby Amanullah"
+                  className="object-contain p-2"
+                  fill
+                  sizes="240px"
+                  src="/hero/aby-portrait-clean.png"
                 />
               </div>
-              <SculptureWorkbench
-                helperText="Giroskop mengikuti progres gulir & tarikan kursor"
-                paused={paused}
-                onTogglePause={() => setPaused((p) => !p)}
-              />
+              <p className="font-code mt-2.5 text-center text-xs font-semibold text-[var(--bg-olive)]">
+                {IDENTITY.name} · {IDENTITY.city}
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Verified Tech Stack from v3.4.0 + Modern Web Stack */}
-        <section aria-labelledby="stack-heading" className="surface-paper mt-14 p-6 sm:p-8">
-          <h2
-            className="font-display text-xl font-bold text-[var(--bg-olive)]"
-            id="stack-heading"
-          >
-            Bahasa &amp; Perangkat yang Dipakai
-          </h2>
-          <div className="mt-5 grid gap-6 md:grid-cols-2">
-            <div>
-              <p className="text-xs font-semibold text-[var(--bg-olive-mid)]">Bahasa Pemrograman</p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {TECH_STACK_LANGUAGES.map((lang) => (
-                  <span key={lang} className="tag-chip font-code !text-xs">
-                    {lang}
-                  </span>
-                ))}
+        {/* Keahlian & Bahasa Pemrograman */}
+        <section aria-labelledby="keahlian-tentang-heading" className="mt-14" id="keahlian">
+          <div className="surface-paper p-6 sm:p-8">
+            <h2
+              className="font-display text-2xl font-bold text-[var(--bg-olive)]"
+              id="keahlian-tentang-heading"
+            >
+              Bahasa Pemrograman &amp; Perangkat Kerja
+            </h2>
+            <div className="mt-5 grid gap-6 md:grid-cols-3">
+              <div>
+                <p className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
+                  BAHASA PEMROGRAMAN
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {TECH_STACK_LANGUAGES.map((lang) => (
+                    <span key={lang} className="tag-chip font-code !text-xs">
+                      {lang}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
+                  FRAMEWORK &amp; WEB
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {TECH_STACK_FRAMEWORKS.map((fw) => (
+                    <span key={fw} className="tag-chip font-code !text-xs">
+                      {fw}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
+                  DATA, DESAIN &amp; MOTION
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {TECH_STACK_DESIGN_DATA.map((tool) => (
+                    <span key={tool} className="tag-chip font-code !text-xs">
+                      {tool}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-            <div>
-              <p className="text-xs font-semibold text-[var(--bg-olive)]">
-                Framework, 3D &amp; Desain
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {TECH_STACK_TOOLS.map((tool) => (
-                  <span key={tool} className="tag-chip font-code !text-xs">
-                    {tool}
-                  </span>
-                ))}
-              </div>
+
+            <div className="mt-7 grid gap-4 border-t border-[var(--border-subtle)] pt-6 sm:grid-cols-2">
+              {CORE_SKILLS.map((skill) => (
+                <div
+                  key={skill.id}
+                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5"
+                >
+                  <p className="font-code text-xs font-semibold text-[var(--bg-olive-mid)]">
+                    {skill.name}
+                  </p>
+                  <h3 className="font-display mt-1 text-lg font-bold text-[var(--bg-olive)]">
+                    {skill.headline}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {skill.deliverable}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* Strict Separation: Aktif Sekarang vs Riwayat Pendidikan & PKL */}
-        <section aria-labelledby="affiliations-heading" className="mt-14 grid gap-8 lg:grid-cols-12">
+        <section aria-labelledby="affiliations-heading" className="mt-12 grid gap-8 lg:grid-cols-12">
           <h2 className="sr-only" id="affiliations-heading">
             Aktivitas Sekarang dan Riwayat Pendidikan
           </h2>
@@ -135,7 +131,9 @@ export function TentangExperience() {
           <div className="surface-olive min-w-0 p-6 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-on-dark)] pb-4">
               <div>
-                <p className="text-xs font-semibold text-[var(--ink-on-dark-muted)]">Aktif Sekarang</p>
+                <p className="text-xs font-semibold text-[var(--ink-on-dark-muted)]">
+                  Aktif Sekarang
+                </p>
                 <h3 className="font-display mt-1 text-2xl font-bold text-[var(--bg-paper)]">
                   Kampus, UKM &amp; Kepanitiaan
                 </h3>
@@ -152,10 +150,8 @@ export function TentangExperience() {
                     </h4>
                     <span className="tag-chip-dark">{item.period}</span>
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-[var(--bg-stone)]">
-                    {item.role}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
+                  <p className="mt-1 text-sm font-semibold text-[var(--bg-stone)]">{item.role}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
                     {item.note}
                   </p>
                 </article>
@@ -169,7 +165,7 @@ export function TentangExperience() {
                 Riwayat (Bukan Afiliasi Aktif)
               </p>
               <h3 className="font-display mt-1 text-2xl font-bold text-[var(--bg-olive)]">
-                Pendidikan &amp; Pengalaman PKL
+                Pendidikan &amp; PKL
               </h3>
             </div>
 
@@ -187,7 +183,7 @@ export function TentangExperience() {
                   <p className="mt-1 text-sm font-semibold text-[var(--ink-primary)]">
                     {item.role}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {item.note}
                   </p>
                 </article>
@@ -197,15 +193,15 @@ export function TentangExperience() {
         </section>
 
         {/* Verified Certificates */}
-        <section aria-labelledby="certificates-heading" className="mt-16">
+        <section aria-labelledby="certificates-heading" className="mt-14">
           <h2
-            className="font-display text-3xl font-bold text-[var(--bg-olive)]"
+            className="font-display text-2xl font-bold text-[var(--bg-olive)] sm:text-3xl"
             id="certificates-heading"
           >
             Sertifikat &amp; Program Tercatat
           </h2>
 
-          <div className="mt-7 grid gap-5 md:grid-cols-2">
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
             {CERTIFICATES.map((cert) => (
               <article key={cert.title} className="surface-paper flex items-start gap-4 p-6">
                 <span
@@ -224,7 +220,7 @@ export function TentangExperience() {
                   <h3 className="font-display mt-1 text-xl font-bold text-[var(--bg-olive)]">
                     {cert.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {cert.status}
                   </p>
                 </div>
@@ -234,11 +230,11 @@ export function TentangExperience() {
         </section>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-8">
-          <Link className="btn-secondary" href="/cara-kerja">
-            Kembali ke Cara Kerja
+          <Link className="btn-secondary" href="/karya">
+            Kembali ke Karya
           </Link>
           <Link className="btn-primary" href="/kontak">
-            <span>Buka Halaman Kontak</span>
+            <span>Hubungi Aby</span>
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
           </Link>
         </div>

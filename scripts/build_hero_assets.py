@@ -464,7 +464,7 @@ def build_og_image(ascii_img: Image.Image) -> None:
     draw.text((64, 212), "AMANULLAH", fill=(37, 42, 8), font=f_title)
     draw.text((64, 322), "Web Developer, UI Designer, Motion Builder", fill=(76, 87, 32), font=f_role)
     draw.text((64, 370), "Politeknik Caltex Riau · Teknik Informatika", fill=(37, 42, 8), font=f_body)
-    draw.text((64, 404), "3D ASCII · Tokyo Sakura ASCII · Three.js & GSAP", fill=(74, 78, 36), font=f_body)
+    draw.text((64, 404), "Next.js · TypeScript · Laravel · Python · SQL · WebGL2", fill=(74, 78, 36), font=f_body)
     draw.rectangle([(64, 492), (176, 496)], fill=(37, 42, 8))
     draw.text((64, 522), "PEKANBARU  /  GITHUB.COM/BY48Y  /  ABY-PORTFOLIO", fill=(37, 42, 8), font=f_meta)
 
