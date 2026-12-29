@@ -181,9 +181,8 @@ export function HomeShowcaseExperience() {
             >
               PROJECT
             </h2>
-            <p className="max-w-[38ch] text-base leading-relaxed text-[var(--ink-secondary)]">
-              Lima proyek pilihan yang saya rancang dan bangun — klik kartu mana saja untuk
-              membaca detail, peran, serta bahasa dan alat yang digunakan.
+            <p className="max-w-[34ch] text-base leading-relaxed text-[var(--ink-secondary)]">
+              Klik kartu untuk melihat detail, peran, dan stack proyek.
             </p>
           </RevealOnScroll>
 
@@ -282,12 +281,12 @@ export function HomeShowcaseExperience() {
             delay={0.05}
             y={12}
           >
-            <p className="text-sm text-[var(--ink-secondary)]">
-              Jelajahi seluruh 13 proyek termasuk arsip awal (2024) dan koleksi 9 karya desain grafis.
+            <p className="text-sm font-medium text-[var(--ink-secondary)]">
+              Arsip lengkap: 13 proyek &amp; 9 karya grafis.
             </p>
             <TactilePress>
               <Link className="btn-primary !min-h-[44px] !px-5 !text-sm" href="/karya">
-                <span>Lihat seluruh 13 proyek &amp; Galeri Desain</span>
+                <span>Buka Arsip Lengkap</span>
                 <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
               </Link>
             </TactilePress>

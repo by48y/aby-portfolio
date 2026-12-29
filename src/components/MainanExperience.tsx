@@ -10,7 +10,6 @@ import {
   RotateCcw,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
   Trophy,
 } from "lucide-react";
 import Link from "next/link";
@@ -903,17 +902,12 @@ export function MainanExperience() {
     <div className="bg-[var(--bg-canvas)] pb-20 pt-28 sm:pt-32">
       <div className="mx-auto max-w-[1040px] px-5 sm:px-8">
         <RevealOnScroll y={12}>
-          <header className="max-w-[66ch]">
-            <p className="font-code inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent-berry)]">
-              <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
-              <span>Eksperimen Interaktif · Informatika &amp; Logika</span>
-            </p>
-            <h1 className="font-display mt-2 text-[clamp(2.2rem,5.5vw,4rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[var(--bg-olive)]">
+          <header className="max-w-[54ch]">
+            <h1 className="font-display text-[clamp(2.2rem,5.5vw,4rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[var(--bg-olive)]">
               Mainan &amp; Mini-Game.
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
-              Tiga permainan ringkas yang lahir dari minat saya di keamanan siber (CSIRT PCR),
-              aljabar matriks (Proyeksi), dan grafika karakter ASCII.
+            <p className="mt-2.5 text-base text-[var(--ink-secondary)]">
+              Keamanan siber, aljabar matriks, dan memori ASCII.
             </p>
           </header>
         </RevealOnScroll>

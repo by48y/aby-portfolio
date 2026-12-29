@@ -112,15 +112,11 @@ export function KaryaExperience() {
       <div className="mx-auto max-w-[1040px] px-5 sm:px-8">
         <RevealOnScroll y={14}>
           <header>
-            <p className="font-code text-xs font-semibold tracking-wider text-[var(--accent-berry)]">
-              ARSIP LENGKAP · 13 PROYEK &amp; 9 KARYA GRAFIS
-            </p>
-            <h1 className="font-display mt-2 text-[clamp(2.4rem,6vw,4.4rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[var(--bg-olive)]">
+            <h1 className="font-display text-[clamp(2.4rem,6vw,4.4rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[var(--bg-olive)]">
               Karya Pilihan
             </h1>
-            <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
-              Lima proyek utama lengkap dengan tangkapan layar Full HD dan tautan kode sumber,
-              diikuti arsip delapan proyek awal (2024) serta galeri sembilan karya desain.
+            <p className="mt-2.5 text-base text-[var(--ink-secondary)]">
+              13 proyek nyata &amp; 9 karya grafis.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">

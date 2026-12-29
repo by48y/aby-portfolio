@@ -147,11 +147,9 @@ export function StudioBinderShowcase() {
                         <p className="mt-1 text-sm font-semibold text-[var(--accent-berry)]">
                           {IDENTITY.role}
                         </p>
-                        <p className="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
-                          Mahasiswa Teknik Informatika {IDENTITY.institution} ({IDENTITY.studyPeriod})
-                          yang merancang dan membangun website cepat, dashboard data yang terbaca,
-                          antarmuka UI/UX rapi, serta video motion untuk UMKM, organisasi, dan produk
-                          digital.
+                        <p className="mt-3.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                          Mahasiswa Teknik Informatika {IDENTITY.institution} ({IDENTITY.studyPeriod}).
+                          Fokus pada website, dashboard data, UI/UX, dan motion interaktif.
                         </p>
 
                         {/* Clean 2-Row Info Strip (Location & Availability) */}
